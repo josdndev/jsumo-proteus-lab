@@ -2,6 +2,206 @@
 
 // ============================================================================
 // MOTOR MERMAID, TRANSPILADOR Y MODO COMBATE DUAL 1V1
+
+// ============================================================================
+// CONSTRUCTOR VISUAL DE DIAGRAMAS DE FLUJO
+// ============================================================================
+
+let flowEditMode = "visual"; // "visual" or "code"
+
+const CONDITION_PRESETS = {
+  border_any: { label: "¿Línea Blanca?", fullLabel: "🛑 Línea Blanca (Cualquiera de los 4 sensores ML2)" },
+  border_front: { label: "¿Línea Delantera?", fullLabel: "🛑 Línea Delantera (ML2-FL o ML2-FR)" },
+  border_rear: { label: "¿Línea Trasera?", fullLabel: "🛑 Línea Trasera (ML2-RL o ML2-RR)" },
+  front_c: { label: "¿Enemigo al Frente?", fullLabel: "🎯 Oponente al Frente (JS200 Centro D2)" },
+  diag_l: { label: "¿Enemigo Izquierda?", fullLabel: "↖️ Oponente Diagonal Izquierda (JS200-DL D4)" },
+  diag_r: { label: "¿Enemigo Derecha?", fullLabel: "↗️ Oponente Diagonal Derecha (JS200-DR A5)" },
+  rear: { label: "¿Enemigo Atrás?", fullLabel: "🔙 Oponente Atrás (JS40 Trasero A3)" },
+  side_l: { label: "¿Enemigo Lateral Izq?", fullLabel: "⬅️ Oponente Lateral Izquierda (JS40-SL D0)" },
+  side_r: { label: "¿Enemigo Lateral Der?", fullLabel: "➡️ Oponente Lateral Derecha (JS40-SR D1)" }
+};
+
+const ACTION_PRESETS = {
+  attack_turbo: { label: "Ataque Máximo: setMotors(255, 255)", fullLabel: "⚔️ Ataque Máximo Turbo: setMotors(255, 255)" },
+  attack_fast: { label: "Avance Rápido: setMotors(215, 215)", fullLabel: "⚡ Avance Rápido: setMotors(215, 215)" },
+  evade_turn: { label: "Giro Rápido Evasión: setMotors(-220, 220)", fullLabel: "🛑 Giro Rápido Evasión: setMotors(-220, 220)" },
+  turn_l: { label: "Giro Izquierda: setMotors(-180, 220)", fullLabel: "↩️ Giro Izquierda: setMotors(-180, 220)" },
+  turn_r: { label: "Giro Derecha: setMotors(220, -180)", fullLabel: "↪️ Giro Derecha: setMotors(220, -180)" },
+  turn_180: { label: "Giro 180°: setMotors(240, -240)", fullLabel: "🔄 Giro 180° Inmediato: setMotors(240, -240)" },
+  reverse: { label: "Retroceso Rápido: setMotors(-230, -230)", fullLabel: "🔙 Retroceso Rápido: setMotors(-230, -230)" },
+  spiral: { label: "Búsqueda en Espiral: setMotors(180, 90)", fullLabel: "🔍 Búsqueda en Espiral: setMotors(180, 90)" },
+  spin: { label: "Giro de Exploración: setMotors(160, -160)", fullLabel: "🔄 Giro de Exploración: setMotors(160, -160)" },
+  stop: { label: "Detener Motores: setMotors(0, 0)", fullLabel: "🛑 Frenar Motores: setMotors(0, 0)" }
+};
+
+let visualBuilderRules = [
+  { condition: "border_any", action: "evade_turn" },
+  { condition: "front_c", action: "attack_turbo" },
+  { condition: "diag_l", action: "turn_l" },
+  { condition: "diag_r", action: "turn_r" },
+  { condition: "rear", action: "turn_180" }
+];
+
+let visualDefaultActionKey = "spiral";
+
+function switchFlowEditMode(mode) {
+  flowEditMode = mode;
+  const visualPane = document.getElementById("flowVisualBuilderPane");
+  const codePane = document.getElementById("flowCodeTextPane");
+  const tabVisual = document.getElementById("tabFlowVisual");
+  const tabCode = document.getElementById("tabFlowCode");
+
+  if (mode === "visual") {
+    if (visualPane) visualPane.style.display = "flex";
+    if (codePane) codePane.style.display = "none";
+    if (tabVisual) tabVisual.classList.add("active");
+    if (tabCode) tabCode.classList.remove("active");
+    renderVisualRulesList();
+  } else {
+    if (visualPane) visualPane.style.display = "none";
+    if (codePane) codePane.style.display = "flex";
+    if (tabCode) tabCode.classList.add("active");
+    if (tabVisual) tabVisual.classList.remove("active");
+  }
+}
+
+function renderVisualRulesList() {
+  const container = document.getElementById("visualRulesList");
+  if (!container) return;
+
+  container.innerHTML = visualBuilderRules.map((rule, idx) => {
+    const isFirst = idx === 0;
+    const isLast = idx === visualBuilderRules.length - 1;
+
+    const condOptions = Object.keys(CONDITION_PRESETS).map(k => {
+      const opt = CONDITION_PRESETS[k];
+      return `<option value="${k}" ${rule.condition === k ? "selected" : ""}>${opt.fullLabel}</option>`;
+    }).join("");
+
+    const actOptions = Object.keys(ACTION_PRESETS).map(k => {
+      const opt = ACTION_PRESETS[k];
+      return `<option value="${k}" ${rule.action === k ? "selected" : ""}>${opt.fullLabel}</option>`;
+    }).join("");
+
+    return `
+    <div class="visual-rule-card" data-idx="${idx}">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="visual-rule-badge">Prioridad #${idx + 1}</span>
+          <span style="font-size:0.73rem; font-weight:700; color:#f8fafc;">Regla de Decisión</span>
+        </div>
+        <div style="display:flex; gap:3px;">
+          <button class="tool-btn" onclick="moveVisualRule(${idx}, -1)" ${isFirst ? "disabled style='opacity:0.3;'" : ""} title="Subir prioridad" style="padding:1px 5px; font-size:0.65rem;">⬆️</button>
+          <button class="tool-btn" onclick="moveVisualRule(${idx}, 1)" ${isLast ? "disabled style='opacity:0.3;'" : ""} title="Bajar prioridad" style="padding:1px 5px; font-size:0.65rem;">⬇️</button>
+          <button class="tool-btn" onclick="deleteVisualRule(${idx})" title="Eliminar regla" style="padding:1px 5px; font-size:0.65rem; color:#ef4444;">🗑️</button>
+        </div>
+      </div>
+
+      <!-- Condición -->
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span style="font-size:0.7rem; color:#94a3b8; width:75px; flex-shrink:0;">¿Si detecta?:</span>
+        <select class="code-select" onchange="updateVisualRuleCondition(${idx}, this.value)" style="flex:1; background:#020617; color:#fde047; border:1px solid #334155; padding:4px 6px; border-radius:4px; font-size:0.72rem; font-weight:600;">
+          ${condOptions}
+        </select>
+      </div>
+
+      <!-- Acción (Rama SÍ) -->
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span style="font-size:0.7rem; color:#4ade80; width:75px; flex-shrink:0;">Rama SÍ:</span>
+        <select class="code-select" onchange="updateVisualRuleAction(${idx}, this.value)" style="flex:1; background:#020617; color:#4ade80; border:1px solid #166534; padding:4px 6px; border-radius:4px; font-size:0.72rem; font-weight:600;">
+          ${actOptions}
+        </select>
+      </div>
+
+      <div style="font-size:0.65rem; color:#64748b; font-style:italic;">
+        ↪ Rama NO: Pasa a evaluar la Prioridad #${idx + 2} ${isLast ? "(o la Búsqueda por Defecto)" : ""}.
+      </div>
+    </div>
+    `;
+  }).join("");
+
+  const defSel = document.getElementById("defaultActionSelect");
+  if (defSel) defSel.value = visualDefaultActionKey;
+}
+
+function addVisualRule() {
+  visualBuilderRules.push({
+    condition: "front_c",
+    action: "attack_turbo"
+  });
+  renderVisualRulesList();
+  syncVisualBuilderToMermaid();
+}
+
+function deleteVisualRule(idx) {
+  if (visualBuilderRules.length <= 1) {
+    alert("El diagrama debe contener al menos 1 regla de decisión.");
+    return;
+  }
+  visualBuilderRules.splice(idx, 1);
+  renderVisualRulesList();
+  syncVisualBuilderToMermaid();
+}
+
+function moveVisualRule(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= visualBuilderRules.length) return;
+  const temp = visualBuilderRules[idx];
+  visualBuilderRules[idx] = visualBuilderRules[target];
+  visualBuilderRules[target] = temp;
+  renderVisualRulesList();
+  syncVisualBuilderToMermaid();
+}
+
+function updateVisualRuleCondition(idx, val) {
+  if (visualBuilderRules[idx]) {
+    visualBuilderRules[idx].condition = val;
+    syncVisualBuilderToMermaid();
+  }
+}
+
+function updateVisualRuleAction(idx, val) {
+  if (visualBuilderRules[idx]) {
+    visualBuilderRules[idx].action = val;
+    syncVisualBuilderToMermaid();
+  }
+}
+
+function updateDefaultAction(val) {
+  visualDefaultActionKey = val;
+  syncVisualBuilderToMermaid();
+}
+
+function syncVisualBuilderToMermaid() {
+  let mmd = "flowchart TD\n    Start([Inicio loop])";
+  let prevNode = "Start";
+
+  visualBuilderRules.forEach((rule, idx) => {
+    const condNode = "S_" + (idx + 1);
+    const actNode = "A_" + (idx + 1);
+    const condObj = CONDITION_PRESETS[rule.condition] || { label: "¿Condición?" };
+    const actObj = ACTION_PRESETS[rule.action] || { label: "setMotors(255, 255)" };
+
+    if (idx === 0) {
+      mmd += " --> " + condNode + "{" + condObj.label + "}\n";
+    } else {
+      mmd += "    " + prevNode + " -->|No| " + condNode + "{" + condObj.label + "}\n";
+    }
+
+    mmd += "    " + condNode + " -->|Sí| " + actNode + "[" + actObj.label + "]\n";
+    prevNode = condNode;
+  });
+
+  const defObj = ACTION_PRESETS[visualDefaultActionKey] || { label: "Búsqueda en Espiral: setMotors(180, 90)" };
+  mmd += "    " + prevNode + " -->|No| A_Default[" + defObj.label + "]";
+
+  const txtArea = document.getElementById("mermaidEditorTextarea");
+  if (txtArea) {
+    txtArea.value = mmd;
+  }
+  renderMermaid();
+}
+
 // ============================================================================
 
 const mermaidTemplates = {
@@ -131,6 +331,46 @@ function loadFlowchartTemplate(key) {
     txtArea.value = mermaidTemplates[key];
     renderMermaid();
   }
+
+  // Sincronizar también las tarjetas del constructor visual
+  if (key === "complete_official") {
+    visualBuilderRules = [
+      { condition: "border_any", action: "evade_turn" },
+      { condition: "front_c", action: "attack_turbo" },
+      { condition: "diag_l", action: "turn_l" },
+      { condition: "diag_r", action: "turn_r" },
+      { condition: "rear", action: "turn_180" }
+    ];
+    visualDefaultActionKey = "spiral";
+  } else if (key === "aggressive_attack") {
+    visualBuilderRules = [
+      { condition: "border_any", action: "reverse" },
+      { condition: "front_c", action: "attack_turbo" },
+      { condition: "diag_l", action: "attack_fast" }
+    ];
+    visualDefaultActionKey = "attack_fast";
+  } else if (key === "white_evasion") {
+    visualBuilderRules = [
+      { condition: "border_front", action: "reverse" },
+      { condition: "border_rear", action: "attack_fast" },
+      { condition: "front_c", action: "attack_turbo" }
+    ];
+    visualDefaultActionKey = "spin";
+  } else if (key === "spiral_search") {
+    visualBuilderRules = [
+      { condition: "border_any", action: "turn_l" },
+      { condition: "front_c", action: "attack_turbo" }
+    ];
+    visualDefaultActionKey = "spiral";
+  } else if (key === "rear_counter") {
+    visualBuilderRules = [
+      { condition: "border_any", action: "reverse" },
+      { condition: "rear", action: "turn_180" },
+      { condition: "front_c", action: "attack_turbo" }
+    ];
+    visualDefaultActionKey = "spin";
+  }
+  renderVisualRulesList();
 }
 
 function setFlowchartTargetBot(id) {
@@ -563,7 +803,68 @@ ATmega32U4 @ 16MHz (Leonardo)
 Escribe tu código en C o selecciona una plantilla de práctica.
 Pulsa '▶ Compilar y Ejecutar en Dohyo' para cargar el firmware al robot en vivo.</pre><pre class="console-content" id="serialMonitorOutput" style="display:none;"></pre></div></div><div class="flowchart-area" id="flowchartViewport" style="display:none;"><div class="flowchart-topbar"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span style="color:#38bdf8; font-weight:700; font-size:0.8rem;">📊 Estrategia Mermaid:</span><select id="flowchartTemplateSelect" class="code-select" onchange="loadFlowchartTemplate(this.value)"><option value="complete_official">🏆 1. Estrategia Completa JSumo (Borde + Sensores + Ataque + Búsqueda)</option><option value="aggressive_attack">⚔️ 2. Ataque Frontal Agresivo (JS200XF Turbo)</option><option value="white_evasion">🛑 3. Evasión Rápida de Borde Blanco (ML2 Delanteros y Traseros)</option><option value="spiral_search">🔄 4. Búsqueda Táctica en Espiral y Giros</option><option value="rear_counter">🛡️ 5. Trampa y Reacción Rápida a Rival Trasero (JS40 A3)</option></select><div style="display:flex; align-items:center; gap:4px; margin-left:6px; background:#020617; padding:3px 6px; border-radius:6px; border:1px solid #1e293b;"><span style="font-size:0.72rem; color:#94a3b8;">🎯 Asignar a:</span><button type="button" class="tool-btn active" id="flowTargetBot1Btn" onclick="setFlowchartTargetBot(1)" style="padding:2px 7px; font-size:0.72rem;">🤖 Robot 1 (Alfa)</button><button type="button" class="tool-btn" id="flowTargetBot2Btn" onclick="setFlowchartTargetBot(2)" style="padding:2px 7px; font-size:0.72rem;">🤖 Robot 2 (Beta)</button></div><button class="btn-compile-run" onclick="transpileAndApplyFlowchart()" style="background:#0284c7; color:#fff; font-weight:700; padding:6px 12px; border-radius:6px; border:none; cursor:pointer; font-size:0.78rem; display:flex; align-items:center; gap:5px;">
         ⚡ Convertir Diagrama a Código C y Enviar
-      </button></div><div style="display:flex; gap:6px; align-items:center;"><button class="tool-btn" onclick="zoomMermaid(0.15)" title="Acercar diagrama">➕ Acercar</button><button class="tool-btn" onclick="zoomMermaid(-0.15)" title="Alejar diagrama">➖ Alejar</button><button class="tool-btn" onclick="resetMermaidZoom()" title="Restablecer tamaño">↺ 1:1</button><button class="tool-btn" onclick="copyMermaidCode()" title="Copiar código Mermaid">📋 Copiar</button></div></div><div class="flowchart-split"><div class="flowchart-editor-pane"><div style="padding:6px 10px; background:#0f172a; border-bottom:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center;"><span style="font-size:0.75rem; color:#38bdf8; font-weight:700;">Código Mermaid (.mmd)</span><span id="mermaidStatusBadge" style="font-size:0.7rem; color:#22c55e; font-family:monospace;">● Diagrama Renderizado</span></div><textarea id="mermaidEditorTextarea" spellcheck="false" style="flex:1; background:#050914; color:#e2e8f0; font-family:Consolas, Monaco, 'Courier New', monospace; font-size:0.78rem; line-height:1.45; padding:10px; border:none; resize:none; outline:none; white-space:pre;"></textarea><div style="padding:6px 10px; background:#090d16; border-top:1px solid #1e293b; display:flex; flex-wrap:wrap; gap:4px; font-size:0.7rem;"><span style="color:#64748b; font-weight:600; margin-right:4px;">Insertar rápido:</span><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_border')">🛑 ¿Borde?</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_front')">👁️ ¿Frente?</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_rear')">🔄 ¿Atrás?</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_attack')">⚔️ Ataque 255</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_spin')">↩️ Giro</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_search')">🔍 Búsqueda</button></div></div><div id="mermaidRenderWrapper" class="flowchart-preview-pane"><div id="mermaidRenderOutput" style="transform-origin:center center; transition:transform 0.15s ease-out; min-width:100%; display:flex; justify-content:center;"></div></div></div></div><div class="instruments" id="rightSidebar"><div class="inst-card"><div class="battle-hud-panel"><div class="battle-score-row"><div style="display:flex; gap:8px; align-items:center;"><span style="font-size:0.75rem; font-weight:800; color:#38bdf8;">Alfa: <span id="scoreBot1">0</span></span><span style="font-size:0.7rem; color:#64748b;">vs</span><span style="font-size:0.75rem; font-weight:800; color:#ef4444;">Beta: <span id="scoreBot2">0</span></span></div><span id="battleStatusBadge" style="font-size:0.68rem; padding:1px 6px; border-radius:3px; background:#1e293b; color:#94a3b8; font-weight:600;">Modo Libre</span></div><div style="display:flex; gap:4px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:4px;"><button class="tool-btn" id="btnStartBattle" onclick="startDualBattle1v1()" style="padding:2px 7px; font-size:0.7rem; background:#0284c7; color:#fff; border-color:#38bdf8; font-weight:700;">
+      </button></div><div style="display:flex; gap:6px; align-items:center;"><button class="tool-btn" onclick="zoomMermaid(0.15)" title="Acercar diagrama">➕ Acercar</button><button class="tool-btn" onclick="zoomMermaid(-0.15)" title="Alejar diagrama">➖ Alejar</button><button class="tool-btn" onclick="resetMermaidZoom()" title="Restablecer tamaño">↺ 1:1</button><button class="tool-btn" onclick="copyMermaidCode()" title="Copiar código Mermaid">📋 Copiar</button></div></div><div class="flowchart-split"><div class="flowchart-editor-pane">
+      <div style="padding:6px 10px; background:#0f172a; border-bottom:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <div style="display:flex; gap:4px;">
+          <button class="left-tab-btn active" id="tabFlowVisual" onclick="switchFlowEditMode('visual')">🛠️ Constructor Visual (Bloques)</button>
+          <button class="left-tab-btn" id="tabFlowCode" onclick="switchFlowEditMode('code')">💻 Editor Mermaid (.mmd)</button>
+        </div>
+        <span id="mermaidStatusBadge" style="font-size:0.7rem; color:#22c55e; font-family:monospace;">● Diagrama Renderizado</span>
+      </div>
+
+      <!-- Modo 1: Constructor Visual por Bloques -->
+      <div id="flowVisualBuilderPane" style="display:flex; flex-direction:column; flex:1; overflow-y:auto; padding:10px; gap:8px; background:#070b14;">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; border:1px solid #1e293b; border-radius:6px; padding:6px 10px;">
+          <span style="font-size:0.75rem; color:#94a3b8; font-weight:700;">🧩 Bloques de Decisión y Sensores:</span>
+          <button class="tool-btn" onclick="addVisualRule()" style="background:#0284c7; color:#fff; border-color:#38bdf8; font-size:0.72rem; padding:3px 8px; font-weight:700;">
+            ➕ Añadir Decisión
+          </button>
+        </div>
+
+        <!-- Nodo Inicial -->
+        <div style="background:rgba(22,163,74,0.12); border:1px solid #16a34a; border-radius:6px; padding:7px 10px; display:flex; align-items:center; gap:8px;">
+          <div style="width:22px; height:22px; border-radius:50%; background:#16a34a; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:#fff; font-weight:800;">▶</div>
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; color:#4ade80;">Inicio del Loop (Arduino 1 kHz)</div>
+            <div style="font-size:0.67rem; color:#86efac;">MicroStart activo (Pin 11 HIGH). Evalúa las condiciones en orden de prioridad:</div>
+          </div>
+        </div>
+
+        <!-- Lista de Reglas de Decisión -->
+        <div id="visualRulesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <!-- Acción Final por Defecto -->
+        <div style="background:rgba(99,102,241,0.12); border:1px solid #6366f1; border-radius:6px; padding:8px 10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.74rem; font-weight:700; color:#a5b4fc;">🔄 Acción por Defecto (Si nada es detectado):</span>
+            <span style="font-size:0.68rem; color:#c7d2fe;">Rama NO final</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <select id="defaultActionSelect" class="code-select" onchange="updateDefaultAction(this.value)" style="flex:1; background:#0f172a; color:#f8fafc; border:1px solid #334155; padding:4px 6px; border-radius:4px; font-size:0.74rem;">
+              <option value="spiral">🔍 Búsqueda en Espiral (180, 90)</option>
+              <option value="spin">🔄 Giro Táctico de Exploración (160, -160)</option>
+              <option value="forward">⚡ Avance Lento de Patrullaje (120, 120)</option>
+              <option value="stop">🛑 Frenar y Esperar (0, 0)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modo 2: Editor de Código Mermaid (.mmd) -->
+      <div id="flowCodeTextPane" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+        <textarea id="mermaidEditorTextarea" spellcheck="false" style="flex:1; background:#050914; color:#e2e8f0; font-family:Consolas, Monaco, 'Courier New', monospace; font-size:0.78rem; line-height:1.45; padding:10px; border:none; resize:none; outline:none; white-space:pre;"></textarea>
+        <div style="padding:6px 10px; background:#090d16; border-top:1px solid #1e293b; display:flex; flex-wrap:wrap; gap:4px; font-size:0.7rem;">
+          <span style="color:#64748b; font-weight:600; margin-right:4px;">Insertar rápido:</span>
+          <button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_border')">🛑 ¿Borde?</button>
+          <button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_front')">👁️ ¿Frente?</button>
+          <button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_rear')">🔄 ¿Atrás?</button>
+          <button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_attack')">⚔️ Ataque 255</button>
+          <button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_spin')">↩️ Giro</button>
+          <button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_search')">🔍 Búsqueda</button>
+        </div>
+      </div>
+    </div>
+    <div id="mermaidRenderWrapper" class="flowchart-preview-pane"><div id="mermaidRenderOutput" style="transform-origin:center center; transition:transform 0.15s ease-out; min-width:100%; display:flex; justify-content:center;"></div></div></div></div><div class="instruments" id="rightSidebar"><div class="inst-card"><div class="battle-hud-panel"><div class="battle-score-row"><div style="display:flex; gap:8px; align-items:center;"><span style="font-size:0.75rem; font-weight:800; color:#38bdf8;">Alfa: <span id="scoreBot1">0</span></span><span style="font-size:0.7rem; color:#64748b;">vs</span><span style="font-size:0.75rem; font-weight:800; color:#ef4444;">Beta: <span id="scoreBot2">0</span></span></div><span id="battleStatusBadge" style="font-size:0.68rem; padding:1px 6px; border-radius:3px; background:#1e293b; color:#94a3b8; font-weight:600;">Modo Libre</span></div><div style="display:flex; gap:4px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:4px;"><button class="tool-btn" id="btnStartBattle" onclick="startDualBattle1v1()" style="padding:2px 7px; font-size:0.7rem; background:#0284c7; color:#fff; border-color:#38bdf8; font-weight:700;">
       ⚔️ Batalla 1v1
     </button><button class="tool-btn" id="btnMicrostart5s" onclick="triggerMicrostart5s()" style="padding:2px 6px; font-size:0.7rem; color:#fde047; font-weight:700;">
       ⏱️ MicroStart 5s
