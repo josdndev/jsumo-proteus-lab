@@ -1,0 +1,1676 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>JSumo Proteus Lab — Simulador Colaborativo Multi-PC e Instructivo Pin a Pin</title><style>*{box-sizing:border-box;margin:0;padding:0;user-select:none}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0b1120;color:#f8fafc;display:flex;flex-direction:column;height:100vh;overflow:hidden}.toolbar{background:#020617;border-bottom:1px solid #334155;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.toolbar-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.brand{font-weight:800;font-size:0.96rem;color:#38bdf8;margin-right:6px;display:flex;align-items:center;gap:6px}.tool-btn{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:6px 11px;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.12s}.tool-btn:hover{border-color:#38bdf8}.tool-btn.active{background:#38bdf8;color:#020617;border-color:#38bdf8}.tool-btn.fault-mode{background:rgba(245,158,11,0.18);border-color:#f59e0b;color:#fde68a}.color-swatch{width:21px;height:21px;border-radius:50%;border:2px solid transparent;cursor:pointer}.color-swatch.selected{border-color:#fff;transform:scale(1.18)}.multiplayer-bar{background:#0f172a;border-bottom:1px solid #1e293b;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:0.79rem}.mp-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mp-input{background:#020617;color:#f8fafc;border:1px solid #334155;border-radius:5px;padding:4px 8px;font-size:0.78rem;font-weight:600}.peer-list{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.peer-pill{padding:2px 9px;border-radius:999px;font-size:0.74rem;font-weight:700;color:#020617;display:inline-flex;align-items:center;gap:4px}.guide-banner{background:linear-gradient(90deg,#0c4a6e,#1e293b);border-bottom:1px solid #0284c7;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:0.82rem}.guide-banner strong{color:#fde047}.workspace{display:flex;flex:1;overflow:hidden}.guide-panel{width:310px;flex-shrink:0;background:#111827;border-right:1px solid #334155;display:flex;flex-direction:column;overflow:hidden;transition:margin-left 0.2s ease}.guide-panel.collapsed{display:none}.guide-header{padding:10px 12px;background:#020617;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;font-weight:700;color:#38bdf8}.guide-steps{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}.step-group-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#94a3b8;margin:6px 4px 2px;font-weight:700}.step-card{background:#1e293b;border:1px solid #334155;border-radius:6px;padding:6px 8px;font-size:0.76rem;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;transition:all 0.12s}.step-card:hover{border-color:#38bdf8}.step-card.done{background:rgba(22,163,74,0.14);border-color:#16a34a;color:#bbf7d0}.step-card.current{border:2px solid #fde047;background:rgba(250,204,21,0.12)}.step-color-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,0.4)}.canvas-area{flex:1;position:relative;background-color:#090e1a;background-image:radial-gradient(#1e293b 1px,transparent 1px),linear-gradient(to right,rgba(30,41,59,0.25) 1px,transparent 1px),linear-gradient(to bottom,rgba(30,41,59,0.25) 1px,transparent 1px);background-size:20px 20px,100px 100px,100px 100px;overflow:auto;cursor:grab}.canvas-area:active{cursor:grabbing}.zoom-hud{position:sticky;top:10px;left:10px;z-index:30;display:inline-flex;align-items:center;gap:6px;background:rgba(2,6,23,0.9);border:1px solid #334155;padding:5px 10px;border-radius:8px;margin:8px 0 0 8px;box-shadow:0 4px 14px rgba(0,0,0,0.45)}svg#schematic{width:1440px;height:1020px;display:block;transform-origin:0 0}.pin-circle{cursor:crosshair}.pin-circle:hover{r:8px;stroke:#fff;stroke-width:2px}.pin-guide-pulse{fill:none;stroke:#fde047;stroke-width:3px;pointer-events:none;animation:pulseRing 1s ease-out infinite}@keyframes pulseRing{0%{r:6px;opacity:1}100%{r:16px;opacity:0}}.wire-path{fill:none;stroke-width:3.2px;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}.wire-path:hover{stroke-width:5px}.wire-flow{fill:none;stroke:#fde047;stroke-width:2px;stroke-dasharray:6 10;pointer-events:none;animation:dash 0.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-16}}.sensor-toggle{cursor:pointer}.sensor-toggle:hover rect.body-rect{stroke:#38bdf8;stroke-width:2.2px}.instruments{width:350px;flex-shrink:0;background:#111827;border-left:1px solid #334155;padding:10px;display:flex;flex-direction:column;gap:9px;overflow-y:auto}.instruments.collapsed{display:none}.inst-card{background:#020617;border:1px solid #334155;border-radius:8px;padding:9px 11px}.inst-title{font-size:0.74rem;text-transform:uppercase;color:#94a3b8;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}canvas#dohyoSim{width:246px;height:236px;margin:0 auto;display:block;background:#090d16;border-radius:8px;border:1px solid #1e293b;cursor:grab}.dmm-screen{background:#1a2e1a;border:2px inset #334155;border-radius:6px;padding:6px 9px;font-family:monospace;color:#4ade80;display:flex;justify-content:space-between;align-items:center}.dmm-val{font-size:1.18rem;font-weight:800}.dmm-sub{font-size:0.74rem;color:#86efac}canvas#scopeCanvas{width:100%;height:68px;background:#041f1e;border:1px solid #0f766e;border-radius:6px;display:block}.diag-list{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:0.75rem;max-height:185px;overflow-y:auto}.diag-item{padding:5px 7px;border-radius:4px;background:#1e293b;border-left:3px solid #334155}.diag-item.ok{border-left-color:#22c55e;color:#bbf7d0}.diag-item.warn{border-left-color:#f59e0b;color:#fde68a}.diag-item.err{border-left-color:#ef4444;color:#fecaca}.view-switcher-group{display:inline-flex;background:#020617;border:1px solid #334155;border-radius:8px;padding:3px;gap:3px;margin-left:4px}.view-tab-btn{background:transparent;border:none;color:#94a3b8;padding:6px 14px;border-radius:6px;font-size:0.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.15s ease;white-space:nowrap}.view-tab-btn:hover{color:#f8fafc;background:rgba(255,255,255,0.06)}.view-tab-btn.active{background:#2563eb;color:#ffffff;box-shadow:0 1px 4px rgba(0,0,0,0.4)}.left-tab-btn{background:transparent;border:1px solid transparent;color:#94a3b8;padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:700;cursor:pointer;transition:all 0.15s}.left-tab-btn:hover{color:#f8fafc}.left-tab-btn.active{background:#1e293b;border-color:#38bdf8;color:#38bdf8}.cheat-sheet-list{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:8px}.cheat-card{background:#1e293b;border:1px solid #334155;border-radius:6px;padding:7px 9px;font-size:0.74rem;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:all 0.15s ease}.cheat-card:hover{border-color:#38bdf8;background:#24344d;transform:translateY(-1px)}.cheat-code-badge{font-family:'JetBrains Mono',Consolas,monospace;color:#38bdf8;background:#0f172a;padding:2px 6px;border-radius:4px;font-weight:700;font-size:0.75rem;border:1px solid #1e293b;display:inline-block;width:fit-content}.cheat-desc{color:#cbd5e1;font-size:0.72rem;line-height:1.35}.code-area{flex:1;display:flex;flex-direction:column;background:#0b1120;overflow:hidden;position:relative}.code-topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#0f172a;border-bottom:1px solid #334155;gap:8px;flex-wrap:wrap}.code-select{background:#1e293b;color:#f8fafc;border:1px solid #475569;padding:5px 8px;border-radius:5px;font-size:0.78rem;font-weight:600;outline:none;cursor:pointer}.code-select:hover{border-color:#38bdf8}.btn-compile-run{background:linear-gradient(135deg,#16a34a,#15803d);color:#ffffff;border:1px solid #22c55e;padding:6px 14px;border-radius:6px;font-size:0.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(22,163,74,0.35);transition:all 0.15s ease}.btn-compile-run:hover{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 2px 10px rgba(34,197,94,0.5);transform:translateY(-1px)}.btn-compile-run:active{transform:translateY(0)}.code-editor-wrapper{flex:1;display:flex;position:relative;background:#090e1a;overflow:hidden}.code-line-numbers{width:46px;padding:10px 6px;background:#050811;border-right:1px solid #1e293b;color:#475569;font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:12.5px;line-height:20px;text-align:right;user-select:none;overflow:hidden;box-sizing:border-box;white-space:pre-wrap}.code-textarea{flex:1;background:transparent;color:#e2e8f0;font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:12.5px;line-height:20px;padding:10px 14px;border:none;outline:none;resize:none;white-space:pre;overflow-wrap:normal;overflow:auto;tab-size:2;box-sizing:border-box}.code-textarea::selection{background:rgba(56,189,248,0.3)}.code-bottom-panel{height:195px;background:#020617;border-top:1px solid #334155;display:flex;flex-direction:column;overflow:hidden}.code-bottom-tabs{display:flex;align-items:center;justify-content:space-between;background:#0f172a;border-bottom:1px solid #1e293b;padding:4px 10px;flex-shrink:0}.bottom-tab-btn{background:transparent;border:none;color:#94a3b8;padding:4px 10px;font-size:0.74rem;font-weight:700;cursor:pointer;border-radius:4px;transition:all 0.12s}.bottom-tab-btn:hover{color:#f8fafc}.bottom-tab-btn.active{background:#1e293b;color:#38bdf8}.console-content{flex:1;padding:8px 12px;font-family:'JetBrains Mono',Consolas,monospace;font-size:0.73rem;line-height:1.45;overflow-y:auto;color:#cbd5e1;white-space:pre-wrap;margin:0;background:#020617}.line-num-item{height:20px;line-height:20px;cursor:pointer;transition:all 0.12s;padding:0 4px;border-radius:3px}.line-num-item:hover{color:#38bdf8;background:rgba(56,189,248,0.15)}.line-num-item.active{color:#ffffff;background:#2563eb;font-weight:700;box-shadow:0 0 8px rgba(37,99,235,0.6)}.code-explainer-panel{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px;background:#090e1a;box-sizing:border-box}.explainer-container{display:flex;flex-direction:column;gap:10px}.explainer-header{background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}.explainer-line-badge{font-size:0.8rem;font-weight:700;color:#38bdf8;display:flex;align-items:center;gap:4px}.explainer-nav-btn{background:#1e293b;border:1px solid #334155;color:#cbd5e1;padding:3px 8px;border-radius:4px;font-size:0.72rem;cursor:pointer;transition:all 0.15s}.explainer-nav-btn:hover:not(:disabled){background:#334155;color:#ffffff;border-color:#38bdf8}.explainer-nav-btn:disabled{opacity:0.35;cursor:not-allowed}.explainer-cat-badge{display:inline-block;align-self:flex-start;font-size:0.72rem;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e293b;color:#94a3b8;border:1px solid #334155}.explainer-cat-badge.cat-pin{background:rgba(56,189,248,0.15);color:#38bdf8;border-color:#38bdf8}.explainer-cat-badge.cat-speed{background:rgba(251,191,36,0.15);color:#fbbf24;border-color:#fbbf24}.explainer-cat-badge.cat-white{background:rgba(244,63,94,0.15);color:#f43f5e;border-color:#f43f5e}.explainer-cat-badge.cat-motor{background:rgba(251,146,60,0.15);color:#fb923c;border-color:#fb923c}.explainer-cat-badge.cat-start{background:rgba(52,211,153,0.15);color:#34d399;border-color:#34d399}.explainer-cat-badge.cat-sensor{background:rgba(34,211,238,0.15);color:#22d3ee;border-color:#22d3ee}.explainer-cat-badge.cat-setup{background:rgba(129,140,248,0.15);color:#818cf8;border-color:#818cf8}.explainer-cat-badge.cat-loop{background:rgba(168,85,247,0.15);color:#c084fc;border-color:#c084fc}.explainer-code-preview{background:#020617;border:1px solid #1e293b;border-left:3px solid #38bdf8;border-radius:4px;padding:8px 10px;font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:0.78rem;color:#f1f5f9;white-space:pre-wrap;word-break:break-all}.explainer-card{background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px}.explainer-card-title{font-size:0.78rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px}.explainer-card-text{font-size:0.82rem;line-height:1.45;color:#e2e8f0}.token-parts-list{display:flex;flex-direction:column;gap:8px}.token-part-card{background:#080d1a;border:1px solid #1e293b;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;transition:all 0.15s}.token-part-card:hover{border-color:#38bdf8;transform:translateX(2px)}.token-part-card.type-keyword{border-left:3px solid #c084fc;background:rgba(192,132,252,0.04)}.token-part-card.type-function{border-left:3px solid #38bdf8;background:rgba(56,189,248,0.04)}.token-part-card.type-pin{border-left:3px solid #4ade80;background:rgba(74,222,128,0.04)}.token-part-card.type-constant{border-left:3px solid #f59e0b;background:rgba(245,158,11,0.04)}.token-part-card.type-number{border-left:3px solid #fb923c;background:rgba(251,146,60,0.04)}.token-part-card.type-type{border-left:3px solid #a855f7;background:rgba(168,85,247,0.04)}.token-part-card.type-string{border-left:3px solid #2dd4bf;background:rgba(45,212,191,0.04)}.token-part-card.type-operator{border-left:3px solid #facc15;background:rgba(250,204,21,0.04)}.token-part-card.type-punct{border-left:3px solid #64748b}.token-part-card.type-comment{border-left:3px solid #475569;font-style:italic}.token-part-card.type-identifier{border-left:3px solid #93c5fd}.token-chip-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.token-chip{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:0.78rem;font-weight:700;background:#020617;border:1px solid #334155;color:#38bdf8;padding:2px 7px;border-radius:4px}.token-role-tag{font-size:0.7rem;font-weight:600;color:#94a3b8;background:#1e293b;padding:1px 6px;border-radius:3px}.token-desc{font-size:0.78rem;line-height:1.35;color:#cbd5e1}.token-robot{font-size:0.75rem;line-height:1.35;color:#4ade80;background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);border-radius:4px;padding:4px 6px;display:flex;gap:4px;align-items:flex-start}.explainer-tip-box{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}.explainer-tip-title{font-size:0.75rem;font-weight:700;color:#fbbf24;display:flex;align-items:center;gap:4px}.explainer-tip-text{font-size:0.78rem;line-height:1.4;color:#fde68a}.explainer-pin-jump-btn{background:#0284c7;border:1px solid #38bdf8;color:#ffffff;padding:6px 10px;border-radius:5px;font-size:0.75rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s}.explainer-pin-jump-btn:hover{background:#0369a1;transform:translateY(-1px);box-shadow:0 2px 8px rgba(56,189,248,0.4)}.flowchart-area{display:flex;flex-direction:column;flex:1;height:calc(100vh - 128px);background:#070b14;overflow:hidden}.flowchart-topbar{background:#090d16;border-bottom:1px solid #1e293b;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.flowchart-split{display:flex;flex:1;height:calc(100% - 50px);overflow:hidden}.flowchart-editor-pane{width:44%;min-width:340px;display:flex;flex-direction:column;border-right:1px solid #1e293b;background:#0b1120}.flowchart-preview-pane{flex:1;position:relative;overflow:auto;background:#040711;display:flex;align-items:center;justify-content:center;padding:20px}.flow-badge-bot{padding:3px 8px;border-radius:4px;font-size:0.72rem;font-weight:700;cursor:pointer;border:1px solid #334155;background:#0f172a;color:#94a3b8;transition:all 0.15s}.flow-badge-bot.active-bot1{background:#0284c7;border-color:#38bdf8;color:#ffffff}.flow-badge-bot.active-bot2{background:#b91c1c;border-color:#ef4444;color:#ffffff}.battle-hud-panel{background:#0a0f1d;border:1px solid #1e293b;border-radius:6px;padding:6px 8px;margin-bottom:6px}.battle-score-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.battle-winner-banner{display:none;background:linear-gradient(135deg,#1e293b,#0f172a);border:1.5px solid #f59e0b;border-radius:6px;padding:6px;margin-bottom:6px;text-align:center;animation:pulseWin 1.2s infinite alternate}@keyframes pulseWin{0%{box-shadow:0 0 4px rgba(245,158,11,0.4)}100%{box-shadow:0 0 16px rgba(245,158,11,0.9)}}</style><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js">
+
+// ============================================================================
+// MOTOR MERMAID, TRANSPILADOR Y MODO COMBATE DUAL 1V1
+// ============================================================================
+
+const mermaidTemplates = {
+  complete_official: `flowchart TD
+    Start([Inicio loop]) --> S_Border{¿Línea Blanca?}
+    S_Border -->|Sí| Act_Evade[Giro Rápido Evasión: setMotors(-220, 220)]
+    S_Border -->|No| S_Front{¿Enemigo al Frente?}
+    S_Front -->|Sí| Act_Attack[Ataque Máximo: setMotors(255, 255)]
+    S_Front -->|No| S_Left{¿Enemigo Izquierda?}
+    S_Left -->|Sí| Act_TurnL[Giro Izquierda: setMotors(-180, 220)]
+    S_Left -->|No| S_Right{¿Enemigo Derecha?}
+    S_Right -->|Sí| Act_TurnR[Giro Derecha: setMotors(220, -180)]
+    S_Right -->|No| S_Rear{¿Enemigo Atrás?}
+    S_Rear -->|Sí| Act_Turn180[Giro 180°: setMotors(240, -240)]
+    S_Rear -->|No| Act_Search[Búsqueda en Espiral: setMotors(180, 90)]`,
+
+  aggressive_attack: `flowchart TD
+    Start([Inicio loop]) --> S_Border{¿Línea Blanca?}
+    S_Border -->|Sí| Act_Evade[Evasión de Emergencia: setMotors(-250, -220)]
+    S_Border -->|No| S_Front{¿Oponente en Rango?}
+    S_Front -->|Sí| Act_Turbo[Embestida Turbo: setMotors(255, 255)]
+    S_Front -->|No| S_Diag{¿Detección Diagonal?}
+    S_Diag -->|Sí| Act_Adjust[Alineación Rápida: setMotors(220, 160)]
+    S_Diag -->|No| Act_Patrol[Avance de Barrido: setMotors(200, 200)]`,
+
+  white_evasion: `flowchart TD
+    Start([Inicio loop]) --> S_FrontLine{¿Línea Delantera A0/A1?}
+    S_FrontLine -->|Sí| Act_Back[Retroceso Rápido: setMotors(-240, -240)]
+    S_FrontLine -->|No| S_RearLine{¿Línea Trasera A2/A4?}
+    S_RearLine -->|Sí| Act_Forward[Escape Delantero: setMotors(240, 240)]
+    S_RearLine -->|No| S_Opponent{¿Rival Detectado?}
+    S_Opponent -->|Sí| Act_Push[Empuje Controlado: setMotors(210, 210)]
+    S_Opponent -->|No| Act_Spin[Giro de Exploración: setMotors(160, -160)]`,
+
+  spiral_search: `flowchart TD
+    Start([Inicio loop]) --> S_Border{¿Línea Blanca?}
+    S_Border -->|Sí| Act_SpinFast[Giro Corto: setMotors(-200, 200)]
+    S_Border -->|No| S_Center{¿Enemigo Centro D2?}
+    S_Center -->|Sí| Act_Charge[Ataque Directo: setMotors(255, 255)]
+    S_Center -->|No| Act_Spiral[Espiral Creciente: setMotors(200, 100)]`,
+
+  rear_counter: `flowchart TD
+    Start([Inicio loop]) --> S_Border{¿Línea Blanca?}
+    S_Border -->|Sí| Act_BackStep[Retroceder: setMotors(-200, -200)]
+    S_Border -->|No| S_Rear{¿Enemigo Atrás A3?}
+    S_Rear -->|Sí| Act_ReverseAttack[Giro Rápido 180°: setMotors(250, -250)]
+    S_Rear -->|No| S_Front{¿Enemigo Frente?}
+    S_Front -->|Sí| Act_Charge[Ataque: setMotors(240, 240)]
+    S_Front -->|No| Act_Wait[Giro Táctico: setMotors(130, -130)]`
+};
+
+// Inicialización de Mermaid
+function initMermaidEngine() {
+  if (window.mermaid) {
+    try {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "dark",
+        themeVariables: {
+          darkMode: true,
+          background: "#060a12",
+          primaryColor: "#1e293b",
+          primaryBorderColor: "#38bdf8",
+          primaryTextColor: "#f8fafc",
+          lineColor: "#38bdf8",
+          secondaryColor: "#0f172a",
+          tertiaryColor: "#1e293b"
+        },
+        flowchart: { curve: "basis" }
+      });
+    } catch (e) {
+      console.warn("Mermaid init warning:", e);
+    }
+  }
+}
+
+let mermaidRenderTimeout = null;
+function renderMermaid() {
+  const txtArea = document.getElementById("mermaidEditorTextarea");
+  const outputEl = document.getElementById("mermaidRenderOutput");
+  const badgeEl = document.getElementById("mermaidStatusBadge");
+  if (!txtArea || !outputEl) return;
+
+  const code = txtArea.value.trim();
+  if (!code) {
+    outputEl.innerHTML = '<div style="color:#64748b; font-size:0.85rem;">Escribe o carga un diagrama Mermaid para visualizar.</div>';
+    return;
+  }
+
+  if (!window.mermaid) {
+    outputEl.innerHTML = '<div style="color:#f59e0b; font-size:0.85rem;">Cargando motor Mermaid...</div>';
+    setTimeout(renderMermaid, 500);
+    return;
+  }
+
+  try {
+    const id = "mermaidSvg_" + Date.now();
+    mermaid.render(id, code).then(({ svg }) => {
+      outputEl.innerHTML = svg;
+      const svgEl = outputEl.querySelector("svg");
+      if (svgEl) {
+        svgEl.style.maxWidth = "100%";
+        svgEl.style.height = "auto";
+        svgEl.style.transform = `scale(${mermaidZoomScale})`;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = "● Diagrama Renderizado (Válido)";
+        badgeEl.style.color = "#22c55e";
+      }
+    }).catch(err => {
+      if (badgeEl) {
+        badgeEl.textContent = "⚠️ Error de Sintaxis Mermaid";
+        badgeEl.style.color = "#ef4444";
+      }
+    });
+  } catch (err) {
+    if (badgeEl) {
+      badgeEl.textContent = "⚠️ Error de Sintaxis";
+      badgeEl.style.color = "#ef4444";
+    }
+  }
+}
+
+function loadFlowchartTemplate(key) {
+  const txtArea = document.getElementById("mermaidEditorTextarea");
+  if (txtArea && mermaidTemplates[key]) {
+    txtArea.value = mermaidTemplates[key];
+    renderMermaid();
+  }
+}
+
+function setFlowchartTargetBot(id) {
+  flowchartTargetBotId = id;
+  const b1 = document.getElementById("flowTargetBot1Btn");
+  const b2 = document.getElementById("flowTargetBot2Btn");
+  if (id === 1) {
+    if (b1) { b1.classList.add("active"); b1.style.background = "#0284c7"; b1.style.color = "#fff"; }
+    if (b2) { b2.classList.remove("active"); b2.style.background = "#0f172a"; b2.style.color = "#94a3b8"; }
+  } else {
+    if (b2) { b2.classList.add("active"); b2.style.background = "#b91c1c"; b2.style.color = "#fff"; }
+    if (b1) { b1.classList.remove("active"); b1.style.background = "#0f172a"; b1.style.color = "#94a3b8"; }
+  }
+}
+
+function zoomMermaid(delta) {
+  mermaidZoomScale = Math.max(0.4, Math.min(2.5, mermaidZoomScale + delta));
+  const svgEl = document.querySelector("#mermaidRenderOutput svg");
+  if (svgEl) svgEl.style.transform = `scale(${mermaidZoomScale})`;
+}
+
+function resetMermaidZoom() {
+  mermaidZoomScale = 1.0;
+  const svgEl = document.querySelector("#mermaidRenderOutput svg");
+  if (svgEl) svgEl.style.transform = "scale(1.0)";
+}
+
+function copyMermaidCode() {
+  const txtArea = document.getElementById("mermaidEditorTextarea");
+  if (txtArea) {
+    navigator.clipboard.writeText(txtArea.value).then(() => {
+      alert("¡Código Mermaid copiado al portapapeles!");
+    });
+  }
+}
+
+function insertMermaidSnippet(type) {
+  const txtArea = document.getElementById("mermaidEditorTextarea");
+  if (!txtArea) return;
+  const snippets = {
+    cond_border: "\n    CondB{¿Línea Blanca?} -->|Sí| ActEvade[setMotors(-220, 220)]",
+    cond_front: "\n    CondF{¿Enemigo al Frente?} -->|Sí| ActAtk[setMotors(255, 255)]",
+    cond_rear: "\n    CondR{¿Enemigo Atrás?} -->|Sí| ActTurn180[setMotors(240, -240)]",
+    act_attack: "\n    ActAttack[Ataque Turbo: setMotors(255, 255)]",
+    act_spin: "\n    ActSpin[Giro Rápido: setMotors(-180, 180)]",
+    act_search: "\n    ActSearch[Búsqueda en Espiral: setMotors(180, 90)]"
+  };
+  if (snippets[type]) {
+    txtArea.value += snippets[type];
+    renderMermaid();
+  }
+}
+
+// ----------------------------------------------------------------------------
+// TRANSPILADOR: DIAGRAMA DE FLUJO MERMAID -> C / ARDUINO
+// ----------------------------------------------------------------------------
+function transpileMermaidToC(mermaidText, botName) {
+  const lines = mermaidText.split("\n");
+  const nodes = {};
+  const edges = [];
+  
+  const edgeRe = /([a-zA-Z0-9_]+)\s*-->\s*(?:\|([^|]+)\|\s*)?([a-zA-Z0-9_]+)/;
+  lines.forEach(line => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("flowchart") || trimmed.startsWith("graph") || trimmed.startsWith("subgraph") || trimmed.startsWith("end")) return;
+    
+    const em = edgeRe.exec(trimmed);
+    if (em) {
+      edges.push({ from: em[1], label: (em[2] || "").trim().toLowerCase(), to: em[3] });
+    }
+    
+    const allMatches = trimmed.matchAll(/([a-zA-Z0-9_]+)\s*(\(\[|\{|\[)([^\}\]]+)(\]\)|\}|\])/g);
+    for (const m of allMatches) {
+      const id = m[1];
+      const type = (m[2] === "{" || m[4] === "}") ? "decision" : (m[2] === "([" ? "start" : "action");
+      const label = m[3].trim();
+      nodes[id] = { id, type, label };
+    }
+  });
+
+  function labelToCondition(label) {
+    const l = label.toLowerCase();
+    if (label.includes("digitalRead") || label.includes("analogRead") || label.includes("isWhiteLine")) {
+      return label.replace(/[¿?]/g, "").trim();
+    }
+    if (l.includes("borde") || l.includes("blanca") || l.includes("linea") || l.includes("ml2")) {
+      if (l.includes("delanter") || l.includes("fl") || l.includes("fr")) {
+        return "isWhiteLine(PIN_LINE_FL) || isWhiteLine(PIN_LINE_FR)";
+      }
+      if (l.includes("traser") || l.includes("rl") || l.includes("rr")) {
+        return "isWhiteLine(PIN_LINE_RL) || isWhiteLine(PIN_LINE_RR)";
+      }
+      return "isWhiteLine(PIN_LINE_FL) || isWhiteLine(PIN_LINE_FR) || isWhiteLine(PIN_LINE_RL) || isWhiteLine(PIN_LINE_RR)";
+    }
+    if (l.includes("frente") || l.includes("frontal") || l.includes("centro") || l.includes("d2") || l.includes("js200_c") || l.includes("rango")) {
+      return "digitalRead(PIN_JS200_C)";
+    }
+    if (l.includes("izq") || l.includes("d4") || l.includes("js200_dl")) {
+      return "digitalRead(PIN_JS200_DL)";
+    }
+    if (l.includes("der") || l.includes("a5") || l.includes("js200_dr")) {
+      return "digitalRead(PIN_JS200_DR)";
+    }
+    if (l.includes("atras") || l.includes("trasero") || l.includes("a3") || l.includes("espalda")) {
+      return "digitalRead(PIN_JS40_FRONT)";
+    }
+    if (l.includes("flanco izq") || l.includes("lateral izq") || l.includes("d0")) {
+      return "digitalRead(PIN_JS40_SL)";
+    }
+    if (l.includes("flanco der") || l.includes("lateral der") || l.includes("d1")) {
+      return "digitalRead(PIN_JS40_SR)";
+    }
+    return "digitalRead(PIN_JS200_C)";
+  }
+
+  function labelToAction(label) {
+    const l = label.toLowerCase();
+    const m = /setMotors\s*\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)/i.exec(label);
+    if (m) {
+      return `setMotors(${m[1]}, ${m[2]});`;
+    }
+    if (l.includes("ataque") || l.includes("turbo") || l.includes("maximo") || l.includes("embestida")) {
+      return "setMotors(SPEED_TURBO, SPEED_TURBO);";
+    }
+    if (l.includes("avanz") || l.includes("adelante") || l.includes("patrol")) {
+      return "setMotors(SPEED_ATTACK, SPEED_ATTACK);";
+    }
+    if (l.includes("evas") || l.includes("retroce") || l.includes("reversa") || l.includes("escape")) {
+      return "setMotors(-SPEED_REVERSE, -SPEED_REVERSE);";
+    }
+    if (l.includes("180") || l.includes("vuelta")) {
+      return "setMotors(SPEED_ATTACK, -SPEED_ATTACK);";
+    }
+    if (l.includes("giro izq") || l.includes("girar izq") || l.includes("izquierda")) {
+      return "setMotors(-SPEED_FLANK, SPEED_FLANK);";
+    }
+    if (l.includes("giro der") || l.includes("girar der") || l.includes("derecha")) {
+      return "setMotors(SPEED_FLANK, -SPEED_FLANK);";
+    }
+    if (l.includes("buscar") || l.includes("espiral") || l.includes("patron")) {
+      return "setMotors(SPEED_SEARCH, SPEED_SEARCH / 2);";
+    }
+    if (l.includes("parar") || l.includes("detener") || l.includes("stop")) {
+      return "setMotors(0, 0);";
+    }
+    return "setMotors(SPEED_SEARCH, SPEED_SEARCH);";
+  }
+
+  let loopBody = "";
+  const decisionNodes = Object.values(nodes).filter(n => n.type === "decision");
+  
+  if (decisionNodes.length > 0) {
+    let isFirst = true;
+    for (const dNode of decisionNodes) {
+      const cond = labelToCondition(dNode.label);
+      const yesEdge = edges.find(e => e.from === dNode.id && (e.label.includes("si") || e.label.includes("sí") || e.label.includes("yes") || e.label.includes("true") || e.label === ""));
+      const noEdge = edges.find(e => e.from === dNode.id && (e.label.includes("no") || e.label.includes("false")));
+
+      let yesAction = "setMotors(SPEED_ATTACK, SPEED_ATTACK);";
+      if (yesEdge && nodes[yesEdge.to]) {
+        yesAction = labelToAction(nodes[yesEdge.to].label);
+      }
+
+      const prefix = isFirst ? "if" : "else if";
+      loopBody += `  ${prefix} (${cond}) {\n    ${yesAction}\n  }\n`;
+      isFirst = false;
+
+      if (noEdge && nodes[noEdge.to] && nodes[noEdge.to].type === "action") {
+        const elseAction = labelToAction(nodes[noEdge.to].label);
+        loopBody += `  else {\n    ${elseAction}\n  }\n`;
+      }
+    }
+  } else {
+    Object.values(nodes).filter(n => n.type === "action").forEach(n => {
+      loopBody += `  ${labelToAction(n.label)}\n`;
+    });
+  }
+
+  return `// ==============================================================
+// CÓDIGO GENERADO AUTOMÁTICAMENTE DESDE DIAGRAMA MERMAID
+// Destino: ${botName}
+// ==============================================================
+#include <Arduino.h>
+
+#define PIN_MICROSTART 11
+#define PIN_LINE_FL    A0
+#define PIN_LINE_FR    A1
+#define PIN_LINE_RL    A2
+#define PIN_LINE_RR    A4
+#define PIN_JS200_C    2
+#define PIN_JS200_DL   4
+#define PIN_JS200_DR   A5
+#define PIN_JS40_FRONT A3
+#define PIN_JS40_SL    0
+#define PIN_JS40_SR    1
+
+#define SPEED_TURBO     255
+#define SPEED_ATTACK    215
+#define SPEED_FLANK     195
+#define SPEED_SEARCH    115
+#define SPEED_REVERSE   225
+#define LINE_THRESHOLD  400
+
+bool isWhiteLine(uint8_t pin) {
+  return analogRead(pin) < LINE_THRESHOLD;
+}
+
+void setMotors(int leftSpeed, int rightSpeed) {
+  // Motores Titan
+}
+
+void setup() {
+  pinMode(PIN_MICROSTART, INPUT);
+  pinMode(PIN_JS200_C, INPUT);
+  pinMode(PIN_JS200_DL, INPUT);
+  pinMode(PIN_JS200_DR, INPUT);
+  pinMode(PIN_JS40_FRONT, INPUT);
+  pinMode(PIN_JS40_SL, INPUT);
+  pinMode(PIN_JS40_SR, INPUT);
+  Serial.begin(115200);
+}
+
+void loop() {
+  if (!digitalRead(PIN_MICROSTART)) {
+    setMotors(0, 0);
+    return;
+  }
+
+  // --- ESTRATEGIA TRANSPILADA DESDE MERMAID ---
+${loopBody}
+}
+`;
+}
+
+function transpileAndApplyFlowchart() {
+  const txtArea = document.getElementById("mermaidEditorTextarea");
+  if (!txtArea) return;
+  const mermaidText = txtArea.value;
+  const botName = flowchartTargetBotId === 1 ? "Robot 1 (Alfa - Azul)" : "Robot 2 (Beta - Rival Rojo)";
+  const generatedC = transpileMermaidToC(mermaidText, botName);
+
+  botCodes[flowchartTargetBotId] = generatedC;
+  if (currentEditingBotId === flowchartTargetBotId) {
+    const codeArea = document.getElementById("codeEditorTextarea");
+    if (codeArea) codeArea.value = generatedC;
+  }
+
+  compileCodeForBot(flowchartTargetBotId);
+  switchView("code");
+  switchCodeBot(flowchartTargetBotId);
+  alert("¡Diagrama Mermaid transpilado con éxito a Código C y asignado a " + botName + "!");
+}
+
+// ----------------------------------------------------------------------------
+// GESTIÓN DE CÓDIGO DUAL (ROBOT 1 vs ROBOT 2)
+// ----------------------------------------------------------------------------
+function switchCodeBot(id) {
+  const codeArea = document.getElementById("codeEditorTextarea");
+  if (codeArea) {
+    botCodes[currentEditingBotId] = codeArea.value;
+  }
+  currentEditingBotId = id;
+  if (codeArea) {
+    codeArea.value = botCodes[id] || "";
+  }
+  const b1 = document.getElementById("codeBotSelect1");
+  const b2 = document.getElementById("codeBotSelect2");
+  if (id === 1) {
+    if (b1) { b1.classList.add("active"); b1.style.borderColor = "#38bdf8"; b1.style.color = "#38bdf8"; }
+    if (b2) { b2.classList.remove("active"); b2.style.borderColor = "#334155"; b2.style.color = "#94a3b8"; }
+  } else {
+    if (b2) { b2.classList.add("active"); b2.style.borderColor = "#ef4444"; b2.style.color = "#ef4444"; }
+    if (b1) { b1.classList.remove("active"); b1.style.borderColor = "#334155"; b1.style.color = "#94a3b8"; }
+  }
+  updateLineNumbers();
+}
+
+function compileCodeForBot(id) {
+  const code = (id === currentEditingBotId && document.getElementById("codeEditorTextarea")) 
+    ? document.getElementById("codeEditorTextarea").value 
+    : (botCodes[id] || "");
+
+  const l = code.match(/void\s+loop\s*\(\s*\)\s*\{([\s\S]*)\}/);
+  if (!l) return false;
+
+  let a = l[1];
+  a = a.replace(/\b(int|float|double|char|bool|uint8_t|int16_t|uint16_t|long|unsigned long)\s+/g, "let ");
+  a = a.replace(/F\((["'][^"']*["'])\)/g, "$1");
+  a = a.replace(/\bdelay\s*\(\s*[^)]+\s*\)\s*;/g, "/* delay */");
+
+  try {
+    const fn = new Function("env", `with (env) { ${a} }`);
+    if (id === 1) {
+      compiledCFunctionBot1 = fn;
+      compiledCFunction = fn;
+    } else {
+      compiledCFunctionBot2 = fn;
+    }
+    return true;
+  } catch (e) {
+    console.error("Error compilando Robot " + id, e);
+    return false;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// FÍSICA Y REGLAS DE COMBATE 1V1 EN DOHYO
+// ----------------------------------------------------------------------------
+function resetBattlePositions() {
+  const tactic = (document.getElementById("startTacticSelect") || {}).value || "face_to_face";
+  dBot.fallen = false;
+  dOpp.fallen = false;
+  dBot.m1Duty = 0; dBot.m2Duty = 0; dBot.m1Rpm = 0; dBot.m2Rpm = 0;
+  dOpp.m1Duty = 0; dOpp.m2Duty = 0; dOpp.m1Rpm = 0; dOpp.m2Rpm = 0;
+
+  if (tactic === "face_to_face") {
+    dBot.x = DCX; dBot.y = DCY + 28; dBot.a = -Math.PI / 2;
+    dOpp.x = DCX; dOpp.y = DCY - 28; dOpp.a = Math.PI / 2;
+  } else if (tactic === "back_to_back") {
+    dBot.x = DCX; dBot.y = DCY + 18; dBot.a = Math.PI / 2;
+    dOpp.x = DCX; dOpp.y = DCY - 18; dOpp.a = -Math.PI / 2;
+  } else if (tactic === "angle_90") {
+    dBot.x = DCX - 25; dBot.y = DCY; dBot.a = 0;
+    dOpp.x = DCX + 25; dOpp.y = DCY; dOpp.a = Math.PI / 2;
+  } else if (tactic === "side_flank") {
+    dBot.x = DCX - 25; dBot.y = DCY + 20; dBot.a = -Math.PI / 4;
+    dOpp.x = DCX + 20; dOpp.y = DCY - 20; dOpp.a = Math.PI;
+  }
+
+  const banner = document.getElementById("battleWinnerBanner");
+  if (banner) banner.style.display = "none";
+}
+
+function changeStartTactic(val) {
+  resetBattlePositions();
+}
+
+function triggerMicrostart5s() {
+  if (countdownInterval) clearInterval(countdownInterval);
+  battleState = "countdown";
+  countdownTimer = 5;
+  resetBattlePositions();
+  const badge = document.getElementById("battleStatusBadge");
+  if (badge) {
+    badge.textContent = "⏱️ MicroStart: 5s";
+    badge.style.color = "#fde047";
+  }
+
+  countdownInterval = setInterval(() => {
+    countdownTimer--;
+    if (badge) {
+      badge.textContent = countdownTimer > 0 ? "⏱️ MicroStart: " + countdownTimer + "s" : "⚔️ ¡EN COMBATE!";
+      badge.style.color = countdownTimer > 0 ? "#fde047" : "#22c55e";
+    }
+    if (countdownTimer <= 0) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+      battleState = "fighting";
+    }
+  }, 1000);
+}
+
+function startDualBattle1v1() {
+  // Asegurar que ambos códigos estén compilados
+  const c1 = compileCodeForBot(1);
+  const c2 = compileCodeForBot(2);
+  battleModeActive = true;
+  simCActive = true;
+  triggerMicrostart5s();
+}
+
+function announceWinner(winnerId) {
+  battleState = "round_over";
+  if (winnerId === 1) {
+    bot1Score++;
+  } else if (winnerId === 2) {
+    bot2Score++;
+  }
+  const s1 = document.getElementById("scoreBot1");
+  const s2 = document.getElementById("scoreBot2");
+  if (s1) s1.textContent = bot1Score;
+  if (s2) s2.textContent = bot2Score;
+
+  const banner = document.getElementById("battleWinnerBanner");
+  if (banner) {
+    banner.style.display = "block";
+    if (winnerId === 1) {
+      banner.innerHTML = '<strong style="color:#38bdf8; font-size:0.85rem;">🏆 ¡VICTORIA DE ROBOT 1 (ALFA)!</strong><br><span style="font-size:0.72rem; color:#94a3b8;">Robot 2 cayó fuera del Dohyo.</span>';
+    } else {
+      banner.innerHTML = '<strong style="color:#ef4444; font-size:0.85rem;">🏆 ¡VICTORIA DE ROBOT 2 (BETA)!</strong><br><span style="font-size:0.72rem; color:#94a3b8;">Robot 1 cayó fuera del Dohyo.</span>';
+    }
+  }
+
+  const badge = document.getElementById("battleStatusBadge");
+  if (badge) {
+    badge.textContent = "Ronda Finalizada";
+    badge.style.color = "#38bdf8";
+  }
+}
+
+</script></head><body><div class="toolbar"><div class="toolbar-group"><div class="brand">⚡ JSumo Proteus Lab</div><div class="view-switcher-group"><button class="view-tab-btn active" id="viewTabCircuit" onclick="switchView('circuit')">
+🔌 Circuito (Proteus)
+</button><button class="view-tab-btn" id="viewTabCode" onclick="switchView('code')">
+💻 Editor C (Robot 1 / Robot 2)
+</button><button class="view-tab-btn" id="viewTabFlowchart" onclick="switchView('flowchart')">
+📊 Diagrama de Flujo (Mermaid)
+</button></div></div><div class="toolbar-group" id="circuitQuickActions"><button class="tool-btn fault-mode" id="alwaysSimBtn" onclick="toggleAlwaysSim()">
+🔥 Simular Siempre (Incluso Mal Conectado): ON
+</button><button class="tool-btn active" id="modeWireBtn" onclick="setTool('wire')">✏️ Cablear Pin a Pin</button><button class="tool-btn" id="modeProbeBtn" onclick="setTool('probe')">🔍 Multímetro</button><button class="tool-btn" id="modeDelBtn" onclick="setTool('delete')">✂️ Cortar Cable</button></div><div class="toolbar-group"><span style="font-size:0.75rem; color:#94a3b8;">Cable:</span><div class="color-swatch selected" style="background:#ef4444" title="Rojo (+11.1V Batería)" onclick="pickColor('#ef4444', this)"></div><div class="color-swatch" style="background:#a16207" title="Marrón (+5V JSumo)" onclick="pickColor('#a16207', this)"></div><div class="color-swatch" style="background:#2563eb" title="Azul (GND JSumo)" onclick="pickColor('#2563eb', this)"></div><div class="color-swatch" style="background:#0a0a0a; border: 1.5px solid #94a3b8;" title="Negro (GND / Masa / Señal)" onclick="pickColor('#0a0a0a', this)"></div><div class="color-swatch" style="background:#f8fafc" title="Blanco (Señal OUT)" onclick="pickColor('#f8fafc', this)"></div><div class="color-swatch" style="background:#eab308" title="Amarillo (Motor M1)" onclick="pickColor('#eab308', this)"></div><div class="color-swatch" style="background:#22c55e" title="Verde (Motor M2)" onclick="pickColor('#22c55e', this)"></div></div><div class="toolbar-group"><button class="tool-btn" onclick="loadWrongPreset()">⚠️ Probar Mal Conectado</button><button class="tool-btn" onclick="loadFullPreset()">✅ Cargar Circuito Perfecto</button><button class="tool-btn" onclick="clearAllWires()">🗑️ Vaciar Cables</button></div></div><div class="multiplayer-bar"><div class="mp-controls"><span style="color:#38bdf8; font-weight:700;">🌐 Sala Multi-PC en Vivo:</span><label>Sala: <input type="text" id="roomInput" class="mp-input" value="SUMO-AULA-1" style="width:115px;" /></label><label>Tu Nombre: <input type="text" id="nameInput" class="mp-input" value="" style="width:105px;" placeholder="Ej. Carlos" /></label><button class="tool-btn active" id="joinRoomBtn" onclick="connectRoom()">🔗 Conectar / Sincronizar Sala</button><button class="tool-btn" onclick="copyShareLink()">📋 Copiar Link de Sala para Alumnos</button><span id="mpStatus" style="color:#94a3b8; font-size:0.76rem;">Conectando sala...</span></div><div class="peer-list" id="peerList"></div></div><div class="guide-banner"><div style="display:flex; gap:6px; align-items:center; flex-shrink:0;"><button class="tool-btn" id="toggleLeftBtn" onclick="toggleLeftPanel()">◀ Ocultar Instructivo</button></div><div id="currentStepBanner" style="flex:1;">
+📘 <strong>Instructivo Pin a Pin:</strong> Selecciona cualquier paso de la columna izquierda para resaltar sus pines en amarillo, o pulsa "Conectar Paso" para cablearlo automáticamente.
+</div><div style="display:flex; gap:6px; align-items:center; flex-shrink:0;"><button class="tool-btn" onclick="connectNextStep()">⚡ Conectar Siguiente Paso</button><button class="tool-btn" id="toggleRightBtn" onclick="toggleRightPanel()">Ocultar Dohyo ▶</button></div></div><div class="workspace"><div class="guide-panel" id="leftSidebar"><div class="guide-header" style="padding:6px 10px;"><div style="display:flex; gap:4px;"><button class="left-tab-btn active" id="leftTabGuide" onclick="switchLeftTab('guide')">📘 Instructivo</button><button class="left-tab-btn" id="leftTabExplainer" onclick="switchLeftTab('explainer')">💡 Explicar Línea C</button><button class="left-tab-btn" id="leftTabCheat" onclick="switchLeftTab('cheat')">📖 Pines & Funciones C</button></div><span id="guideProgressBadge">0 / 40</span></div><div class="guide-steps" id="guideStepsList"></div><div class="cheat-sheet-list" id="cheatSheetList" style="display:none;"></div><div class="code-explainer-panel" id="codeExplainerPanel" style="display:none;"></div></div><div class="canvas-area" id="canvasViewport"><div class="zoom-hud"><button class="tool-btn" style="padding:3px 8px;" onclick="changeZoom(-0.15)" title="Alejar diagrama (-)">➖ Alejar</button><span id="zoomLabel" style="font-family:monospace; font-size:0.78rem; font-weight:700; min-width:44px; text-align:center; color:#fde047;">100%</span><button class="tool-btn" style="padding:3px 8px;" onclick="changeZoom(0.15)" title="Acercar diagrama (+)">➕ Acercar</button><button class="tool-btn" style="padding:3px 8px;" onclick="resetZoom()" title="Restaurar 100%">1:1</button><button class="tool-btn" style="padding:3px 8px;" onclick="fitZoom()" title="Ajustar todo el diagrama a la pantalla">⛶ Ajustar</button></div><svg id="schematic" viewBox="0 0 1440 1020"><defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="blur" /><feComposite in="SourceGraphic" in2="blur" operator="over" /></filter></defs><g id="componentsLayer"></g><g id="wiresLayer"></g><path id="tempWirePath" d="" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="6,4" visibility="hidden" pointer-events="none" /><line id="tempWire" x1="0" y1="0" x2="0" y2="0" stroke="#fde047" stroke-width="2" stroke-dasharray="4,4" visibility="hidden" pointer-events="none" /><circle id="snapRing" cx="0" cy="0" r="12" fill="rgba(250, 204, 21, 0.22)" stroke="#fde047" stroke-width="2.5" visibility="hidden" pointer-events="none" /><g id="pinsLayer"></g><g id="cursorsLayer"></g></svg></div><div class="code-area" id="codeViewport" style="display:none;"><div style="display:flex; justify-content:space-between; align-items:center; background:#020617; border-bottom:1px solid #1e293b; padding:6px 12px; flex-wrap:wrap; gap:8px;"><div style="display:flex; align-items:center; gap:6px;"><span style="font-size:0.75rem; font-weight:700; color:#94a3b8;">Robot en Edición:</span><button class="tool-btn active" id="codeBotSelect1" onclick="switchCodeBot(1)" style="border-color:#38bdf8; color:#38bdf8; font-weight:700;">
+      🤖 Robot 1 (Alfa - Azul)
+    </button><button class="tool-btn" id="codeBotSelect2" onclick="switchCodeBot(2)" style="font-weight:700;">
+      🤖 Robot 2 (Beta - Rival Rojo)
+    </button></div><div style="display:flex; align-items:center; gap:6px;"><button class="tool-btn" onclick="startDualBattle1v1()" style="background:#831843; border-color:#f43f5e; color:#fff; font-weight:700;">
+      ⚔️ Lanzar Batalla 1v1 (Ambos Códigos)
+    </button></div></div><div class="code-topbar"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span style="color:#38bdf8; font-weight:700; font-size:0.78rem;">📝 Plantilla:</span><select id="codeTemplateSelect" class="code-select" onchange="changeCodeTemplate(this.value)"><option value="full_official">🏆 1. Estrategia Completa Oficial (sumobot_jsumo.ino)</option><option value="search_attack">⚔️ 2. Búsqueda y Ataque Frontal (JS200XF)</option><option value="white_line">🛑 3. Evasión de Borde Blanco (Sensores ML2)</option><option value="flank_spin">🔄 4. Reacción Rápida de Flanco 90° (JS40F)</option><option value="diagnostic">🩺 5. Diagnóstico Serial de 11 Sensores</option><option value="blank">📝 6. Plantilla en Blanco para Alumnos</option></select><button class="btn-compile-run" id="compileRunBtn" onclick="compileAndRunCode()">
+▶ Compilar y Ejecutar en Dohyo
+</button><button class="tool-btn" id="simCModeBtn" onclick="toggleSimCMode()" style="font-weight:700;">
+⚡ Simulación C en Dohyo: OFF
+</button></div><div style="display:flex; gap:6px; align-items:center;"><span style="font-size:0.72rem; color:#94a3b8; font-family:monospace; background:#020617; padding:3px 6px; border-radius:4px; border:1px solid #1e293b;">
+ATmega32U4 @ 16MHz (Leonardo)
+</span><button class="tool-btn" id="editorActiveLineBadge" onclick="switchLeftTab('explainer')" title="Ver explicación parte por parte de la línea seleccionada" style="border-color:#38bdf8; color:#38bdf8; font-weight:700;">💡 L1: Explicar</button><button class="tool-btn" onclick="copyEditorCode()" title="Copiar código al portapapeles">📋 Copiar</button><button class="tool-btn" onclick="downloadInoFile()" title="Descargar como archivo sumobot.ino">📥 Descargar .ino</button><button class="tool-btn" onclick="resetCurrentTemplate()" title="Restaurar plantilla original">↺ Restaurar</button></div></div><div class="code-editor-wrapper"><div class="code-line-numbers" id="codeLineNumbers">1</div><textarea id="codeEditorTextarea" class="code-textarea" spellcheck="false" placeholder="// Escribe tu código C / Arduino aquí..."></textarea></div><div class="code-bottom-panel"><div class="code-bottom-tabs"><div style="display:flex; gap:6px; align-items:center;"><button class="bottom-tab-btn active" id="tabAvrConsoleBtn" onclick="switchConsoleTab('compiler')">
+📟 Consola AVR-GCC (Compilador)
+</button><button class="bottom-tab-btn" id="tabSerialMonBtn" onclick="switchConsoleTab('serial')">
+🖥️ Monitor Serial USB (115200 baud)
+</button><span id="compilerStatusBadge" style="font-size:0.72rem; font-weight:700; color:#22c55e; margin-left:8px;">
+● Listo para compilar
+</span></div><div style="display:flex; gap:6px; align-items:center;"><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="clearConsoleLogs()">🗑️ Limpiar</button></div></div><pre class="console-content" id="compilerConsoleOutput">JSumo AVR-GCC Compiler Suite v7.3.0 (Target: ATmega32U4 / Arduino Leonardo)
+Escribe tu código en C o selecciona una plantilla de práctica.
+Pulsa '▶ Compilar y Ejecutar en Dohyo' para cargar el firmware al robot en vivo.</pre><pre class="console-content" id="serialMonitorOutput" style="display:none;"></pre></div></div><div class="flowchart-area" id="flowchartViewport" style="display:none;"><div class="flowchart-topbar"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span style="color:#38bdf8; font-weight:700; font-size:0.8rem;">📊 Estrategia Mermaid:</span><select id="flowchartTemplateSelect" class="code-select" onchange="loadFlowchartTemplate(this.value)"><option value="complete_official">🏆 1. Estrategia Completa JSumo (Borde + Sensores + Ataque + Búsqueda)</option><option value="aggressive_attack">⚔️ 2. Ataque Frontal Agresivo (JS200XF Turbo)</option><option value="white_evasion">🛑 3. Evasión Rápida de Borde Blanco (ML2 Delanteros y Traseros)</option><option value="spiral_search">🔄 4. Búsqueda Táctica en Espiral y Giros</option><option value="rear_counter">🛡️ 5. Trampa y Reacción Rápida a Rival Trasero (JS40 A3)</option></select><div style="display:flex; align-items:center; gap:4px; margin-left:6px; background:#020617; padding:3px 6px; border-radius:6px; border:1px solid #1e293b;"><span style="font-size:0.72rem; color:#94a3b8;">🎯 Asignar a:</span><button type="button" class="tool-btn active" id="flowTargetBot1Btn" onclick="setFlowchartTargetBot(1)" style="padding:2px 7px; font-size:0.72rem;">🤖 Robot 1 (Alfa)</button><button type="button" class="tool-btn" id="flowTargetBot2Btn" onclick="setFlowchartTargetBot(2)" style="padding:2px 7px; font-size:0.72rem;">🤖 Robot 2 (Beta)</button></div><button class="btn-compile-run" onclick="transpileAndApplyFlowchart()" style="background:#0284c7; color:#fff; font-weight:700; padding:6px 12px; border-radius:6px; border:none; cursor:pointer; font-size:0.78rem; display:flex; align-items:center; gap:5px;">
+        ⚡ Convertir Diagrama a Código C y Enviar
+      </button></div><div style="display:flex; gap:6px; align-items:center;"><button class="tool-btn" onclick="zoomMermaid(0.15)" title="Acercar diagrama">➕ Acercar</button><button class="tool-btn" onclick="zoomMermaid(-0.15)" title="Alejar diagrama">➖ Alejar</button><button class="tool-btn" onclick="resetMermaidZoom()" title="Restablecer tamaño">↺ 1:1</button><button class="tool-btn" onclick="copyMermaidCode()" title="Copiar código Mermaid">📋 Copiar</button></div></div><div class="flowchart-split"><div class="flowchart-editor-pane"><div style="padding:6px 10px; background:#0f172a; border-bottom:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center;"><span style="font-size:0.75rem; color:#38bdf8; font-weight:700;">Código Mermaid (.mmd)</span><span id="mermaidStatusBadge" style="font-size:0.7rem; color:#22c55e; font-family:monospace;">● Diagrama Renderizado</span></div><textarea id="mermaidEditorTextarea" spellcheck="false" style="flex:1; background:#050914; color:#e2e8f0; font-family:Consolas, Monaco, 'Courier New', monospace; font-size:0.78rem; line-height:1.45; padding:10px; border:none; resize:none; outline:none; white-space:pre;"></textarea><div style="padding:6px 10px; background:#090d16; border-top:1px solid #1e293b; display:flex; flex-wrap:wrap; gap:4px; font-size:0.7rem;"><span style="color:#64748b; font-weight:600; margin-right:4px;">Insertar rápido:</span><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_border')">🛑 ¿Borde?</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_front')">👁️ ¿Frente?</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('cond_rear')">🔄 ¿Atrás?</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_attack')">⚔️ Ataque 255</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_spin')">↩️ Giro</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="insertMermaidSnippet('act_search')">🔍 Búsqueda</button></div></div><div id="mermaidRenderWrapper" class="flowchart-preview-pane"><div id="mermaidRenderOutput" style="transform-origin:center center; transition:transform 0.15s ease-out; min-width:100%; display:flex; justify-content:center;"></div></div></div></div><div class="instruments" id="rightSidebar"><div class="inst-card"><div class="battle-hud-panel"><div class="battle-score-row"><div style="display:flex; gap:8px; align-items:center;"><span style="font-size:0.75rem; font-weight:800; color:#38bdf8;">Alfa: <span id="scoreBot1">0</span></span><span style="font-size:0.7rem; color:#64748b;">vs</span><span style="font-size:0.75rem; font-weight:800; color:#ef4444;">Beta: <span id="scoreBot2">0</span></span></div><span id="battleStatusBadge" style="font-size:0.68rem; padding:1px 6px; border-radius:3px; background:#1e293b; color:#94a3b8; font-weight:600;">Modo Libre</span></div><div style="display:flex; gap:4px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:4px;"><button class="tool-btn" id="btnStartBattle" onclick="startDualBattle1v1()" style="padding:2px 7px; font-size:0.7rem; background:#0284c7; color:#fff; border-color:#38bdf8; font-weight:700;">
+      ⚔️ Batalla 1v1
+    </button><button class="tool-btn" id="btnMicrostart5s" onclick="triggerMicrostart5s()" style="padding:2px 6px; font-size:0.7rem; color:#fde047; font-weight:700;">
+      ⏱️ MicroStart 5s
+    </button><select id="startTacticSelect" onchange="changeStartTactic(this.value)" style="background:#0f172a; color:#f8fafc; border:1px solid #334155; font-size:0.68rem; padding:2px 4px; border-radius:4px;"><option value="face_to_face">⚔️ Frente a Frente</option><option value="back_to_back">🔄 Espalda con Espalda</option><option value="angle_90">📐 En Ángulo 90°</option><option value="side_flank">🛡️ Ataque Flanco</option></select><button class="tool-btn" onclick="resetBattlePositions()" style="padding:2px 6px; font-size:0.68rem;">↺ Reiniciar</button></div></div><div id="battleWinnerBanner" class="battle-winner-banner"></div><div class="inst-title"><span>Comportamiento y 11 Sensores en Dohyo</span><div style="display:flex; gap:4px;"><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="clearManualOverrides()" title="Devolver todos los sensores a detección automática del Dohyo">🔄 Auto</button><button class="tool-btn" style="padding:2px 6px; font-size:0.68rem;" onclick="resetDohyoBot()">↺ Centrar</button></div></div><canvas id="dohyoSim" width="246" height="236"></canvas><div style="font-size:0.72rem; color:#94a3b8; margin-top:4px; text-align:center;" id="dohyoStatus">
+Arrastra el Oponente (Rojo) por los 6 rayos IR o toca los sensores.
+</div><div id="sensorMatrixHud" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:3px; margin-top:6px; font-size:0.64rem; font-family:monospace;"></div></div><div class="inst-card"><div class="inst-title"><span>Multímetro Digital (DMM)</span><span style="color:#22c55e; font-weight:700;">EN VIVO</span></div><div class="dmm-screen"><div><div class="dmm-val" id="dmmVal">0.00 V</div><div class="dmm-sub" id="dmmNode">Toca un pin con 🔍</div></div><div style="text-align:right; font-size:0.74rem;" id="fsmText">FSM: ACTIVO</div></div></div><div class="inst-card"><div class="inst-title"><span>Osciloscopio PWM (M1 / M2)</span><span>20 kHz</span></div><canvas id="scopeCanvas" width="310" height="68"></canvas></div><div class="inst-card" style="flex:1;"><div class="inst-title"><span>Diagnóstico Eléctrico y Fallos</span><span id="wireCountBadge">0 cables</span></div><ul class="diag-list" id="diagList"></ul></div></div></div><script>
+var currentView="circuit",simCActive=!1,compiledCFunction=null,currentLeftTab="guide",lastSerialPrintTs=0,serialLogBuffer=[];let alwaysSimulate=!0,currentTool="wire",currentWireColor="#ef4444",selectedPin=null,probedPinId=null,highlightedStepIdx=0,wires=[],pinVoltages={},m1Duty=0,m2Duty=0,m1Rpm=0,m2Rpm=0,motorAngle1=0,motorAngle2=0,reversePolarity=!1,shortCircuit=!1,boardPowered=!1;const compStates={sw_master:!0,microstart:!0,js200_c:!1,js200_dl:!1,js200_dr:!1,js40_f:!1,js40_sl:!1,js40_sr:!1,ml2_fl:!1,ml2_fr:!1,ml2_rl:!1,ml2_rr:!1},COMPONENTS=[{id:"xmotion",title:"JSUMO XMOTION MEGA V2",subtitle:"ATmega32U4 (Leonardo) · Dual 30A H-Bridge · 5V SMPS",x:470,y:170,w:450,h:640,fill:"#0f172a",stroke:"#38bdf8",isBoard:!0,pins:[{id:"xm_pwr_pos",label:"PWR + (11.1V)",rx:0,ry:95,dir:"left"},{id:"xm_pwr_neg",label:"PWR - (GND)",rx:0,ry:135,dir:"left"},{id:"xm_m1a",label:"M1+ (Motor Izq +)",rx:0,ry:205,dir:"left"},{id:"xm_m1b",label:"M1- (Motor Izq -)",rx:0,ry:245,dir:"left"},{id:"xm_m2a",label:"M2+ (Motor Der +)",rx:0,ry:315,dir:"left"},{id:"xm_m2b",label:"M2- (Motor Der -)",rx:0,ry:355,dir:"left"},{id:"xm_a0",label:"A0 (Línea Del-Izq)",rx:0,ry:440,dir:"left"},{id:"xm_a1",label:"A1 (Línea Del-Der)",rx:0,ry:480,dir:"left"},{id:"xm_a2",label:"A2 (Línea Tras-Izq)",rx:0,ry:520,dir:"left"},{id:"xm_a4",label:"A4 (Línea Tras-Der)",rx:0,ry:560,dir:"left"},{id:"xm_5v_1",label:"+5V",rx:110,ry:0,dir:"top"},{id:"xm_5v_2",label:"+5V",rx:175,ry:0,dir:"top"},{id:"xm_gnd_1",label:"GND",rx:275,ry:0,dir:"top"},{id:"xm_gnd_2",label:"GND",rx:340,ry:0,dir:"top"},{id:"xm_5v_3",label:"+5V",rx:110,ry:640,dir:"bottom"},{id:"xm_5v_4",label:"+5V",rx:175,ry:640,dir:"bottom"},{id:"xm_gnd_3",label:"GND",rx:275,ry:640,dir:"bottom"},{id:"xm_gnd_4",label:"GND",rx:340,ry:640,dir:"bottom"},{id:"xm_d2",label:"D2 (JS200 Centro)",rx:450,ry:110,dir:"right"},{id:"xm_d4",label:"D4 (JS200 Diag Izq)",rx:450,ry:185,dir:"right"},{id:"xm_a5",label:"A5 (JS200 Diag Der)",rx:450,ry:260,dir:"right"},{id:"xm_a3",label:"A3 (JS40 Trasero)",rx:450,ry:335,dir:"right"},{id:"xm_d0",label:"D0 (JS40 Lat Izq)",rx:450,ry:410,dir:"right"},{id:"xm_d1",label:"D1 (JS40 Lat Der)",rx:450,ry:485,dir:"right"},{id:"xm_d11",label:"D11 (MicroStart IR)",rx:450,ry:560,dir:"right"}]},{id:"lipo",title:"OVONIC LiPo 3S (11.1V)",subtitle:"1300mAh 120C · Enchufe XT60",x:35,y:35,w:215,h:110,fill:"#3b0764",stroke:"#a855f7",pins:[{id:"bat_pos",label:"+11.1V (Rojo)",rx:215,ry:62,dir:"right"},{id:"bat_neg",label:"GND (Negro)",rx:215,ry:90,dir:"right"}]},{id:"sw_master",title:"Switch Maestro",subtitle:"Click: ON / OFF",x:280,y:35,w:150,h:95,fill:"#1e293b",stroke:"#f59e0b",toggleKey:"sw_master",pins:[{id:"sw_in",label:"IN",rx:0,ry:68,dir:"left"},{id:"sw_out",label:"OUT",rx:150,ry:68,dir:"right"}]},{id:"motor_l",title:"Motores Titan Izq (M1)",subtitle:"12V 500RPM",x:35,y:175,w:235,h:115,fill:"#1e293b",stroke:"#eab308",isMotor:1,pins:[{id:"mot_l_a",label:"MOTOR +",rx:235,ry:62,dir:"right"},{id:"mot_l_b",label:"MOTOR -",rx:235,ry:92,dir:"right"}]},{id:"motor_r",title:"Motores Titan Der (M2)",subtitle:"12V 500RPM",x:35,y:310,w:235,h:115,fill:"#1e293b",stroke:"#22c55e",isMotor:2,pins:[{id:"mot_r_a",label:"MOTOR +",rx:235,ry:62,dir:"right"},{id:"mot_r_b",label:"MOTOR -",rx:235,ry:92,dir:"right"}]},{id:"ml2_fl",title:"ML2 #1 (Del-Izq)",subtitle:"Click: Piso / Línea",x:35,y:450,w:235,h:120,fill:"#064e3b",stroke:"#10b981",toggleKey:"ml2_fl",isLine:!0,pins:[{id:"ml2_fl_vcc",label:"+5V",rx:235,ry:56,dir:"right"},{id:"ml2_fl_gnd",label:"GND",rx:235,ry:80,dir:"right"},{id:"ml2_fl_out",label:"OUT1",rx:235,ry:104,dir:"right"}]},{id:"ml2_fr",title:"ML2 #2 (Del-Der)",subtitle:"Click: Piso / Línea",x:35,y:585,w:235,h:120,fill:"#064e3b",stroke:"#10b981",toggleKey:"ml2_fr",isLine:!0,pins:[{id:"ml2_fr_vcc",label:"+5V",rx:235,ry:56,dir:"right"},{id:"ml2_fr_gnd",label:"GND",rx:235,ry:80,dir:"right"},{id:"ml2_fr_out",label:"OUT1",rx:235,ry:104,dir:"right"}]},{id:"ml2_rl",title:"ML2 #3 (Tras-Izq)",subtitle:"Click: Piso / Línea",x:35,y:720,w:235,h:120,fill:"#064e3b",stroke:"#10b981",toggleKey:"ml2_rl",isLine:!0,pins:[{id:"ml2_rl_vcc",label:"+5V",rx:235,ry:56,dir:"right"},{id:"ml2_rl_gnd",label:"GND",rx:235,ry:80,dir:"right"},{id:"ml2_rl_out",label:"OUT1",rx:235,ry:104,dir:"right"}]},{id:"ml2_rr",title:"ML2 #4 (Tras-Der)",subtitle:"Click: Piso / Línea",x:35,y:855,w:235,h:120,fill:"#064e3b",stroke:"#10b981",toggleKey:"ml2_rr",isLine:!0,pins:[{id:"ml2_rr_vcc",label:"+5V",rx:235,ry:56,dir:"right"},{id:"ml2_rr_gnd",label:"GND",rx:235,ry:80,dir:"right"},{id:"ml2_rr_out",label:"OUT1",rx:235,ry:104,dir:"right"}]},{id:"js200_c",title:"JS200XF Centro (200cm)",subtitle:"Click: Libre / Oponente",x:1120,y:35,w:280,h:120,fill:"#172554",stroke:"#38bdf8",toggleKey:"js200_c",pins:[{id:"j2c_vcc",label:"Marrón (+5V)",rx:0,ry:56,dir:"left"},{id:"j2c_gnd",label:"Azul (GND)",rx:0,ry:80,dir:"left"},{id:"j2c_out",label:"Negro (OUT)",rx:0,ry:104,dir:"left"}]},{id:"js200_dl",title:"JS200XF Diag Izq (200cm)",subtitle:"Click: Libre / Oponente",x:1120,y:170,w:280,h:120,fill:"#172554",stroke:"#38bdf8",toggleKey:"js200_dl",pins:[{id:"j2l_vcc",label:"Marrón (+5V)",rx:0,ry:56,dir:"left"},{id:"j2l_gnd",label:"Azul (GND)",rx:0,ry:80,dir:"left"},{id:"j2l_out",label:"Negro (OUT)",rx:0,ry:104,dir:"left"}]},{id:"js200_dr",title:"JS200XF Diag Der (200cm)",subtitle:"Click: Libre / Oponente",x:1120,y:305,w:280,h:120,fill:"#172554",stroke:"#38bdf8",toggleKey:"js200_dr",pins:[{id:"j2r_vcc",label:"Marrón (+5V)",rx:0,ry:56,dir:"left"},{id:"j2r_gnd",label:"Azul (GND)",rx:0,ry:80,dir:"left"},{id:"j2r_out",label:"Negro (OUT)",rx:0,ry:104,dir:"left"}]},{id:"js40_f",title:"JS40F Trasero / Espalda (40cm)",subtitle:"Click: Libre / Oponente Detrás (180°)",x:1120,y:440,w:280,h:120,fill:"#3f2e05",stroke:"#f59e0b",toggleKey:"js40_f",pins:[{id:"j4f_vcc",label:"Marrón (+5V)",rx:0,ry:56,dir:"left"},{id:"j4f_gnd",label:"Azul (GND)",rx:0,ry:80,dir:"left"},{id:"j4f_out",label:"Negro (OUT)",rx:0,ry:104,dir:"left"}]},{id:"js40_sl",title:"JS40F Lateral 90° Izq",subtitle:"Click: Libre / Oponente",x:1120,y:575,w:280,h:120,fill:"#3f2e05",stroke:"#f59e0b",toggleKey:"js40_sl",pins:[{id:"j4l_vcc",label:"Marrón (+5V)",rx:0,ry:56,dir:"left"},{id:"j4l_gnd",label:"Azul (GND)",rx:0,ry:80,dir:"left"},{id:"j4l_out",label:"Negro (OUT)",rx:0,ry:104,dir:"left"}]},{id:"js40_sr",title:"JS40F Lateral 90° Der",subtitle:"Click: Libre / Oponente",x:1120,y:710,w:280,h:120,fill:"#3f2e05",stroke:"#f59e0b",toggleKey:"js40_sr",pins:[{id:"j4r_vcc",label:"Marrón (+5V)",rx:0,ry:56,dir:"left"},{id:"j4r_gnd",label:"Azul (GND)",rx:0,ry:80,dir:"left"},{id:"j4r_out",label:"Negro (OUT)",rx:0,ry:104,dir:"left"}]},{id:"microstart",title:"JSumo MicroStart IR",subtitle:"Click: START / STOP",x:1120,y:845,w:280,h:120,fill:"#14532d",stroke:"#22c55e",toggleKey:"microstart",pins:[{id:"ms_vcc",label:"+5V",rx:0,ry:56,dir:"left"},{id:"ms_gnd",label:"GND (-)",rx:0,ry:80,dir:"left"},{id:"ms_out",label:"SIGNAL (OUT)",rx:0,ry:104,dir:"left"}]}],GUIDE_STEPS=[{group:"1. Alimentación LiPo 3S (11.1V)",from:"bat_pos",to:"sw_in",color:"#ef4444",desc:"Batería +11.1V → Switch IN"},{group:"1. Alimentación LiPo 3S (11.1V)",from:"sw_out",to:"xm_pwr_pos",color:"#ef4444",desc:"Switch OUT → XMotion PWR+"},{group:"1. Alimentación LiPo 3S (11.1V)",from:"bat_neg",to:"xm_pwr_neg",color:"#2563eb",desc:"Batería GND → XMotion PWR-"},{group:"2. Motores Titan 12V 500RPM",from:"mot_l_a",to:"xm_m1a",color:"#eab308",desc:"Motor Izq (+) → Bornera M1+"},{group:"2. Motores Titan 12V 500RPM",from:"mot_l_b",to:"xm_m1b",color:"#eab308",desc:"Motor Izq (-) → Bornera M1-"},{group:"2. Motores Titan 12V 500RPM",from:"mot_r_a",to:"xm_m2a",color:"#22c55e",desc:"Motor Der (+) → Bornera M2+"},{group:"2. Motores Titan 12V 500RPM",from:"mot_r_b",to:"xm_m2b",color:"#22c55e",desc:"Motor Der (-) → Bornera M2-"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_fl_vcc",to:"xm_5v_3",color:"#a16207",desc:"ML2 #1 Del-Izq (+5V) → Bus +5V"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_fl_gnd",to:"xm_gnd_3",color:"#2563eb",desc:"ML2 #1 Del-Izq (GND) → Bus GND"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_fl_out",to:"xm_a0",color:"#e2e8f0",desc:"ML2 #1 Del-Izq (OUT1) → Pin A0"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_fr_vcc",to:"xm_5v_3",color:"#a16207",desc:"ML2 #2 Del-Der (+5V) → Bus +5V"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_fr_gnd",to:"xm_gnd_3",color:"#2563eb",desc:"ML2 #2 Del-Der (GND) → Bus GND"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_fr_out",to:"xm_a1",color:"#e2e8f0",desc:"ML2 #2 Del-Der (OUT1) → Pin A1"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_rl_vcc",to:"xm_5v_4",color:"#a16207",desc:"ML2 #3 Tras-Izq (+5V) → Bus +5V"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_rl_gnd",to:"xm_gnd_4",color:"#2563eb",desc:"ML2 #3 Tras-Izq (GND) → Bus GND"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_rl_out",to:"xm_a2",color:"#e2e8f0",desc:"ML2 #3 Tras-Izq (OUT1) → Pin A2"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_rr_vcc",to:"xm_5v_4",color:"#a16207",desc:"ML2 #4 Tras-Der (+5V) → Bus +5V"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_rr_gnd",to:"xm_gnd_4",color:"#2563eb",desc:"ML2 #4 Tras-Der (GND) → Bus GND"},{group:"3. Sensores de Línea (4× ML2)",from:"ml2_rr_out",to:"xm_a4",color:"#e2e8f0",desc:"ML2 #4 Tras-Der (OUT1) → Pin A4"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2c_vcc",to:"xm_5v_1",color:"#a16207",desc:"JS200XF Centro Marrón → +5V"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2c_gnd",to:"xm_gnd_1",color:"#2563eb",desc:"JS200XF Centro Azul → GND"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2c_out",to:"xm_d2",color:"#e2e8f0",desc:"JS200XF Centro Negro → Pin D2"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2l_vcc",to:"xm_5v_1",color:"#a16207",desc:"JS200XF Diag Izq Marrón → +5V"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2l_gnd",to:"xm_gnd_1",color:"#2563eb",desc:"JS200XF Diag Izq Azul → GND"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2l_out",to:"xm_d4",color:"#e2e8f0",desc:"JS200XF Diag Izq Negro → Pin D4"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2r_vcc",to:"xm_5v_1",color:"#a16207",desc:"JS200XF Diag Der Marrón → +5V"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2r_gnd",to:"xm_gnd_1",color:"#2563eb",desc:"JS200XF Diag Der Azul → GND"},{group:"4. Largo Alcance (3× JS200XF)",from:"j2r_out",to:"xm_a5",color:"#e2e8f0",desc:"JS200XF Diag Der Negro → Pin A5"},{group:"5. Corto Alcance (3× JS40F)",from:"j4f_vcc",to:"xm_5v_2",color:"#a16207",desc:"JS40F Trasero Marrón → +5V"},{group:"5. Corto Alcance (3× JS40F)",from:"j4f_gnd",to:"xm_gnd_2",color:"#2563eb",desc:"JS40F Trasero Azul → GND"},{group:"5. Corto Alcance (3× JS40F)",from:"j4f_out",to:"xm_a3",color:"#e2e8f0",desc:"JS40F Trasero Negro → Pin A3"},{group:"5. Corto Alcance (3× JS40F)",from:"j4l_vcc",to:"xm_5v_2",color:"#a16207",desc:"JS40F Lat Izq Marrón → +5V"},{group:"5. Corto Alcance (3× JS40F)",from:"j4l_gnd",to:"xm_gnd_2",color:"#2563eb",desc:"JS40F Lat Izq Azul → GND"},{group:"5. Corto Alcance (3× JS40F)",from:"j4l_out",to:"xm_d0",color:"#e2e8f0",desc:"JS40F Lat Izq Negro → Pin D0"},{group:"5. Corto Alcance (3× JS40F)",from:"j4r_vcc",to:"xm_5v_2",color:"#a16207",desc:"JS40F Lat Der Marrón → +5V"},{group:"5. Corto Alcance (3× JS40F)",from:"j4r_gnd",to:"xm_gnd_2",color:"#2563eb",desc:"JS40F Lat Der Azul → GND"},{group:"5. Corto Alcance (3× JS40F)",from:"j4r_out",to:"xm_d1",color:"#e2e8f0",desc:"JS40F Lat Der Negro → Pin D1"},{group:"6. Módulo de Arranque IR",from:"ms_vcc",to:"xm_5v_4",color:"#a16207",desc:"MicroStart (+5V) → Bus +5V"},{group:"6. Módulo de Arranque IR",from:"ms_gnd",to:"xm_gnd_4",color:"#2563eb",desc:"MicroStart (GND) → Bus GND"},{group:"6. Módulo de Arranque IR",from:"ms_out",to:"xm_d11",color:"#22c55e",desc:"MicroStart (SIGNAL) → Pin D11"}],pinMap={};COMPONENTS.forEach(t=>{t.pins.forEach(e=>{pinMap[e.id]={...e,compId:t.id,x:t.x+e.rx,y:t.y+e.ry}})});const myClientId="st_"+Math.random().toString(36).slice(2,8),PEER_COLORS=["#38bdf8","#4ade80","#f472b6","#facc15","#fb923c","#a78bfa"],myColor=PEER_COLORS[Math.floor(Math.random()*PEER_COLORS.length)];let myName="Alumno-"+Math.floor(10+Math.random()*89),currentRoom="SUMO-AULA-1",mqttSocket=null,mqttConnected=!1,bcChannel=null;const remotePeers={},urlParams=new URLSearchParams(window.location.search);urlParams.get("room")&&(currentRoom=urlParams.get("room")),document.getElementById("roomInput").value=currentRoom,document.getElementById("nameInput").value=myName;function encodeMqttLen(t){const e=[];do{let n=t%128;t=Math.floor(t/128),t>0&&(n|=128),e.push(n)}while(t>0);return e}function encodeMqttStr(t){const e=new TextEncoder().encode(t);return[e.length>>8&255,e.length&255,...e]}function sendMqttConnect(t,e){const n=[0,4,77,81,84,84,4,2,0,60],o=encodeMqttStr(e),i=n.length+o.length;t.send(new Uint8Array([16,...encodeMqttLen(i),...n,...o]))}function sendMqttSubscribe(t,e){const o=[0,1,...encodeMqttStr(e),0];t.send(new Uint8Array([130,...encodeMqttLen(o.length),...o]))}function sendMqttPublish(t,e,n){if(!t||t.readyState!==1)return;const o=encodeMqttStr(e),i=new TextEncoder().encode(JSON.stringify(n)),r=o.length+i.length,l=new Uint8Array(1+encodeMqttLen(r).length+r);let a=0;l[a++]=48,encodeMqttLen(r).forEach(c=>l[a++]=c),o.forEach(c=>l[a++]=c),l.set(i,a),t.send(l)}function connectRoom(){if(currentRoom=(document.getElementById("roomInput").value||"SUMO-AULA-1").trim().toUpperCase(),myName=(document.getElementById("nameInput").value||myName).trim(),bcChannel&&bcChannel.close(),bcChannel=new BroadcastChannel("jsumo_room_"+currentRoom),bcChannel.onmessage=e=>handleIncomingMessage(e.data),mqttSocket)try{mqttSocket.close()}catch{}const t=document.getElementById("mpStatus");t.textContent=`Conectando a sala ${currentRoom}...`,t.style.color="#facc15";try{const e=new WebSocket("wss://broker.emqx.io:8084/mqtt","mqtt");e.binaryType="arraybuffer",mqttSocket=e,e.onopen=()=>{sendMqttConnect(e,myClientId)},e.onmessage=n=>{const o=new Uint8Array(n.data),i=o[0]>>4;if(i===2)mqttConnected=!0,t.textContent=`🟢 Conectado en vivo (${currentRoom})`,t.style.color="#4ade80",sendMqttSubscribe(e,"jsumo/lab/v2/"+currentRoom),broadcastState("join");else if(i===3){let r=1,l=1,a=0,c;do c=o[r++],a+=(c&127)*l,l*=128;while(c&128);const s=o[r]<<8|o[r+1];r+=2+s;const d=new TextDecoder().decode(o.slice(r));try{handleIncomingMessage(JSON.parse(d))}catch{}}},e.onerror=()=>{t.textContent=`Modo Local Activo (${currentRoom})`}}catch{t.textContent=`Modo Local Activo (${currentRoom})`}renderPeers()}function broadcastState(t,e={}){const n={sender:myClientId,name:myName,color:myColor,type:t,wires,compStates,opp:dOpp,ts:Date.now(),...e};bcChannel&&bcChannel.postMessage(n),mqttSocket&&mqttConnected&&sendMqttPublish(mqttSocket,"jsumo/lab/v2/"+currentRoom,n)}function handleIncomingMessage(t){!t||t.sender===myClientId||(remotePeers[t.sender]={name:t.name||"Alumno",color:t.color||"#38bdf8",x:t.cx||0,y:t.cy||0,lastSeen:Date.now()},t.type==="sync_wires"||t.type==="sync_all"?Array.isArray(t.wires)&&(wires=t.wires,t.compStates&&Object.assign(compStates,t.compStates),solveCircuit(),renderSchematic()):t.type==="join"?broadcastState("sync_all"):t.type==="cursor"&&renderRemoteCursors(),renderPeers())}function renderPeers(){const t=document.getElementById("peerList"),e=Date.now(),n=Object.values(remotePeers).filter(i=>e-i.lastSeen<45e3),o=[{name:myName+" (Tú)",color:myColor},...n];t.innerHTML=o.map(i=>`
+<span class="peer-pill" style="background:${i.color};">● ${i.name}</span>
+`).join("")}function renderRemoteCursors(){const t=document.getElementById("cursorsLayer");t.innerHTML="";const e=Date.now();Object.values(remotePeers).forEach(n=>{if(e-n.lastSeen>15e3||!n.x)return;const o=document.createElementNS("http://www.w3.org/2000/svg","g"),i=document.createElementNS("http://www.w3.org/2000/svg","circle");i.setAttribute("cx",n.x),i.setAttribute("cy",n.y),i.setAttribute("r",6),i.setAttribute("fill",n.color),o.appendChild(i);const r=document.createElementNS("http://www.w3.org/2000/svg","text");r.setAttribute("x",n.x+10),r.setAttribute("y",n.y+4),r.setAttribute("fill",n.color),r.setAttribute("font-size","11"),r.setAttribute("font-weight","bold"),r.textContent=n.name,o.appendChild(r),t.appendChild(o)})}function copyShareLink(){const t=new URL(window.location.href);t.searchParams.set("room",currentRoom),navigator.clipboard.writeText(t.toString()),alert(`Link de la sala "${currentRoom}" copiado. Pásalo a tus alumnos para que se conecten desde sus PCs.`)}setInterval(()=>{mqttSocket&&mqttSocket.readyState===1&&mqttSocket.send(new Uint8Array([192,0])),renderPeers()},2e4);function buildNets(){const t={};Object.keys(pinMap).forEach(o=>t[o]=o);function e(o){return t[o]===o?o:t[o]=e(t[o])}function n(o,i){const r=e(o),l=e(i);r!==l&&(t[r]=l)}return["xm_5v_2","xm_5v_3","xm_5v_4"].forEach(o=>n("xm_5v_1",o)),["xm_gnd_1","xm_gnd_2","xm_gnd_3","xm_gnd_4"].forEach(o=>n("xm_pwr_neg",o)),compStates.sw_master&&n("sw_in","sw_out"),wires.forEach(o=>n(o.from,o.to)),{find:e,sameNet:(o,i)=>e(o)===e(i)}}function renderGuideList(){const{sameNet:t}=buildNets(),e=document.getElementById("guideStepsList");let n="",o="",i=0,r=-1;GUIDE_STEPS.forEach((a,c)=>{const s=t(a.from,a.to);s?i++:r===-1&&(r=c),a.group!==o&&(o=a.group,n+=`<div class="step-group-title">${a.group}</div>`),n+=`
+<div class="step-card ${s?"done":""} ${c===highlightedStepIdx?"current":""}" onclick="selectGuideStep(${c})"><div style="display:flex; align-items:center; gap:6px;"><span>${s?"✅":"⬜"}</span><span class="step-color-dot" style="background:${a.color}"></span><span>${a.desc}</span></div><button class="tool-btn" style="padding:2px 6px; font-size:0.7rem;" onclick="event.stopPropagation(); connectSingleStep(${c})">+</button></div>
+`}),e.innerHTML=n,document.getElementById("guideProgressBadge").textContent=`${i} / ${GUIDE_STEPS.length}`;const l=GUIDE_STEPS[highlightedStepIdx]||GUIDE_STEPS[0];l&&(document.getElementById("currentStepBanner").innerHTML=`📘 <strong>Paso Guiado (${highlightedStepIdx+1}/${GUIDE_STEPS.length}):</strong> Conecta <strong>${pinMap[l.from].label}</strong> → <strong>${pinMap[l.to].label}</strong> (los dos pines parpadean en amarillo en el plano).`)}function selectGuideStep(t){highlightedStepIdx=t,currentWireColor=GUIDE_STEPS[t].color,renderGuideList(),renderSchematic()}function connectSingleStep(t){const e=GUIDE_STEPS[t];wires.some(o=>o.from===e.from&&o.to===e.to||o.from===e.to&&o.to===e.from)||wires.push({from:e.from,to:e.to,color:e.color}),t+1<GUIDE_STEPS.length&&(highlightedStepIdx=t+1),solveCircuit(),renderSchematic(),broadcastState("sync_wires")}function connectNextStep(){const{sameNet:t}=buildNets(),e=GUIDE_STEPS.findIndex(n=>!t(n.from,n.to));e!==-1&&connectSingleStep(e)}function solveCircuit(){pinVoltages={},reversePolarity=!1,shortCircuit=!1,boardPowered=!1;const{find:t,sameNet:e}=buildNets(),n={},o=[];n[t("bat_neg")]=0,n[t("bat_pos")]=11.1,e("bat_pos","bat_neg")?(shortCircuit=!0,o.push({type:"err",msg:"💥 CORTOCIRCUITO DIRECTO entre +11.1V y GND!"})):e("xm_pwr_pos","bat_neg")&&e("xm_pwr_neg","bat_pos")?(reversePolarity=!0,o.push({type:"err",msg:"⚠️ POLARIDAD INVERTIDA en PWR+/PWR-: Protección MOSFET activada."})):e("xm_pwr_pos","bat_pos")&&e("xm_pwr_neg","bat_neg")?(boardPowered=!0,n[t("xm_5v_1")]=5,o.push({type:"ok",msg:"✓ XMotion Mega V2 energizada (11.1V) y bus +5.0V activo."})):o.push({type:"warn",msg:alwaysSimulate?"⚠️ Placa sin batería 11.1V (Simulando con energía auxiliar para probar comportamiento en vivo).":"Placa apagada: conecta Batería +11.1V y GND a PWR+/PWR-."}),alwaysSimulate&&!boardPowered&&!reversePolarity&&!shortCircuit&&(n[t("xm_5v_1")]=5,n[t("xm_pwr_neg")]=0),Object.keys(pinMap).forEach(s=>{const d=t(s);n[d]!==void 0&&(pinVoltages[s]=n[d])}),[{name:"JS200XF Centro",vcc:"j2c_vcc",gnd:"j2c_gnd",out:"j2c_out",expPin:"xm_d2",key:"js200_c",inv:!1},{name:"JS200XF Diag Izq",vcc:"j2l_vcc",gnd:"j2l_gnd",out:"j2l_out",expPin:"xm_d4",key:"js200_dl",inv:!1},{name:"JS200XF Diag Der",vcc:"j2r_vcc",gnd:"j2r_gnd",out:"j2r_out",expPin:"xm_a5",key:"js200_dr",inv:!1},{name:"JS40F Trasero",vcc:"j4f_vcc",gnd:"j4f_gnd",out:"j4f_out",expPin:"xm_a3",key:"js40_f",inv:!1},{name:"JS40F Lat Izq",vcc:"j4l_vcc",gnd:"j4l_gnd",out:"j4l_out",expPin:"xm_d0",key:"js40_sl",inv:!1},{name:"JS40F Lat Der",vcc:"j4r_vcc",gnd:"j4r_gnd",out:"j4r_out",expPin:"xm_d1",key:"js40_sr",inv:!1},{name:"MicroStart IR",vcc:"ms_vcc",gnd:"ms_gnd",out:"ms_out",expPin:"xm_d11",key:"microstart",inv:!1},{name:"ML2 Del-Izq",vcc:"ml2_fl_vcc",gnd:"ml2_fl_gnd",out:"ml2_fl_out",expPin:"xm_a0",key:"ml2_fl",inv:!0},{name:"ML2 Del-Der",vcc:"ml2_fr_vcc",gnd:"ml2_fr_gnd",out:"ml2_fr_out",expPin:"xm_a1",key:"ml2_fr",inv:!0},{name:"ML2 Tras-Izq",vcc:"ml2_rl_vcc",gnd:"ml2_rl_gnd",out:"ml2_rl_out",expPin:"xm_a2",key:"ml2_rl",inv:!0},{name:"ML2 Tras-Der",vcc:"ml2_rr_vcc",gnd:"ml2_rr_gnd",out:"ml2_rr_out",expPin:"xm_a4",key:"ml2_rr",inv:!0}].forEach(s=>{const d=pinVoltages[s.vcc]===5&&pinVoltages[s.gnd]===0,f=pinVoltages[s.vcc]===0&&pinVoltages[s.gnd]===5;if(f&&o.push({type:"err",msg:`❌ ${s.name}: Cables +5V y GND invertidos!`}),(d||alwaysSimulate)&&!f){const u=compStates[s.key];n[t(s.out)]=s.inv?u?0:5:u?5:0}if(!e(s.out,s.expPin)){const u=Object.keys(pinMap).find(_=>_.startsWith("xm_")&&e(s.out,_));u&&o.push({type:"err",msg:`🔀 ${s.name}: conectado a ${pinMap[u].label} en vez de ${pinMap[s.expPin].label}!`})}}),Object.keys(pinMap).forEach(s=>{const d=t(s);n[d]!==void 0&&(pinVoltages[s]=n[d])});const r=document.getElementById("fsmText");if(!((boardPowered||alwaysSimulate)&&!reversePolarity&&!shortCircuit))m1Duty=0,m2Duty=0,r.textContent=reversePolarity?"BLOQUEO POLARIDAD":"SIN ENERGÍA";else{const s=m=>{if(pinVoltages[m]!==void 0&&pinVoltages[m]>=3.5)return!0;if(alwaysSimulate){if(m==="xm_d2")return!!compStates.js200_c;if(m==="xm_d4")return!!compStates.js200_dl;if(m==="xm_a5")return!!compStates.js200_dr;if(m==="xm_a3")return!!compStates.js40_f;if(m==="xm_d0")return!!compStates.js40_sl;if(m==="xm_d1")return!!compStates.js40_sr}return!1},d=m=>{if(pinVoltages[m]!==void 0)return pinVoltages[m]<1.5;if(alwaysSimulate){if(m==="xm_a0")return!!compStates.ml2_fl;if(m==="xm_a1")return!!compStates.ml2_fr;if(m==="xm_a2")return!!compStates.ml2_rl;if(m==="xm_a4")return!!compStates.ml2_rr}return!1},f=e("ms_out","xm_d11")?s("xm_d11"):alwaysSimulate?compStates.microstart:!1;simCActive&&compiledCFunction?executeCompiledCCode(f,r):f?d("xm_a0")||d("xm_a1")?(m1Duty=-85,m2Duty=-85,r.textContent="EVASIÓN LÍNEA DELANTERA"):d("xm_a2")||d("xm_a4")?(m1Duty=85,m2Duty=85,r.textContent="EVASIÓN LÍNEA TRASERA"):s("xm_d2")?(m1Duty=90,m2Duty=90,r.textContent="ATAQUE FRONTAL (D2)"):s("xm_d4")?(m1Duty=40,m2Duty=85,r.textContent="DIAGONAL IZQ (D4)"):s("xm_a5")?(m1Duty=85,m2Duty=40,r.textContent="DIAGONAL DER (A5)"):s("xm_a3")?(m1Duty=90,m2Duty=-90,r.textContent="RIVAL DETRÁS (A3): GIRO 180°"):s("xm_d0")?(m1Duty=-80,m2Duty=80,r.textContent="FLANCO 90° IZQ (D0)"):s("xm_d1")?(m1Duty=80,m2Duty=-80,r.textContent="FLANCO 90° DER (D1)"):(m1Duty=45,m2Duty=-45,r.textContent="BÚSQUEDA (GIRO)"):(m1Duty=0,m2Duty=0,r.textContent="STOP (MicroStart=0V)");const u=m1Duty/100*11.1,_=m2Duty/100*11.1;n[t("xm_m1a")]=u>=0?u:0,n[t("xm_m1b")]=u<0?-u:0,n[t("xm_m2a")]=_>=0?_:0,n[t("xm_m2b")]=_<0?-_:0,Object.keys(pinMap).forEach(m=>{const b=t(m);n[b]!==void 0&&(pinVoltages[m]=n[b])})}e("mot_l_a","xm_m1b")&&e("mot_l_b","xm_m1a")&&o.push({type:"err",msg:"🔄 Motor Izquierdo (M1) conectado AL REVÉS: gira en sentido contrario!"}),e("mot_r_a","xm_m2b")&&e("mot_r_b","xm_m2a")&&o.push({type:"err",msg:"🔄 Motor Derecho (M2) conectado AL REVÉS: gira en sentido contrario!"}),!e("ml2_fl_out","xm_a0")&&!e("ml2_fr_out","xm_a1")&&o.push({type:"warn",msg:"⚠️ ML2 delanteros sin conectar a A0/A1: ¡El robot no frenará en la línea blanca y caerá del Dohyo!"});const a=(pinVoltages.mot_l_a||0)-(pinVoltages.mot_l_b||0),c=(pinVoltages.mot_r_a||0)-(pinVoltages.mot_r_b||0);m1Rpm=Math.round(a/11.1*500),m2Rpm=Math.round(c/11.1*500),document.getElementById("diagList").innerHTML=o.map(s=>`<li class="diag-item ${s.type}">${s.msg}</li>`).join(""),updateDmm(),renderGuideList()}function renderSchematic(){const t=document.getElementById("componentsLayer"),e=document.getElementById("pinsLayer");t.innerHTML="",e.innerHTML="";const n=GUIDE_STEPS[highlightedStepIdx];COMPONENTS.forEach(o=>{const i=document.createElementNS("http://www.w3.org/2000/svg","g");o.toggleKey&&(i.setAttribute("class","sensor-toggle"),i.addEventListener("click",l=>{const a=getSvgPoint(l);findNearestPin(a.x,a.y,22)||(compStates[o.toggleKey]=!compStates[o.toggleKey],o.toggleKey!=="sw_master"&&o.toggleKey!=="microstart"&&(manualOverrides[o.toggleKey]=!0),solveCircuit(),renderSchematic(),broadcastState("sync_all"))}));const r=document.createElementNS("http://www.w3.org/2000/svg","rect");if(r.setAttribute("x",o.x),r.setAttribute("y",o.y),r.setAttribute("width",o.w),r.setAttribute("height",o.h),r.setAttribute("rx",8),r.setAttribute("fill",o.fill),r.setAttribute("stroke",o.stroke),r.setAttribute("stroke-width",o.isBoard?2.5:1.8),r.setAttribute("class","body-rect"),i.appendChild(r),o.isBoard){const l=document.createElementNS("http://www.w3.org/2000/svg","rect");l.setAttribute("x",o.x+70),l.setAttribute("y",o.y+30),l.setAttribute("width",o.w-140),l.setAttribute("height",42),l.setAttribute("rx",6),l.setAttribute("fill","#020617"),l.setAttribute("stroke","#334155"),i.appendChild(l);const a=document.createElementNS("http://www.w3.org/2000/svg","text");a.setAttribute("x",o.x+o.w/2),a.setAttribute("y",o.y+49),a.setAttribute("text-anchor","middle"),a.setAttribute("fill","#38bdf8"),a.setAttribute("font-size","13.5"),a.setAttribute("font-weight","bold"),a.textContent=o.title,i.appendChild(a);const c=document.createElementNS("http://www.w3.org/2000/svg","text");c.setAttribute("x",o.x+o.w/2),c.setAttribute("y",o.y+64),c.setAttribute("text-anchor","middle"),c.setAttribute("fill","#94a3b8"),c.setAttribute("font-size","10"),c.textContent=o.subtitle,i.appendChild(c);const s=document.createElementNS("http://www.w3.org/2000/svg","rect");s.setAttribute("x",o.x+155),s.setAttribute("y",o.y+235),s.setAttribute("width",140),s.setAttribute("height",135),s.setAttribute("rx",8),s.setAttribute("fill","#020617"),s.setAttribute("stroke",boardPowered||alwaysSimulate?"#22c55e":"#475569"),s.setAttribute("stroke-width",2),i.appendChild(s);const d=document.createElementNS("http://www.w3.org/2000/svg","text");d.setAttribute("x",o.x+225),d.setAttribute("y",o.y+295),d.setAttribute("text-anchor","middle"),d.setAttribute("fill","#f8fafc"),d.setAttribute("font-size","12"),d.setAttribute("font-weight","bold"),d.textContent="ATmega32U4",i.appendChild(d);const f=document.createElementNS("http://www.w3.org/2000/svg","text");f.setAttribute("x",o.x+225),f.setAttribute("y",o.y+315),f.setAttribute("text-anchor","middle"),f.setAttribute("fill","#4ade80"),f.setAttribute("font-size","10.5"),f.textContent="Arduino Leonardo",i.appendChild(f);const u=document.createElementNS("http://www.w3.org/2000/svg","rect");u.setAttribute("x",o.x+145),u.setAttribute("y",o.y+390),u.setAttribute("width",160),u.setAttribute("height",64),u.setAttribute("rx",6),u.setAttribute("fill","#1e293b"),u.setAttribute("stroke","#475569"),i.appendChild(u);const _=document.createElementNS("http://www.w3.org/2000/svg","text");_.setAttribute("x",o.x+225),_.setAttribute("y",o.y+410),_.setAttribute("text-anchor","middle"),_.setAttribute("fill","#fde047"),_.setAttribute("font-size","9.5"),_.setAttribute("font-weight","bold"),_.textContent="ONBOARD: 3× DIP (D5/D7/A9)",i.appendChild(_);const m=document.createElementNS("http://www.w3.org/2000/svg","text");m.setAttribute("x",o.x+225),m.setAttribute("y",o.y+428),m.setAttribute("text-anchor","middle"),m.setAttribute("fill","#cbd5e1"),m.setAttribute("font-size","9"),m.textContent="Trimpot (A11) · Botón (D6)",i.appendChild(m);const b=document.createElementNS("http://www.w3.org/2000/svg","text");b.setAttribute("x",o.x+225),b.setAttribute("y",o.y+444),b.setAttribute("text-anchor","middle"),b.setAttribute("fill","#38bdf8"),b.setAttribute("font-size","9"),b.textContent="20× Imanes N52 Chasis Inferior",i.appendChild(b)}else{const l=document.createElementNS("http://www.w3.org/2000/svg","rect");l.setAttribute("x",o.x+1),l.setAttribute("y",o.y+1),l.setAttribute("width",o.w-2),l.setAttribute("height",38),l.setAttribute("rx",7),l.setAttribute("fill","rgba(2, 6, 23, 0.65)"),i.appendChild(l);const a=document.createElementNS("http://www.w3.org/2000/svg","text");a.setAttribute("x",o.x+10),a.setAttribute("y",o.y+18),a.setAttribute("fill","#f8fafc"),a.setAttribute("font-size","11.5"),a.setAttribute("font-weight","bold"),a.textContent=o.title,i.appendChild(a);const c=document.createElementNS("http://www.w3.org/2000/svg","text");c.setAttribute("x",o.x+10),c.setAttribute("y",o.y+32),c.setAttribute("fill","#94a3b8"),c.setAttribute("font-size","9.5"),c.textContent=o.subtitle,i.appendChild(c)}if(o.isMotor){const l=o.isMotor===1?m1Rpm:m2Rpm,a=o.isMotor===1?motorAngle1:motorAngle2;[o.x+26,o.x+62].forEach(s=>{const d=o.y+76,f=document.createElementNS("http://www.w3.org/2000/svg","circle");f.setAttribute("cx",s),f.setAttribute("cy",d),f.setAttribute("r",15),f.setAttribute("fill","#020617"),f.setAttribute("stroke",l!==0?"#38bdf8":"#475569"),f.setAttribute("stroke-width",2),i.appendChild(f);const u=document.createElementNS("http://www.w3.org/2000/svg","line");u.setAttribute("class","motor-spoke"),u.setAttribute("data-motor",String(o.isMotor)),u.setAttribute("data-cx",String(s)),u.setAttribute("data-cy",String(d)),u.setAttribute("x1",s-Math.cos(a)*11),u.setAttribute("y1",d-Math.sin(a)*11),u.setAttribute("x2",s+Math.cos(a)*11),u.setAttribute("y2",d+Math.sin(a)*11),u.setAttribute("stroke","#38bdf8"),u.setAttribute("stroke-width",2.5),i.appendChild(u)});const c=document.createElementNS("http://www.w3.org/2000/svg","text");c.setAttribute("x",o.x+84),c.setAttribute("y",o.y+80),c.setAttribute("fill",l!==0?"#fde047":"#94a3b8"),c.setAttribute("font-family","monospace"),c.setAttribute("font-size","11"),c.setAttribute("font-weight","bold"),c.textContent=`${l} RPM`,i.appendChild(c)}if(o.toggleKey){const l=compStates[o.toggleKey],a=manualOverrides[o.toggleKey],c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",o.x+o.w-15),c.setAttribute("cy",o.y+19),c.setAttribute("r",6),c.setAttribute("fill",l?o.isLine?"#ef4444":"#22c55e":"#475569"),l&&c.setAttribute("filter","url(#glow)"),i.appendChild(c);const s=document.createElementNS("http://www.w3.org/2000/svg","text"),d=a?" [M]":"";o.id==="sw_master"?(s.setAttribute("x",o.x+o.w/2),s.setAttribute("y",o.y+84),s.setAttribute("text-anchor","middle"),s.textContent=l?"CERRADO (ON)":"ABIERTO (OFF)"):o.isLine?(s.setAttribute("x",o.x+12),s.setAttribute("y",o.y+82),s.setAttribute("text-anchor","start"),s.textContent=(l?"⚪ LÍNEA (0V)":"⚫ DOHYO (5V)")+d):(s.setAttribute("x",o.x+o.w-14),s.setAttribute("y",o.y+82),s.setAttribute("text-anchor","end"),s.textContent=o.id==="microstart"?l?"▶ START (5V)":"⏸ STOP (0V)":(l?"🎯 DETECTADO (5V)":"LIBRE (0V)")+d),s.setAttribute("fill",l?"#4ade80":"#cbd5e1"),s.setAttribute("font-size","10.5"),s.setAttribute("font-weight","bold"),i.appendChild(s)}t.appendChild(i),o.pins.forEach(l=>{const a=o.x+l.rx,c=o.y+l.ry,s=document.createElementNS("http://www.w3.org/2000/svg","text");let d=a,f=c+4,u="start";if(l.dir==="left"?(d=a+11,u="start"):l.dir==="right"?(d=a-11,u="end"):l.dir==="top"?(d=a,f=c+17,u="middle"):l.dir==="bottom"&&(d=a,f=c-10,u="middle"),s.setAttribute("x",d),s.setAttribute("y",f),s.setAttribute("text-anchor",u),s.setAttribute("fill","#f1f5f9"),s.setAttribute("font-size","10.5"),s.setAttribute("font-family","ui-monospace, SFMono-Regular, Menlo, monospace"),s.setAttribute("font-weight","600"),s.setAttribute("data-pin",l.id),s.style.cursor="crosshair",s.textContent=l.label,t.appendChild(s),n&&(n.from===l.id||n.to===l.id)){const y=document.createElementNS("http://www.w3.org/2000/svg","circle");y.setAttribute("cx",a),y.setAttribute("cy",c),y.setAttribute("r",10),y.setAttribute("class","pin-guide-pulse"),e.appendChild(y)}const _=document.createElementNS("http://www.w3.org/2000/svg","circle");_.setAttribute("cx",a),_.setAttribute("cy",c),_.setAttribute("r",14),_.setAttribute("fill","transparent"),_.setAttribute("data-pin",l.id),_.style.cursor="crosshair",e.appendChild(_);const m=document.createElementNS("http://www.w3.org/2000/svg","circle");m.setAttribute("cx",a),m.setAttribute("cy",c),m.setAttribute("r",selectedPin===l.id||probedPinId===l.id?8:6);const b=pinVoltages[l.id];let h="#94a3b8";b!=null&&(b>8?h="#ef4444":b>=4.5?h="#22c55e":Math.abs(b)<.2?h="#38bdf8":h="#f59e0b"),selectedPin===l.id&&(h="#fde047"),probedPinId===l.id&&(h="#f43f5e"),m.setAttribute("fill",h),m.setAttribute("stroke",selectedPin===l.id?"#fff":"#020617"),m.setAttribute("stroke-width",selectedPin===l.id?2.2:1.5),m.setAttribute("class","pin-circle"),m.setAttribute("data-pin",l.id),e.appendChild(m)})}),renderWires()}function updateMotorSpokes(){document.querySelectorAll(".motor-spoke").forEach(t=>{const n=(t.getAttribute("data-motor")==="1"?1:2)===1?motorAngle1:motorAngle2,o=parseFloat(t.getAttribute("data-cx")),i=parseFloat(t.getAttribute("data-cy"));t.setAttribute("x1",o-Math.cos(n)*11),t.setAttribute("y1",i-Math.sin(n)*11),t.setAttribute("x2",o+Math.cos(n)*11),t.setAttribute("y2",i+Math.sin(n)*11)})}function orthogonalPath(t,e,n,o){const i=(t+n)/2;return`M ${t} ${e} L ${i} ${e} L ${i} ${o} L ${n} ${o}`}function distToSegment(t,e,n,o,i,r){const l=i-n,a=r-o,c=l*l+a*a;if(c===0)return Math.hypot(t-n,e-o);let s=((t-n)*l+(e-o)*a)/c;return s=Math.max(0,Math.min(1,s)),Math.hypot(t-(n+s*l),e-(o+s*a))}function distToOrthogonalWire(t,e,n,o,i,r){const l=(n+i)/2,a=distToSegment(t,e,n,o,l,o),c=distToSegment(t,e,l,o,l,r),s=distToSegment(t,e,l,r,i,r);return Math.min(a,c,s)}function findNearestWire(t,e,n=20){let o=-1,i=n;for(let r=0;r<wires.length;r++){const l=wires[r],a=pinMap[l.from],c=pinMap[l.to];if(!a||!c)continue;const s=distToOrthogonalWire(t,e,a.x,a.y,c.x,c.y);s<i&&(i=s,o=r)}return o!==-1?{index:o,dist:i}:null}function deleteWire(t){t>=0&&t<wires.length&&(wires.splice(t,1),solveCircuit(),renderSchematic(),broadcastState("sync_wires"))}function renderWires(){const t=document.getElementById("wiresLayer");t.innerHTML="",wires.forEach((e,n)=>{const o=pinMap[e.from],i=pinMap[e.to];if(!o||!i)return;const r=orthogonalPath(o.x,o.y,i.x,i.y),l=document.createElementNS("http://www.w3.org/2000/svg","g");l.setAttribute("class","wire-group"),l.dataset.wireIdx=n;const a=document.createElementNS("http://www.w3.org/2000/svg","path");a.setAttribute("d",r),a.setAttribute("stroke",e.color),(e.color==="#0a0a0a"||e.color==="#000000")&&(a.style.filter="drop-shadow(0 0 1.5px rgba(255,255,255,0.75))"),a.setAttribute("class","wire-path"),l.appendChild(a);const c=document.createElementNS("http://www.w3.org/2000/svg","path");c.setAttribute("d",r),c.setAttribute("stroke","transparent"),c.setAttribute("stroke-width","22"),c.setAttribute("fill","none"),c.setAttribute("class","wire-hitbox"),c.style.cursor=currentTool==="delete"||currentTool==="probe"?"crosshair":"pointer";const s=d=>{d.stopPropagation(),d.cancelable&&d.preventDefault(),currentTool==="delete"?deleteWire(n):currentTool==="probe"&&(probedPinId=e.from,updateDmm(),renderSchematic())};if(c.addEventListener("click",s),c.addEventListener("mousedown",d=>{(currentTool==="delete"||currentTool==="probe")&&s(d)}),c.addEventListener("mouseenter",()=>{currentTool==="delete"?(a.style.stroke="#ef4444",a.style.strokeWidth="5px",a.style.filter="drop-shadow(0 0 5px #ef4444)"):currentTool==="probe"&&(a.style.stroke="#38bdf8",a.style.strokeWidth="4.5px")}),c.addEventListener("mouseleave",()=>{a.style.stroke=e.color,a.style.strokeWidth="",e.color==="#0a0a0a"||e.color==="#000000"?a.style.filter="drop-shadow(0 0 1.5px rgba(255,255,255,0.75))":a.style.filter=""}),l.appendChild(c),t.appendChild(l),(pinVoltages[e.from]||0)>.5){const d=document.createElementNS("http://www.w3.org/2000/svg","path");d.setAttribute("d",r),d.setAttribute("class","wire-flow"),t.appendChild(d)}}),document.getElementById("wireCountBadge").textContent=`${wires.length} cables`}const svgEl=document.getElementById("schematic");let draggingPin=null,dragStartClient={x:0,y:0},lastCursorSent=0;function getSvgPoint(t){const e=svgEl.createSVGPoint(),n=t.touches&&t.touches[0]||t.changedTouches&&t.changedTouches[0];e.x=n?n.clientX:t.clientX,e.y=n?n.clientY:t.clientY;const o=svgEl.getScreenCTM();return o?e.matrixTransform(o.inverse()):{x:0,y:0}}function findNearestPin(t,e,n=24){let o=null,i=n;for(const r in pinMap){const l=pinMap[r],a=Math.hypot(l.x-t,l.y-e);a<=i&&(i=a,o=l)}return o}function hideTempWire(){document.getElementById("tempWire").setAttribute("visibility","hidden"),document.getElementById("tempWirePath").setAttribute("visibility","hidden"),document.getElementById("snapRing").setAttribute("visibility","hidden")}function updateTempWire(t,e){const n=draggingPin||selectedPin;if(!n||!pinMap[n]){hideTempWire();return}const o=pinMap[n],i=findNearestPin(t,e,24),r=i&&i.id!==n?i:null,l=r?r.x:t,a=r?r.y:e,c=document.getElementById("tempWire");c.setAttribute("x1",o.x),c.setAttribute("y1",o.y),c.setAttribute("x2",l),c.setAttribute("y2",a),c.setAttribute("stroke",currentWireColor),c.setAttribute("visibility","visible");const s=document.getElementById("tempWirePath");s.setAttribute("d",orthogonalPath(o.x,o.y,l,a)),s.setAttribute("stroke",currentWireColor),currentWireColor==="#0a0a0a"||currentWireColor==="#000000"?s.style.filter="drop-shadow(0 0 1.5px rgba(255,255,255,0.75))":s.style.filter="",s.setAttribute("visibility","visible");const d=document.getElementById("snapRing");r?(d.setAttribute("cx",r.x),d.setAttribute("cy",r.y),d.setAttribute("visibility","visible")):d.setAttribute("visibility","hidden")}function connectPinPair(t,e){if(!t||!e||t===e)return;if(!wires.some(o=>o.from===t&&o.to===e||o.from===e&&o.to===t)){const o=GUIDE_STEPS.findIndex(r=>r.from===t&&r.to===e||r.from===e&&r.to===t),i=o!==-1?GUIDE_STEPS[o].color:currentWireColor;wires.push({from:t,to:e,color:i}),o===highlightedStepIdx&&highlightedStepIdx+1<GUIDE_STEPS.length&&highlightedStepIdx++}selectedPin=null,draggingPin=null,hideTempWire(),solveCircuit(),renderSchematic(),broadcastState("sync_wires")}function handlePinPointerDown(t){const e=getSvgPoint(t),n=t.target&&t.target.getAttribute?t.target.getAttribute("data-pin"):null,o=findNearestPin(e.x,e.y,22),i=n||(o?o.id:null);if(currentTool==="delete"){if(i){const a=wires.findIndex(c=>c.from===i||c.to===i);if(a!==-1)return t.stopPropagation(),t.cancelable&&t.preventDefault(),deleteWire(a),!0}const l=findNearestWire(e.x,e.y,20);return l?(t.stopPropagation(),t.cancelable&&t.preventDefault(),deleteWire(l.index),!0):!1}if(currentTool==="probe"){if(i)return t.stopPropagation(),t.cancelable&&t.preventDefault(),probedPinId=i,updateDmm(),renderSchematic(),!0;const l=findNearestWire(e.x,e.y,20);return l?(t.stopPropagation(),t.cancelable&&t.preventDefault(),probedPinId=wires[l.index].from,updateDmm(),renderSchematic(),!0):!1}if(!i)return!1;if(t.stopPropagation(),t.cancelable&&t.preventDefault(),selectedPin&&selectedPin!==i&&!draggingPin)return connectPinPair(selectedPin,i),!0;const r=t.touches&&t.touches[0];return dragStartClient={x:r?r.clientX:t.clientX,y:r?r.clientY:t.clientY},draggingPin=i,selectedPin=i,renderSchematic(),updateTempWire(e.x,e.y),!0}svgEl.addEventListener("mousedown",t=>{t.button===0&&handlePinPointerDown(t)}),svgEl.addEventListener("touchstart",t=>{handlePinPointerDown(t)},{passive:!1}),window.addEventListener("mousemove",t=>{if(!svgEl)return;const e=getSvgPoint(t);(draggingPin||selectedPin)&&updateTempWire(e.x,e.y);const n=Date.now();n-lastCursorSent>180&&(lastCursorSent=n,broadcastState("cursor",{cx:Math.round(e.x),cy:Math.round(e.y)}))}),window.addEventListener("touchmove",t=>{if(!draggingPin&&!selectedPin)return;t.cancelable&&t.preventDefault();const e=getSvgPoint(t);updateTempWire(e.x,e.y)},{passive:!1});function handlePinPointerUp(t){if(!draggingPin)return;const e=getSvgPoint(t),n=t.target&&t.target.getAttribute?t.target.getAttribute("data-pin"):null,o=findNearestPin(e.x,e.y,24),i=n||(o?o.id:null);if(i&&i!==draggingPin){connectPinPair(draggingPin,i);return}const r=t.changedTouches&&t.changedTouches[0],l=r?r.clientX:t.clientX,a=r?r.clientY:t.clientY;Math.hypot(l-dragStartClient.x,a-dragStartClient.y)<12?(selectedPin=draggingPin,draggingPin=null,updateTempWire(e.x,e.y)):(selectedPin=null,draggingPin=null,hideTempWire(),renderSchematic())}window.addEventListener("mouseup",handlePinPointerUp),window.addEventListener("touchend",handlePinPointerUp),window.addEventListener("keydown",t=>{t.key==="Escape"&&(selectedPin||draggingPin)&&(selectedPin=null,draggingPin=null,hideTempWire(),renderSchematic())});const dCv=document.getElementById("dohyoSim"),dCtx=dCv.getContext("2d"),DCX=123,DCY=118,DR_OUT=98,DR_IN=91,dBot={x:DCX,y:DCY+22,a:-Math.PI/2,fallen:!1},dOpp={x:DCX,y:DCY-38},manualOverrides={};let dragOpp=!1;dCv.addEventListener("mousedown",t=>{const e=dCv.getBoundingClientRect(),n=(t.clientX-e.left)*(dCv.width/e.width),o=(t.clientY-e.top)*(dCv.height/e.height);Math.hypot(n-dOpp.x,o-dOpp.y)<22&&(dragOpp=!0)}),window.addEventListener("mousemove",t=>{if(!dragOpp)return;const e=dCv.getBoundingClientRect();dOpp.x=(t.clientX-e.left)*(dCv.width/e.width),dOpp.y=(t.clientY-e.top)*(dCv.height/e.height)}),window.addEventListener("mouseup",()=>{dragOpp&&(dragOpp=!1,broadcastState("sync_all"))});function clearManualOverrides(){Object.keys(manualOverrides).forEach(t=>delete manualOverrides[t]),solveCircuit(),renderSchematic()}function resetDohyoBot(){dBot.x=DCX,dBot.y=DCY+22,dBot.a=-Math.PI/2,dBot.fallen=!1,clearManualOverrides(),compStates.ml2_fl=!1,compStates.ml2_fr=!1,compStates.ml2_rl=!1,compStates.ml2_rr=!1,solveCircuit(),renderSchematic()}function rayHit(t,e,n,o,i,r,l){const a=Math.cos(n),c=Math.sin(n),s=t-i,d=e-r,f=2*(s*a+d*c),u=s*s+d*d-l*l;let _=f*f-4*u;if(_<0)return!1;const m=(-f-Math.sqrt(_))/2;return m>=0&&m<=o}function stepDohyoPhysics() {
+// 1. Sensores de Robot 1 (Alfa) relativos al Oponente y al Borde
+const t1 = Math.cos(dBot.a), e1 = Math.sin(dBot.a);
+const n1 = dBot.x + 11 * t1 - -10 * e1, o1 = dBot.y + 11 * e1 + -10 * t1;
+const i1 = dBot.x + 11 * t1 - 10 * e1, r1 = dBot.y + 11 * e1 + 10 * t1;
+const l1 = dBot.x + -11 * t1 - -10 * e1, a1 = dBot.y + -11 * e1 + -10 * t1;
+const c1 = dBot.x + -11 * t1 - 10 * e1, s1 = dBot.y + -11 * e1 + 10 * t1;
+const d1 = Math.hypot(n1 - DCX, o1 - DCY) >= DR_IN;
+const f1 = Math.hypot(i1 - DCX, r1 - DCY) >= DR_IN;
+const u1 = Math.hypot(l1 - DCX, a1 - DCY) >= DR_IN;
+const _1 = Math.hypot(c1 - DCX, s1 - DCY) >= DR_IN;
+const m1 = rayHit(dBot.x, dBot.y, dBot.a, 86, dOpp.x, dOpp.y, 13);
+const b1 = rayHit(dBot.x, dBot.y, dBot.a - 0.38, 78, dOpp.x, dOpp.y, 13);
+const h1 = rayHit(dBot.x, dBot.y, dBot.a + 0.38, 78, dOpp.x, dOpp.y, 13);
+const y1 = rayHit(dBot.x, dBot.y, dBot.a + Math.PI, 45, dOpp.x, dOpp.y, 13);
+const L1 = rayHit(dBot.x, dBot.y, dBot.a - Math.PI / 2, 46, dOpp.x, dOpp.y, 13);
+const M1 = rayHit(dBot.x, dBot.y, dBot.a + Math.PI / 2, 46, dOpp.x, dOpp.y, 13);
+const S1 = { ml2_fl: d1, ml2_fr: f1, ml2_rl: u1, ml2_rr: _1, js200_c: m1, js200_dl: b1, js200_dr: h1, js40_f: y1, js40_sl: L1, js40_sr: M1 };
+Object.keys(S1).forEach(k => {
+if (!manualOverrides[k] && compStates[k] !== S1[k]) {
+compStates[k] = S1[k];
+}
+});
+// 2. Sensores de Robot 2 (Beta) relativos a Robot 1 y al Borde
+const t2 = Math.cos(dOpp.a || 0), e2 = Math.sin(dOpp.a || 0);
+const n2 = dOpp.x + 11 * t2 - -10 * e2, o2 = dOpp.y + 11 * e2 + -10 * t2;
+const i2 = dOpp.x + 11 * t2 - 10 * e2, r2 = dOpp.y + 11 * e2 + 10 * t2;
+const l2 = dOpp.x + -11 * t2 - -10 * e2, a2 = dOpp.y + -11 * e2 + -10 * t2;
+const c2 = dOpp.x + -11 * t2 - 10 * e2, s2 = dOpp.y + -11 * e2 + 10 * t2;
+const d2 = Math.hypot(n2 - DCX, o2 - DCY) >= DR_IN;
+const f2 = Math.hypot(i2 - DCX, r2 - DCY) >= DR_IN;
+const u2 = Math.hypot(l2 - DCX, a2 - DCY) >= DR_IN;
+const _2 = Math.hypot(c2 - DCX, s2 - DCY) >= DR_IN;
+const m2 = rayHit(dOpp.x, dOpp.y, dOpp.a || 0, 86, dBot.x, dBot.y, 13);
+const b2 = rayHit(dOpp.x, dOpp.y, (dOpp.a || 0) - 0.38, 78, dBot.x, dBot.y, 13);
+const h2 = rayHit(dOpp.x, dOpp.y, (dOpp.a || 0) + 0.38, 78, dBot.x, dBot.y, 13);
+const y2 = rayHit(dOpp.x, dOpp.y, (dOpp.a || 0) + Math.PI, 45, dBot.x, dBot.y, 13);
+const L2 = rayHit(dOpp.x, dOpp.y, (dOpp.a || 0) - Math.PI / 2, 46, dBot.x, dBot.y, 13);
+const M2 = rayHit(dOpp.x, dOpp.y, (dOpp.a || 0) + Math.PI / 2, 46, dBot.x, dBot.y, 13);
+const S2 = { ml2_fl: d2, ml2_fr: f2, ml2_rl: u2, ml2_rr: _2, js200_c: m2, js200_dl: b2, js200_dr: h2, js40_f: y2, js40_sl: L2, js40_sr: M2 };
+// 3. Ejecución de Código C para Robot 2
+if (compiledCFunctionBot2 && (battleState === "fighting" || !battleModeActive)) {
+let nO = null, oO = null;
+const env2 = {
+HIGH: 1, LOW: 0, INPUT: 0, OUTPUT: 1, PIN_MICROSTART: 11,
+PIN_LINE_FL: "A0", PIN_LINE_FR: "A1", PIN_LINE_RL: "A2", PIN_LINE_RR: "A4",
+PIN_JS200_C: 2, PIN_JS200_DL: 4, PIN_JS200_DR: "A5",
+PIN_JS40_FRONT: "A3", PIN_JS40_SL: 0, PIN_JS40_SR: 1,
+SPEED_TURBO: 255, SPEED_ATTACK: 215, SPEED_STEER_OUT: 220, SPEED_STEER_IN: 125,
+SPEED_FLANK: 195, SPEED_SEARCH: 115, SPEED_REVERSE: 225, LINE_THRESHOLD: 400,
+digitalRead: function(p) {
+if (p == 11 || p == "11") return 1;
+if (p == 2 || p == "2") return S2.js200_c ? 1 : 0;
+if (p == 4 || p == "4") return S2.js200_dl ? 1 : 0;
+if (p == "A5" || p == "a5" || p == 19) return S2.js200_dr ? 1 : 0;
+if (p == "A3" || p == "a3" || p == 17) return S2.js40_f ? 1 : 0;
+if (p == 0 || p == "0") return S2.js40_sl ? 1 : 0;
+if (p == 1 || p == "1") return S2.js40_sr ? 1 : 0;
+return 0;
+},
+analogRead: function(p) {
+if (p == "A0" || p == "a0" || p == 14) return S2.ml2_fl ? 120 : 880;
+if (p == "A1" || p == "a1" || p == 15) return S2.ml2_fr ? 120 : 880;
+if (p == "A2" || p == "a2" || p == 16) return S2.ml2_rl ? 120 : 880;
+if (p == "A4" || p == "a4" || p == 18) return S2.ml2_rr ? 120 : 880;
+return 880;
+},
+isWhiteLine: function(p) { return env2.analogRead(p) < 400; },
+setMotors: function(l, r) {
+nO = Math.max(-255, Math.min(255, Number(l) || 0));
+oO = Math.max(-255, Math.min(255, Number(r) || 0));
+},
+Serial: { print: () => {}, println: () => {}, begin: () => {} },
+pinMode: () => {}
+};
+try {
+compiledCFunctionBot2(env2);
+if (nO !== null && oO !== null) {
+dOpp.m1Duty = Math.round(nO / 255 * 100);
+dOpp.m2Duty = Math.round(oO / 255 * 100);
+dOpp.m1Rpm = Math.round(dOpp.m1Duty * 5);
+dOpp.m2Rpm = Math.round(dOpp.m2Duty * 5);
+}
+} catch (e) {}
+}
+// 4. Movimiento diferencial y Física de Robot 1
+if (!dBot.fallen && (battleState === "fighting" || !battleModeActive)) {
+const g1 = (m1Rpm + m2Rpm) / 1000 * 0.8;
+const p1 = (m1Rpm - m2Rpm) / 1000 * 0.042;
+dBot.a += p1;
+dBot.x += Math.cos(dBot.a) * g1;
+dBot.y += Math.sin(dBot.a) * g1;
+}
+// 5. Movimiento diferencial de Robot 2
+if (!dOpp.fallen && (battleState === "fighting" || !battleModeActive) && (dOpp.m1Rpm || dOpp.m2Rpm)) {
+const g2 = ((dOpp.m1Rpm || 0) + (dOpp.m2Rpm || 0)) / 1000 * 0.8;
+const p2 = ((dOpp.m1Rpm || 0) - (dOpp.m2Rpm || 0)) / 1000 * 0.042;
+dOpp.a = (dOpp.a || 0) + p2;
+dOpp.x += Math.cos(dOpp.a) * g2;
+dOpp.y += Math.sin(dOpp.a) * g2;
+}
+// 6. Colisión y Empuje Dinámico entre ambos robots
+const distBots = Math.hypot(dOpp.x - dBot.x, dOpp.y - dBot.y);
+if (distBots < 24 && distBots > 0.05) {
+const nx = (dOpp.x - dBot.x) / distBots;
+const ny = (dOpp.y - dBot.y) / distBots;
+// Potencia de empuje vectorial de cada robot
+const pwrBot1 = ((m1Rpm + m2Rpm) / 2) * (Math.cos(dBot.a) * nx + Math.sin(dBot.a) * ny);
+const pwrBot2 = (((dOpp.m1Rpm || 0) + (dOpp.m2Rpm || 0)) / 2) * (Math.cos(dOpp.a || 0) * (-nx) + Math.sin(dOpp.a || 0) * (-ny));
+const netPush = (pwrBot1 - pwrBot2) * 0.0035;
+dOpp.x += nx * (1.1 + Math.max(0, netPush));
+dOpp.y += ny * (1.1 + Math.max(0, netPush));
+dBot.x -= nx * (1.1 + Math.max(0, -netPush));
+dBot.y -= ny * (1.1 + Math.max(0, -netPush));
+}
+// 7. Caída fuera del Dohyo (Ring-Out)
+if (!dBot.fallen && Math.hypot(dBot.x - DCX, dBot.y - DCY) > DR_OUT + 9) {
+dBot.fallen = true;
+announceWinner(2);
+}
+if (!dOpp.fallen && Math.hypot(dOpp.x - DCX, dOpp.y - DCY) > DR_OUT + 9) {
+dOpp.fallen = true;
+announceWinner(1);
+}
+// 8. Renderizado del Canvas Dohyo
+dCtx.clearRect(0, 0, dCv.width, dCv.height);
+// Dohyo y Anillo Blanco
+dCtx.beginPath();
+dCtx.arc(DCX, DCY, DR_OUT, 0, Math.PI * 2);
+dCtx.fillStyle = "#f8fafc";
+dCtx.fill();
+dCtx.beginPath();
+dCtx.arc(DCX, DCY, DR_IN, 0, Math.PI * 2);
+dCtx.fillStyle = "#0f172a";
+dCtx.fill();
+// Líneas de salida de torneo (Tawara)
+dCtx.strokeStyle = "rgba(248, 250, 252, 0.25)";
+dCtx.lineWidth = 2;
+dCtx.beginPath();
+dCtx.moveTo(DCX - 18, DCY - 10);
+dCtx.lineTo(DCX + 18, DCY - 10);
+dCtx.moveTo(DCX - 18, DCY + 10);
+dCtx.lineTo(DCX + 18, DCY + 10);
+dCtx.stroke();
+// Rayos IR de Robot 1 (Alfa)
+[
+{ key: "js200_c", da: 0, len: 86, col: "#38bdf8" },
+{ key: "js200_dl", da: -0.38, len: 78, col: "#38bdf8" },
+{ key: "js200_dr", da: 0.38, len: 78, col: "#38bdf8" },
+{ key: "js40_f", da: Math.PI, len: 45, col: "#f59e0b" },
+{ key: "js40_sl", da: -Math.PI / 2, len: 46, col: "#f59e0b" },
+{ key: "js40_sr", da: Math.PI / 2, len: 46, col: "#f59e0b" }
+].forEach(b => {
+const act = compStates[b.key];
+const ang = dBot.a + b.da;
+dCtx.beginPath();
+dCtx.moveTo(dBot.x, dBot.y);
+dCtx.lineTo(dBot.x + Math.cos(ang) * b.len, dBot.y + Math.sin(ang) * b.len);
+dCtx.strokeStyle = act ? "#22c55e" : b.col;
+dCtx.globalAlpha = act ? 0.95 : 0.28;
+dCtx.lineWidth = act ? 2.5 : 1.2;
+dCtx.stroke();
+dCtx.globalAlpha = 1.0;
+});
+// Dibujar Robot 1 (Alfa - Azul)
+dCtx.save();
+dCtx.translate(dBot.x, dBot.y);
+dCtx.rotate(dBot.a);
+dCtx.fillStyle = dBot.fallen ? "#7f1d1d" : "#0284c7";
+dCtx.strokeStyle = dBot.fallen ? "#ef4444" : "#38bdf8";
+dCtx.lineWidth = 1.5;
+dCtx.fillRect(-11, -10, 22, 20);
+dCtx.strokeRect(-11, -10, 22, 20);
+// Pala/Cuchilla
+dCtx.fillStyle = "#94a3b8";
+dCtx.fillRect(9, -11, 3.5, 22);
+// LED MicroStart
+dCtx.beginPath();
+dCtx.arc(0, 0, 3, 0, Math.PI * 2);
+dCtx.fillStyle = compStates.microstart ? "#22c55e" : "#ef4444";
+dCtx.fill();
+// 4 Sensores de línea ML2
+[{ x: 9, y: -8, active: compStates.ml2_fl }, { x: 9, y: 8, active: compStates.ml2_fr }, { x: -9, y: -8, active: compStates.ml2_rl }, { x: -9, y: 8, active: compStates.ml2_rr }].forEach(g => {
+dCtx.beginPath();
+dCtx.arc(g.x, g.y, 2.5, 0, Math.PI * 2);
+dCtx.fillStyle = g.active ? "#ef4444" : "#10b981";
+dCtx.fill();
+});
+dCtx.restore();
+// Dibujar Robot 2 (Beta / Rival - Rojo)
+dCtx.save();
+dCtx.translate(dOpp.x, dOpp.y);
+dCtx.rotate(dOpp.a || 0);
+dCtx.fillStyle = dOpp.fallen ? "#450a0a" : "#b91c1c";
+dCtx.strokeStyle = dOpp.fallen ? "#ef4444" : "#f87171";
+dCtx.lineWidth = 1.5;
+dCtx.fillRect(-11, -10, 22, 20);
+dCtx.strokeRect(-11, -10, 22, 20);
+// Pala de Robot 2
+dCtx.fillStyle = "#cbd5e1";
+dCtx.fillRect(9, -11, 3.5, 22);
+// Indicador central Robot 2
+dCtx.beginPath();
+dCtx.arc(0, 0, 3, 0, Math.PI * 2);
+dCtx.fillStyle = "#ef4444";
+dCtx.fill();
+// 4 LEDs de Robot 2
+[{ x: 9, y: -8, active: S2.ml2_fl }, { x: 9, y: 8, active: S2.ml2_fr }, { x: -9, y: -8, active: S2.ml2_rl }, { x: -9, y: 8, active: S2.ml2_rr }].forEach(g => {
+dCtx.beginPath();
+dCtx.arc(g.x, g.y, 2.5, 0, Math.PI * 2);
+dCtx.fillStyle = g.active ? "#ef4444" : "#f59e0b";
+dCtx.fill();
+});
+dCtx.restore();
+// Overlay de cuenta regresiva en canvas
+if (battleState === "countdown") {
+dCtx.fillStyle = "rgba(11, 17, 32, 0.75)";
+dCtx.fillRect(0, 0, dCv.width, dCv.height);
+dCtx.font = "800 48px system-ui";
+dCtx.fillStyle = "#fde047";
+dCtx.textAlign = "center";
+dCtx.textBaseline = "middle";
+dCtx.fillText(countdownTimer > 0 ? countdownTimer : "¡LUCHA!", DCX, DCY);
+}
+// Actualizar matriz de sensores y HUD
+const E = document.getElementById("sensorMatrixHud");
+if (E) {
+const g = [
+{ lbl: "D2:JS200C", on: compStates.js200_c, col: "#38bdf8" },
+{ lbl: "D4:JS200L", on: compStates.js200_dl, col: "#38bdf8" },
+{ lbl: "A5:JS200R", on: compStates.js200_dr, col: "#38bdf8" },
+{ lbl: "A3:JS40 Tras", on: compStates.js40_f, col: "#f59e0b" },
+{ lbl: "D0:JS40L", on: compStates.js40_sl, col: "#f59e0b" },
+{ lbl: "D1:JS40R", on: compStates.js40_sr, col: "#f59e0b" },
+{ lbl: "D11:START", on: compStates.microstart, col: "#22c55e" },
+{ lbl: "A0:ML2-FL", on: compStates.ml2_fl, col: "#ef4444" },
+{ lbl: "A1:ML2-FR", on: compStates.ml2_fr, col: "#ef4444" },
+{ lbl: "A2:ML2-RL", on: compStates.ml2_rl, col: "#ef4444" },
+{ lbl: "A4:ML2-RR", on: compStates.ml2_rr, col: "#ef4444" }
+];
+E.innerHTML = g.map(p => `<div style="padding:2px 4px; border-radius:4px; background:${p.on ? "rgba(34,197,94,0.18)" : "#020617"}; border:1px solid ${p.on ? "#22c55e" : "#1e293b"}; color:${p.on ? "#4ade80" : "#64748b"}; text-align:center;">${p.lbl}</div>`).join("");
+}
+}
+dCv.addEventListener("mousedown",t=>{const e=dCv.getBoundingClientRect(),n=(t.clientX-e.left)*(dCv.width/e.width),o=(t.clientY-e.top)*(dCv.height/e.height);Math.hypot(n-dOpp.x,o-dOpp.y)<22&&(dragOpp=!0)}),window.addEventListener("mousemove",t=>{if(!dragOpp)return;const e=dCv.getBoundingClientRect();dOpp.x=(t.clientX-e.left)*(dCv.width/e.width),dOpp.y=(t.clientY-e.top)*(dCv.height/e.height)}),window.addEventListener("mouseup",()=>{dragOpp&&(dragOpp=!1,broadcastState("sync_all"))});function clearManualOverrides(){Object.keys(manualOverrides).forEach(t=>delete manualOverrides[t]),solveCircuit(),renderSchematic()}function resetDohyoBot(){dBot.x=DCX,dBot.y=DCY+22,dBot.a=-Math.PI/2,dBot.fallen=!1,clearManualOverrides(),compStates.ml2_fl=!1,compStates.ml2_fr=!1,compStates.ml2_rl=!1,compStates.ml2_rr=!1,solveCircuit(),renderSchematic()}function rayHit(t,e,n,o,i,r,l){const a=Math.cos(n),c=Math.sin(n),s=t-i,d=e-r,f=2*(s*a+d*c),u=s*s+d*d-l*l;let _=f*f-4*u;if(_<0)return!1;const m=(-f-Math.sqrt(_))/2;return m>=0&&m<=o}function stepDohyoPhysics(){const t=Math.cos(dBot.a),e=Math.sin(dBot.a),n=dBot.x+11*t- -10*e,o=dBot.y+11*e+-10*t,i=dBot.x+11*t-10*e,r=dBot.y+11*e+10*t,l=dBot.x+-11*t- -10*e,a=dBot.y+-11*e+-10*t,c=dBot.x+-11*t-10*e,s=dBot.y+-11*e+10*t,d=Math.hypot(n-DCX,o-DCY)>=DR_IN,f=Math.hypot(i-DCX,r-DCY)>=DR_IN,u=Math.hypot(l-DCX,a-DCY)>=DR_IN,_=Math.hypot(c-DCX,s-DCY)>=DR_IN,m=rayHit(dBot.x,dBot.y,dBot.a,86,dOpp.x,dOpp.y,13),b=rayHit(dBot.x,dBot.y,dBot.a-.38,78,dOpp.x,dOpp.y,13),h=rayHit(dBot.x,dBot.y,dBot.a+.38,78,dOpp.x,dOpp.y,13),y=rayHit(dBot.x,dBot.y,dBot.a+Math.PI,45,dOpp.x,dOpp.y,13),L=rayHit(dBot.x,dBot.y,dBot.a-Math.PI/2,46,dOpp.x,dOpp.y,13),M=rayHit(dBot.x,dBot.y,dBot.a+Math.PI/2,46,dOpp.x,dOpp.y,13),S={ml2_fl:d,ml2_fr:f,ml2_rl:u,ml2_rr:_,js200_c:m,js200_dl:b,js200_dr:h,js40_f:y,js40_sl:L,js40_sr:M};let A=!1;if(Object.keys(S).forEach(g=>{!manualOverrides[g]&&compStates[g]!==S[g]&&(compStates[g]=S[g],A=!0)}),A&&(solveCircuit(),draggingPin||renderSchematic()),!dBot.fallen){const g=(m1Rpm+m2Rpm)/1e3*.8,p=(m1Rpm-m2Rpm)/1e3*.042;dBot.a+=p,dBot.x+=Math.cos(dBot.a)*g,dBot.y+=Math.sin(dBot.a)*g;const x=Math.hypot(dOpp.x-dBot.x,dOpp.y-dBot.y);x<22&&x>.1&&(dOpp.x+=(dOpp.x-dBot.x)/x*1.1,dOpp.y+=(dOpp.y-dBot.y)/x*1.1),Math.hypot(dBot.x-DCX,dBot.y-DCY)>DR_OUT+9?(dBot.fallen=!0,document.getElementById("dohyoStatus").innerHTML='<strong style="color:#ef4444;">💥 ¡CAYÓ DEL DOHYO! Revisa ML2 (A0/A1/A2/A4) o Motores.</strong>'):document.getElementById("dohyoStatus").textContent=`M1: ${m1Rpm} RPM | M2: ${m2Rpm} RPM — 11 Sensores Activos`}dCtx.clearRect(0,0,dCv.width,dCv.height),dCtx.beginPath(),dCtx.arc(DCX,DCY,DR_OUT,0,Math.PI*2),dCtx.fillStyle="#f8fafc",dCtx.fill(),dCtx.beginPath(),dCtx.arc(DCX,DCY,DR_IN,0,Math.PI*2),dCtx.fillStyle="#0f172a",dCtx.fill(),dCtx.strokeStyle="rgba(248, 250, 252, 0.2)",dCtx.lineWidth=2,dCtx.beginPath(),dCtx.moveTo(DCX-18,DCY-10),dCtx.lineTo(DCX+18,DCY-10),dCtx.moveTo(DCX-18,DCY+10),dCtx.lineTo(DCX+18,DCY+10),dCtx.stroke(),[{key:"js200_c",da:0,len:86,lbl:"D2",baseCol:"rgba(56,189,248,0.45)",hitCol:"#22c55e"},{key:"js200_dl",da:-.38,len:78,lbl:"D4",baseCol:"rgba(56,189,248,0.45)",hitCol:"#22c55e"},{key:"js200_dr",da:.38,len:78,lbl:"A5",baseCol:"rgba(56,189,248,0.45)",hitCol:"#22c55e"},{key:"js40_f",da:Math.PI,len:45,lbl:"A3 (Atrás)",baseCol:"rgba(245,158,11,0.75)",hitCol:"#fde047"},{key:"js40_sl",da:-Math.PI/2,len:46,lbl:"D0",baseCol:"rgba(245,158,11,0.75)",hitCol:"#fde047"},{key:"js40_sr",da:Math.PI/2,len:46,lbl:"D1",baseCol:"rgba(245,158,11,0.75)",hitCol:"#fde047"}].forEach(g=>{const p=compStates[g.key],x=dBot.x+Math.cos(dBot.a+g.da)*g.len,I=dBot.y+Math.sin(dBot.a+g.da)*g.len;dCtx.beginPath(),dCtx.moveTo(dBot.x,dBot.y),dCtx.lineTo(x,I),dCtx.strokeStyle=p?g.hitCol:g.baseCol,dCtx.lineWidth=p?2.6:1.4,g.key.startsWith("js40_")?dCtx.setLineDash([3,2]):dCtx.setLineDash([]),dCtx.stroke(),dCtx.setLineDash([]),dCtx.fillStyle=p?g.hitCol:"#94a3b8",dCtx.font="bold 8px monospace",dCtx.fillText(g.lbl,x-5,I-3)}),dCtx.beginPath(),dCtx.arc(dOpp.x,dOpp.y,12,0,Math.PI*2),dCtx.fillStyle="#dc2626",dCtx.fill(),dCtx.strokeStyle="#fca5a5",dCtx.lineWidth=1.5,dCtx.stroke(),dCtx.fillStyle="#fff",dCtx.font="bold 7.5px sans-serif",dCtx.fillText("RIVAL",dOpp.x-11,dOpp.y+3),dCtx.save(),dCtx.translate(dBot.x,dBot.y),dCtx.rotate(dBot.a),dCtx.fillStyle="#020617",dCtx.strokeStyle="#eab308",dCtx.lineWidth=1,dCtx.fillRect(2,-13,7,3),dCtx.strokeRect(2,-13,7,3),dCtx.fillRect(-9,-13,7,3),dCtx.strokeRect(-9,-13,7,3),dCtx.strokeStyle="#22c55e",dCtx.fillRect(2,10,7,3),dCtx.strokeRect(2,10,7,3),dCtx.fillRect(-9,10,7,3),dCtx.strokeRect(-9,10,7,3),dCtx.fillStyle=dBot.fallen?"#7f1d1d":"#1e293b",dCtx.strokeStyle=dBot.fallen?"#ef4444":"#38bdf8",dCtx.lineWidth=1.5,dCtx.fillRect(-11,-10,22,20),dCtx.strokeRect(-11,-10,22,20),dCtx.fillStyle="#94a3b8",dCtx.fillRect(9,-11,3.5,22),dCtx.beginPath(),dCtx.arc(0,0,3,0,Math.PI*2),dCtx.fillStyle=compStates.microstart?"#22c55e":"#ef4444",dCtx.fill(),[{x:9,y:-8,active:compStates.ml2_fl},{x:9,y:8,active:compStates.ml2_fr},{x:-9,y:-8,active:compStates.ml2_rl},{x:-9,y:8,active:compStates.ml2_rr}].forEach(g=>{dCtx.beginPath(),dCtx.arc(g.x,g.y,2.5,0,Math.PI*2),dCtx.fillStyle=g.active?"#ef4444":"#10b981",dCtx.fill()}),dCtx.restore();const E=document.getElementById("sensorMatrixHud");if(E){const g=[{lbl:"D2:JS200C",on:compStates.js200_c,col:"#38bdf8"},{lbl:"D4:JS200L",on:compStates.js200_dl,col:"#38bdf8"},{lbl:"A5:JS200R",on:compStates.js200_dr,col:"#38bdf8"},{lbl:"A3:JS40 Trasero",on:compStates.js40_f,col:"#f59e0b"},{lbl:"D0:JS40L",on:compStates.js40_sl,col:"#f59e0b"},{lbl:"D1:JS40R",on:compStates.js40_sr,col:"#f59e0b"},{lbl:"D11:START",on:compStates.microstart,col:"#22c55e"},{lbl:"A0:ML2-FL",on:compStates.ml2_fl,col:"#ef4444"},{lbl:"A1:ML2-FR",on:compStates.ml2_fr,col:"#ef4444"},{lbl:"A2:ML2-RL",on:compStates.ml2_rl,col:"#ef4444"},{lbl:"A4:ML2-RR",on:compStates.ml2_rr,col:"#ef4444"}];E.innerHTML=g.map(p=>`
+<div style="padding:2px 4px; border-radius:4px; background:${p.on?"rgba(34,197,94,0.18)":"#020617"}; border:1px solid ${p.on?p.col:"#1e293b"}; color:${p.on?"#f8fafc":"#64748b"}; text-align:center;">
+${p.on?"●":"○"} ${p.lbl}
+</div>
+`).join("")}}function updateDmm(){const t=document.getElementById("dmmVal"),e=document.getElementById("dmmNode");if(!probedPinId){t.textContent="0.00 V",e.textContent="Toca un pin con 🔍";return}const n=pinMap[probedPinId],o=pinVoltages[probedPinId];e.textContent=`Pin: ${n.label}`,t.textContent=o==null?"OPEN":`${o.toFixed(2)} V`}function toggleAlwaysSim(){alwaysSimulate=!alwaysSimulate,document.getElementById("alwaysSimBtn").textContent=`🔥 Simular Siempre (Incluso Mal Conectado): ${alwaysSimulate?"ON":"OFF"}`,solveCircuit(),renderSchematic()}function setTool(t){currentTool=t,selectedPin=null,draggingPin=null,hideTempWire(),document.getElementById("modeWireBtn").className="tool-btn"+(t==="wire"?" active":""),document.getElementById("modeProbeBtn").className="tool-btn"+(t==="probe"?" active":""),document.getElementById("modeDelBtn").className="tool-btn"+(t==="delete"?" active":"");const e=document.getElementById("canvasViewport");e&&(t==="delete"||t==="probe"?e.style.cursor="crosshair":e.style.cursor="grab");const n=document.getElementById("currentStepBanner");n&&currentView==="circuit"&&(t==="delete"?n.innerHTML="✂️ <strong>Modo Cortar Cable:</strong> Pasa el ratón sobre cualquier cable (se iluminará en rojo) y haz clic para cortarlo. También puedes hacer clic sobre cualquier pin.":t==="probe"?n.innerHTML="🔍 <strong>Modo Multímetro:</strong> Haz clic sobre cualquier cable o pin para medir su voltaje en el panel derecho.":n.innerHTML="✏️ <strong>Modo Cablear:</strong> Arrastra de pin a pin (con snap magnético) o haz clic en un pin y luego en otro."),renderSchematic()}function pickColor(t,e){currentWireColor=t,document.querySelectorAll(".color-swatch").forEach(n=>n.classList.remove("selected")),e.classList.add("selected")}function clearAllWires(){wires=[],selectedPin=null,draggingPin=null,hideTempWire(),highlightedStepIdx=0,resetDohyoBot(),solveCircuit(),renderSchematic(),broadcastState("sync_wires")}function loadWrongPreset(){wires=[{from:"mot_l_a",to:"xm_m1b",color:"#eab308"},{from:"mot_l_b",to:"xm_m1a",color:"#eab308"},{from:"mot_r_a",to:"xm_m2a",color:"#22c55e"},{from:"mot_r_b",to:"xm_m2b",color:"#22c55e"},{from:"j2l_out",to:"xm_a5",color:"#e2e8f0"},{from:"j2r_out",to:"xm_d4",color:"#e2e8f0"},{from:"j2c_out",to:"xm_d2",color:"#e2e8f0"}],resetDohyoBot(),solveCircuit(),renderSchematic(),broadcastState("sync_wires")}function loadFullPreset(){wires=GUIDE_STEPS.map(t=>({from:t.from,to:t.to,color:t.color})),resetDohyoBot(),solveCircuit(),renderSchematic(),broadcastState("sync_wires")}const scopeCv=document.getElementById("scopeCanvas"),sCtx=scopeCv.getContext("2d");let phase=0;function animateLoop(){phase+=.12,stepDohyoPhysics(),(m1Rpm!==0||m2Rpm!==0)&&(motorAngle1+=m1Rpm/500*.25,motorAngle2+=m2Rpm/500*.25,updateMotorSpokes()),sCtx.clearRect(0,0,scopeCv.width,scopeCv.height),sCtx.strokeStyle="rgba(20, 184, 166, 0.2)",sCtx.lineWidth=1;for(let e=0;e<scopeCv.width;e+=28)sCtx.beginPath(),sCtx.moveTo(e,0),sCtx.lineTo(e,scopeCv.height),sCtx.stroke();for(let e=0;e<scopeCv.height;e+=22)sCtx.beginPath(),sCtx.moveTo(0,e),sCtx.lineTo(scopeCv.width,e),sCtx.stroke();const t=(e,n,o)=>{sCtx.strokeStyle=o,sCtx.lineWidth=2,sCtx.beginPath();const i=Math.abs(e)/100,r=36;for(let l=0;l<scopeCv.width;l++){const a=(l+phase*8)%r/r,s=i>0&&a<i?e>=0?n-11:n+11:n;l===0?sCtx.moveTo(l,s):sCtx.lineTo(l,s)}sCtx.stroke()};t(m1Duty,18,"#eab308"),t(m2Duty,48,"#22c55e"),requestAnimationFrame(animateLoop)}let currentZoom=1;function applyZoom(){svgEl.style.width=`${Math.round(1440*currentZoom)}px`,svgEl.style.height=`${Math.round(1020*currentZoom)}px`;const t=document.getElementById("zoomLabel");t&&(t.textContent=`${Math.round(currentZoom*100)}%`)}function changeZoom(t){currentZoom=Math.min(2.2,Math.max(.4,+(currentZoom+t).toFixed(2))),applyZoom()}function resetZoom(){currentZoom=1,applyZoom()}function fitZoom(){const t=document.getElementById("canvasViewport");if(!t)return;const e=(t.clientWidth-24)/1440,n=(t.clientHeight-54)/1020;currentZoom=Math.min(1.5,Math.max(.4,+Math.min(e,n).toFixed(2))),applyZoom()}function toggleLeftPanel(){const t=document.getElementById("leftSidebar"),e=document.getElementById("toggleLeftBtn"),n=t.classList.toggle("collapsed");e.textContent=n?"▶ Mostrar Instructivo":"◀ Ocultar Instructivo"}function toggleRightPanel(){const t=document.getElementById("rightSidebar"),e=document.getElementById("toggleRightBtn"),n=t.classList.toggle("collapsed");e.textContent=n?"◀ Mostrar Dohyo":"Ocultar Dohyo ▶"}const vpEl=document.getElementById("canvasViewport");let isPanning=!1,panStartX=0,panStartY=0,panScrollL=0,panScrollT=0;vpEl.addEventListener("wheel",t=>{(t.ctrlKey||t.metaKey||t.altKey)&&(t.preventDefault(),changeZoom(t.deltaY<0?.1:-.1))},{passive:!1}),vpEl.addEventListener("mousedown",t=>{draggingPin||(t.target===vpEl||t.target===svgEl)&&(isPanning=!0,panStartX=t.clientX,panStartY=t.clientY,panScrollL=vpEl.scrollLeft,panScrollT=vpEl.scrollTop)}),window.addEventListener("mousemove",t=>{isPanning&&(vpEl.scrollLeft=panScrollL-(t.clientX-panStartX),vpEl.scrollTop=panScrollT-(t.clientY-panStartY))}),window.addEventListener("mouseup",()=>{isPanning=!1});const CODE_TEMPLATES={full_official:`// ============================================================================
+#include <Arduino.h>
+#define PIN_MICROSTART  11   // Módulo de Arranque / Parada IR
+#define PIN_LINE_FL     A0   // ML2 Delantero Izquierdo
+#define PIN_LINE_FR     A1   // ML2 Delantero Derecho
+#define PIN_LINE_RL     A2   // ML2 Trasero Izquierdo
+#define PIN_LINE_RR     A4   // ML2 Trasero Derecho
+#define PIN_JS200_C     2    // JS200XF Frontal Centro (200 cm)
+#define PIN_JS200_DL    4    // JS200XF Frontal Diagonal Izquierdo
+#define PIN_JS200_DR    A5   // JS200XF Frontal Diagonal Derecho
+#define PIN_JS40_REAR   A3   // JS40F Trasero / Espalda (40 cm)
+#define PIN_JS40_FRONT  A3   // Alias de compatibilidad
+#define PIN_JS40_SL     0    // JS40F Flanco 90° Izquierdo
+#define PIN_JS40_SR     1    // JS40F Flanco 90° Derecho
+#define SPEED_TURBO     255  // 100% Impacto al frente
+#define SPEED_ATTACK    215  // Ataque frontal estándar
+#define SPEED_STEER_OUT 220  // Persecución diagonal externa
+#define SPEED_STEER_IN  125  // Persecución diagonal interna
+#define SPEED_FLANK     195  // Giro de 90° al flanco
+#define SPEED_SEARCH    115  // Búsqueda en círculo
+#define SPEED_REVERSE   225  // Retroceso en línea blanca
+#define LINE_THRESHOLD  400  // Línea blanca baja de 400
+bool isWhiteLine(uint8_t analogPin) {
+return analogRead(analogPin) < LINE_THRESHOLD;
+}
+void setup() {
+Serial.begin(115200);
+pinMode(PIN_MICROSTART, INPUT);
+pinMode(PIN_LINE_FL, INPUT);
+pinMode(PIN_LINE_FR, INPUT);
+pinMode(PIN_LINE_RL, INPUT);
+pinMode(PIN_LINE_RR, INPUT);
+pinMode(PIN_JS200_C, INPUT);
+pinMode(PIN_JS200_DL, INPUT);
+pinMode(PIN_JS200_DR, INPUT);
+pinMode(PIN_JS40_FRONT, INPUT);
+pinMode(PIN_JS40_SL, INPUT);
+pinMode(PIN_JS40_SR, INPUT);
+setMotors(0, 0);
+Serial.println("SumoBot XMotion Mega V2 Listo!");
+}
+void loop() {
+if (digitalRead(PIN_MICROSTART) == LOW) {
+setMotors(0, 0);
+return;
+}
+if (isWhiteLine(PIN_LINE_FL) || isWhiteLine(PIN_LINE_FR)) {
+Serial.println("¡Línea Blanca Delantera! -> Retroceso");
+setMotors(-SPEED_REVERSE, -SPEED_REVERSE);
+return;
+}
+if (isWhiteLine(PIN_LINE_RL) || isWhiteLine(PIN_LINE_RR)) {
+Serial.println("¡Línea Blanca Trasera! -> Avance");
+setMotors(SPEED_ATTACK, SPEED_ATTACK);
+return;
+}
+bool longCenter = (digitalRead(PIN_JS200_C) == HIGH);
+bool longDiagL  = (digitalRead(PIN_JS200_DL) == HIGH);
+bool longDiagR  = (digitalRead(PIN_JS200_DR) == HIGH);
+bool shortFront = (digitalRead(PIN_JS40_FRONT) == HIGH);
+bool shortSideL = (digitalRead(PIN_JS40_SL) == HIGH);
+bool shortSideR = (digitalRead(PIN_JS40_SR) == HIGH);
+if (longCenter && shortFront) {
+Serial.println("¡Impacto Turbo Frontal 100%!");
+setMotors(SPEED_TURBO, SPEED_TURBO);
+} else if (longCenter) {
+Serial.println("Ataque Frontal JS200XF");
+setMotors(SPEED_ATTACK, SPEED_ATTACK);
+} else if (longDiagL) {
+Serial.println("Diagonal Izquierda -> Curva Rápida");
+setMotors(SPEED_STEER_IN, SPEED_STEER_OUT);
+} else if (longDiagR) {
+Serial.println("Diagonal Derecha -> Curva Rápida");
+setMotors(SPEED_STEER_OUT, SPEED_STEER_IN);
+} else if (shortSideL) {
+Serial.println("Flanco 90° Izquierdo -> Giro en el sitio");
+setMotors(-SPEED_FLANK, SPEED_FLANK);
+} else if (shortSideR) {
+Serial.println("Flanco 90° Derecho -> Giro en el sitio");
+setMotors(SPEED_FLANK, -SPEED_FLANK);
+} else {
+setMotors(SPEED_SEARCH, -SPEED_SEARCH);
+}
+}`,search_attack:`// ============================================================================
+void setup() {
+Serial.begin(115200);
+pinMode(PIN_MICROSTART, INPUT);
+pinMode(PIN_JS200_C, INPUT);
+pinMode(PIN_JS200_DL, INPUT);
+pinMode(PIN_JS200_DR, INPUT);
+setMotors(0, 0);
+}
+void loop() {
+if (digitalRead(PIN_MICROSTART) == LOW) {
+setMotors(0, 0);
+return;
+}
+if (digitalRead(PIN_JS200_C) == HIGH) {
+Serial.println("¡Oponente al frente! Ataque 100%");
+setMotors(240, 240);
+}
+else if (digitalRead(PIN_JS200_DL) == HIGH) {
+Serial.println("Oponente en diagonal izquierda");
+setMotors(120, 220);
+}
+else if (digitalRead(PIN_JS200_DR) == HIGH) {
+Serial.println("Oponente en diagonal derecha");
+setMotors(220, 120);
+}
+else {
+setMotors(110, -110);
+}
+}`,white_line:`// ============================================================================
+void setup() {
+Serial.begin(115200);
+pinMode(PIN_MICROSTART, INPUT);
+pinMode(PIN_LINE_FL, INPUT);
+pinMode(PIN_LINE_FR, INPUT);
+pinMode(PIN_LINE_RL, INPUT);
+pinMode(PIN_LINE_RR, INPUT);
+setMotors(0, 0);
+}
+void loop() {
+if (digitalRead(PIN_MICROSTART) == LOW) {
+setMotors(0, 0);
+return;
+}
+bool lineaDelantera = (analogRead(PIN_LINE_FL) < 400) || (analogRead(PIN_LINE_FR) < 400);
+bool lineaTrasera   = (analogRead(PIN_LINE_RL) < 400) || (analogRead(PIN_LINE_RR) < 400);
+if (lineaDelantera) {
+Serial.println("¡ALERTA! Borde blanco delantero -> FRENAR Y RETROCEDER");
+setMotors(-230, -230);
+} else if (lineaTrasera) {
+Serial.println("¡ALERTA! Borde blanco trasero -> AVANZAR HACIA EL CENTRO");
+setMotors(220, 220);
+} else {
+setMotors(130, 130);
+}
+}`,flank_spin:`// ============================================================================
+void setup() {
+Serial.begin(115200);
+pinMode(PIN_MICROSTART, INPUT);
+pinMode(PIN_JS40_SL, INPUT);
+pinMode(PIN_JS40_SR, INPUT);
+setMotors(0, 0);
+}
+void loop() {
+if (digitalRead(PIN_MICROSTART) == LOW) {
+setMotors(0, 0);
+return;
+}
+if (digitalRead(PIN_JS40_SL) == HIGH) {
+Serial.println("¡Ataque sorpresa por flanco izquierdo! Giro 90°");
+setMotors(-200, 200); // Giro violento a la izquierda
+} else if (digitalRead(PIN_JS40_SR) == HIGH) {
+Serial.println("¡Ataque sorpresa por flanco derecho! Giro 90°");
+setMotors(200, -200); // Giro violento a la derecha
+} else {
+setMotors(90, -90);   // Giro suave de búsqueda
+}
+}`,diagnostic:`// ============================================================================
+void setup() {
+Serial.begin(115200);
+setMotors(0, 0);
+Serial.println("--- DIAGNÓSTICO EN TIEMPO REAL ---");
+}
+void loop() {
+Serial.print("START:"); Serial.print(digitalRead(PIN_MICROSTART));
+Serial.print(" | ML2(FL,FR): ");
+Serial.print(analogRead(PIN_LINE_FL)); Serial.print(",");
+Serial.print(analogRead(PIN_LINE_FR));
+Serial.print(" | JS200(L,C,R): ");
+Serial.print(digitalRead(PIN_JS200_DL)); Serial.print(",");
+Serial.print(digitalRead(PIN_JS200_C));  Serial.print(",");
+Serial.print(digitalRead(PIN_JS200_DR));
+Serial.print(" | JS40(SL,F,SR): ");
+Serial.print(digitalRead(PIN_JS40_SL));    Serial.print(",");
+Serial.print(digitalRead(PIN_JS40_FRONT)); Serial.print(",");
+Serial.println(digitalRead(PIN_JS40_SR));
+}`,blank:`// ============================================================================
+#include <Arduino.h>
+void setup() {
+Serial.begin(115200);
+setMotors(0, 0);
+}
+void loop() {
+if (digitalRead(PIN_MICROSTART) == LOW) {
+setMotors(0, 0);
+return;
+}
+}
+`};
+let currentEditingBotId = 1;
+let flowchartTargetBotId = 1;
+let mermaidZoomScale = 1.0;
+let battleModeActive = false;
+let battleState = "idle"; // "idle", "countdown", "fighting", "round_over"
+let countdownTimer = 5;
+let countdownInterval = null;
+let bot1Score = 0;
+let bot2Score = 0;
+let botCodes = {
+1: "",
+2: `// ==============================================================
+// ESTRATEGIA ROBOT 2 (BETA - RIVAL ROJO)
+// ==============================================================
+#include <Arduino.h>
+#define PIN_MICROSTART 11
+#define PIN_LINE_FL    A0
+#define PIN_LINE_FR    A1
+#define PIN_LINE_RL    A2
+#define PIN_LINE_RR    A4
+#define PIN_JS200_C    2
+#define PIN_JS200_DL   4
+#define PIN_JS200_DR   A5
+#define PIN_JS40_FRONT A3
+#define PIN_JS40_SL    0
+#define PIN_JS40_SR    1
+#define SPEED_TURBO     255
+#define SPEED_ATTACK    220
+#define SPEED_FLANK     195
+#define SPEED_SEARCH    120
+#define SPEED_REVERSE   230
+#define LINE_THRESHOLD  400
+bool isWhiteLine(uint8_t pin) {
+return analogRead(pin) < LINE_THRESHOLD;
+}
+void setMotors(int leftSpeed, int rightSpeed) {
+// Motores Titan Robot 2
+}
+void setup() {
+pinMode(PIN_MICROSTART, INPUT);
+pinMode(PIN_JS200_C, INPUT);
+pinMode(PIN_JS200_DL, INPUT);
+pinMode(PIN_JS200_DR, INPUT);
+pinMode(PIN_JS40_FRONT, INPUT);
+pinMode(PIN_JS40_SL, INPUT);
+pinMode(PIN_JS40_SR, INPUT);
+}
+void loop() {
+if (!digitalRead(PIN_MICROSTART)) {
+setMotors(0, 0);
+return;
+}
+// 1. Evasión de Borde Delantero
+if (isWhiteLine(PIN_LINE_FL) || isWhiteLine(PIN_LINE_FR)) {
+setMotors(-SPEED_REVERSE, -SPEED_REVERSE);
+return;
+}
+// 2. Evasión de Borde Trasero
+if (isWhiteLine(PIN_LINE_RL) || isWhiteLine(PIN_LINE_RR)) {
+setMotors(SPEED_ATTACK, SPEED_ATTACK);
+return;
+}
+// 3. Detección Frontal: ¡Ataque Turbo!
+if (digitalRead(PIN_JS200_C)) {
+setMotors(SPEED_TURBO, SPEED_TURBO);
+return;
+}
+// 4. Flancos: Girar hacia el rival
+if (digitalRead(PIN_JS200_DL)) {
+setMotors(-SPEED_FLANK, SPEED_FLANK);
+return;
+}
+if (digitalRead(PIN_JS200_DR)) {
+setMotors(SPEED_FLANK, -SPEED_FLANK);
+return;
+}
+// 5. Rival Atrás: Giro 180° Inmediato
+if (digitalRead(PIN_JS40_FRONT)) {
+setMotors(SPEED_TURBO, -SPEED_TURBO);
+return;
+}
+// 6. Búsqueda Táctica
+setMotors(SPEED_SEARCH, SPEED_SEARCH / 2);
+}
+`
+};
+let compiledCFunctionBot1 = null;
+let compiledCFunctionBot2 = null;
+function switchView(t) {
+currentView = t;
+const e = document.getElementById("canvasViewport");
+const n = document.getElementById("codeViewport");
+const f = document.getElementById("flowchartViewport");
+const o = document.getElementById("viewTabCircuit");
+const i = document.getElementById("viewTabCode");
+const fl = document.getElementById("viewTabFlowchart");
+const r = document.getElementById("circuitQuickActions");
+if (t === "circuit") {
+e.style.display = "block";
+n.style.display = "none";
+if (f) f.style.display = "none";
+o.classList.add("active");
+i.classList.remove("active");
+if (fl) fl.classList.remove("active");
+if (r) r.style.display = "flex";
+document.getElementById("currentStepBanner").innerHTML = "📘 <strong>Vista de Circuito:</strong> Cablea los pines o usa el Multímetro y Cortador. El Dohyo responde en vivo a las conexiones.";
+switchLeftTab("guide");
+} else if (t === "code") {
+e.style.display = "none";
+n.style.display = "flex";
+if (f) f.style.display = "none";
+i.classList.add("active");
+o.classList.remove("active");
+if (fl) fl.classList.remove("active");
+if (r) r.style.display = "none";
+document.getElementById("currentStepBanner").innerHTML = "💻 <strong>Editor de Código C (Arduino IDE):</strong> Escribe tu código o usa las plantillas. Selecciona Robot 1 o Robot 2 para programar ambos competidores.";
+updateLineNumbers();
+switchLeftTab("explainer");
+} else if (t === "flowchart") {
+e.style.display = "none";
+n.style.display = "none";
+if (f) f.style.display = "flex";
+if (fl) fl.classList.add("active");
+o.classList.remove("active");
+i.classList.remove("active");
+if (r) r.style.display = "none";
+document.getElementById("currentStepBanner").innerHTML = "📊 <strong>Diagrama de Flujo con Mermaid:</strong> Diseña visualmente la lógica de combate de tu SumoBot. Convierte a código C en 1 clic y pon a competir a los dos robots en el Dohyo.";
+renderMermaid();
+}
+}
+function switchLeftTab(t){currentLeftTab=t;const e=document.getElementById("guideStepsList"),n=document.getElementById("cheatSheetList"),p=document.getElementById("codeExplainerPanel"),o=document.getElementById("leftTabGuide"),i=document.getElementById("leftTabCheat"),x=document.getElementById("leftTabExplainer");if(t==="guide"){if(e)e.style.display="flex";if(n)n.style.display="none";if(p)p.style.display="none";if(o)o.classList.add("active");if(i)i.classList.remove("active");if(x)x.classList.remove("active");}else if(t==="explainer"){if(e)e.style.display="none";if(n)n.style.display="none";if(p)p.style.display="flex";if(o)o.classList.remove("active");if(i)i.classList.remove("active");if(x)x.classList.add("active");updateCurrentLineExplanation();}else{if(e)e.style.display="none";if(n)n.style.display="flex";if(p)p.style.display="none";if(i)i.classList.add("active");if(o)o.classList.remove("active");if(x)x.classList.remove("active");renderCheatSheet();}}const CHEAT_ITEMS=[{cat:"Control de Motores",code:"setMotors(left, right);",desc:"Controla M1 y M2. Valores de -255 (máximo reversa) a +255 (máximo avance)."},{cat:"Seguridad MicroStart",code:"digitalRead(PIN_MICROSTART)",desc:"Pin 11. Devuelve HIGH (1) en combate y LOW (0) al terminar o parar el round."},{cat:"Sensores Oponente JS200XF (200cm)",code:"digitalRead(PIN_JS200_C)",desc:"Pin D2 - Frontal Centro. HIGH cuando hay oponente al frente."},{cat:"Sensores Oponente JS200XF (200cm)",code:"digitalRead(PIN_JS200_DL)",desc:"Pin D4 - Diagonal Izquierdo (-20°)."},{cat:"Sensores Oponente JS200XF (200cm)",code:"digitalRead(PIN_JS200_DR)",desc:"Pin A5 - Diagonal Derecho (+20°)."},{cat:"Sensores Corto Alcance / Flancos JS40F",code:"digitalRead(PIN_JS40_REAR)",desc:"Pin A3 - JS40F Trasero (40 cm). Detecta si un rival ataca por la espalda para girar 180°."},{cat:"Sensores Corto Alcance / Flancos JS40F",code:"digitalRead(PIN_JS40_SL)",desc:"Pin D0 - Flanco Izquierdo a 90°. Ataque lateral inminente."},{cat:"Sensores Corto Alcance / Flancos JS40F",code:"digitalRead(PIN_JS40_SR)",desc:"Pin D1 - Flanco Derecho a 90°. Ataque lateral inminente."},{cat:"Sensores de Línea Blanca ML2",code:"analogRead(PIN_LINE_FL) < 400",desc:"Pin A0 - Delantero Izquierdo. Sobre borde blanco el valor cae (< 400)."},{cat:"Sensores de Línea Blanca ML2",code:"analogRead(PIN_LINE_FR) < 400",desc:"Pin A1 - Delantero Derecho."},{cat:"Sensores de Línea Blanca ML2",code:"analogRead(PIN_LINE_RL) < 400",desc:"Pin A2 - Trasero Izquierdo."},{cat:"Sensores de Línea Blanca ML2",code:"analogRead(PIN_LINE_RR) < 400",desc:"Pin A4 - Trasero Derecho."},{cat:"Monitor Serial USB",code:'Serial.println("Mensaje");',desc:"Imprime texto y datos en el Monitor Serial integrado a 115200 baud."}];function renderCheatSheet(){const t=document.getElementById("cheatSheetList");if(!t)return;let e="",n="";CHEAT_ITEMS.forEach(o=>{o.cat!==n&&(n=o.cat,e+=`<div class="step-group-title" style="margin-top:8px;">${n}</div>`),e+=`
+<div class="cheat-card" onclick="insertCodeSnippet('${o.code.replace(/'/g,"\\'")}')" title="Click para insertar en el código"><span class="cheat-code-badge">${o.code}</span><span class="cheat-desc">${o.desc}</span></div>
+`}),t.innerHTML=e}function insertCodeSnippet(t){const e=document.getElementById("codeEditorTextarea");if(!e)return;const n=e.selectionStart,o=e.selectionEnd,i=e.value;e.value=i.substring(0,n)+t+i.substring(o),e.selectionStart=e.selectionEnd=n+t.length,e.focus(),updateLineNumbers()}
+function escapeExplainerHtml(str) {
+return (str || "").toString()
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;")
+.replace(/'/g, "&#039;");
+}
+function getCatBadgeClass(category) {
+if (!category) return "";
+if (category.includes("Pin")) return "cat-pin";
+if (category.includes("Velocidad")) return "cat-speed";
+if (category.includes("Borde") || category.includes("Blanco")) return "cat-white";
+if (category.includes("Motor") || category.includes("Tracción")) return "cat-motor";
+if (category.includes("MicroStart") || category.includes("Seguridad")) return "cat-start";
+if (category.includes("Oponente") || category.includes("Sensor")) return "cat-sensor";
+if (category.includes("Principal") || category.includes("setup")) return "cat-setup";
+if (category.includes("Bucle") || category.includes("loop")) return "cat-loop";
+return "";
+}
+function extractCircuitPinFromLine(line) {
+if (!line) return null;
+if (line.includes("PIN_MICROSTART") || line.includes("11")) return "D11";
+if (line.includes("PIN_LINE_FL") || line.includes("A0")) return "A0";
+if (line.includes("PIN_LINE_FR") || line.includes("A1")) return "A1";
+if (line.includes("PIN_LINE_RL") || line.includes("A2")) return "A2";
+if (line.includes("PIN_LINE_RR") || line.includes("A4")) return "A4";
+if (line.includes("PIN_JS200_C") || line.includes("D2")) return "D2";
+if (line.includes("PIN_JS200_DL") || line.includes("D4")) return "D4";
+if (line.includes("PIN_JS200_DR") || line.includes("D1")) return "D1";
+if (line.includes("PIN_JS40_L") || line.includes("A5")) return "A5";
+if (line.includes("PIN_JS40_R") || line.includes("D0")) return "D0";
+if (line.includes("PIN_JS40_REAR") || line.includes("A3")) return "A3";
+return null;
+}
+function tokenizeGenericCLine(line) {
+const parts = [];
+const tokenRegex = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"[^"]*"|'[^']*'|\b(?:int|float|double|char|bool|uint8_t|int16_t|uint16_t|long|unsigned\s+long|void|const)\b|\b(?:if|else|while|for|return|break|continue|switch|case|default)\b|\b(?:digitalRead|digitalWrite|analogRead|analogWrite|pinMode|delay|delayMicroseconds|millis|micros|setMotors|isWhiteLine|Serial\.(?:begin|print|println|available|read|write))\b|\b(?:PIN_[A-Z0-9_]+|SPEED_[A-Z0-9_]+|LINE_THRESHOLD|HIGH|LOW|INPUT|OUTPUT|INPUT_PULLUP|A[0-5]|D\d+)\b|[a-zA-Z_]\w*|==|!=|<=|>=|&&|\|\||\+\+|--|\+=|-=|\*=|\/=|[-+*\/%=<>!&|^~]|[;{}()\[\],]|\d+(?:\.\d+)?)/g;
+let m;
+while ((m = tokenRegex.exec(line)) !== null) {
+const t = m[0];
+let role = "Símbolo";
+let desc = "Elemento de sintaxis C '" + t + "'.";
+let robot = "Instrucción de microcontrolador.";
+let type = "symbol";
+if (t.startsWith("//") || t.startsWith("/*")) {
+role = "Comentario"; desc = "Nota explicativa para los humanos del equipo."; robot = "El compilador la descarta; no consume memoria Flash ni RAM."; type = "comment";
+} else if (t.startsWith('"') || t.startsWith("'")) {
+role = "Texto Literal"; desc = "Cadena de caracteres " + t + "."; robot = "Mensaje en memoria para depuración Serial por cable USB."; type = "string";
+} else if (/^\d+/.test(t)) {
+role = "Número Literal"; desc = "Constante numérica " + t + "."; robot = "Parámetro fijo de velocidad PWM, tiempo (ms) o umbral."; type = "number";
+} else if (t === ";") {
+role = "Fin de Sentencia"; desc = "Punto y coma obligatorio que cierra una instrucción en C."; robot = "Indica al procesador que la orden actual ha finalizado."; type = "punct";
+} else if (t === "{" || t === "}") {
+role = t === "{" ? "Apertura de Bloque" : "Cierre de Bloque"; desc = "Delimita el cuerpo de una función o bloque de decisión if/else."; robot = "Organiza las instrucciones en la memoria de programa."; type = "punct";
+} else if (t === "(" || t === ")") {
+role = "Paréntesis"; desc = "Agrupa parámetros de funciones o expresiones lógicas."; robot = "Define el orden de evaluación en la ALU."; type = "punct";
+} else if (t === "=") {
+role = "Operador de Asignación"; desc = "Guarda el valor de la derecha en la variable de la izquierda."; robot = "Escribe un nuevo dato en la memoria SRAM."; type = "operator";
+} else if (["==", "!=", "<", ">", "<=", ">="].includes(t)) {
+role = "Comparación Lógica"; desc = "Compara dos valores (" + t + "). Devuelve true o false."; robot = "Evalúa si un sensor detectó al rival o la línea blanca."; type = "operator";
+} else if (["&&", "||", "!"].includes(t)) {
+role = "Operador Booleano"; desc = t === "&&" ? "Y lógico (todas las condiciones deben cumplirse)" : t === "||" ? "O lógico (basta que una condición sea verdadera)" : "Negación NOT"; robot = "Combina múltiples sensores para tomar una decisión táctica."; type = "operator";
+} else if (["+", "-", "*", "/"].includes(t)) {
+role = "Operador Aritmético"; desc = "Operación matemática (" + t + ")."; robot = "Cálculo en la unidad aritmética del ATmega32U4."; type = "operator";
+} else if (t === "digitalRead") {
+role = "Función Arduino"; desc = "Lee el nivel de voltaje de un pin digital (HIGH = 5V / LOW = 0V)."; robot = "Lee el estado lógico de los sensores JS200XF o MicroStart."; type = "function";
+} else if (t === "digitalWrite") {
+role = "Función Arduino"; desc = "Escribe un nivel de voltaje (HIGH = 5V, LOW = 0V) en un pin de salida."; robot = "Enciende un LED de estado o activa una línea de control."; type = "function";
+} else if (t === "analogRead") {
+role = "Función Arduino"; desc = "Mide voltaje continuo en un pin analógico (0 a 5V) y lo convierte a un valor entre 0 y 1023."; robot = "Convierte el reflejo infrarrojo del sensor de línea ML2 a valor numérico."; type = "function";
+} else if (t === "analogWrite") {
+role = "Función Arduino"; desc = "Genera una señal PWM (modulación por ancho de pulsos) de 0 a 255."; robot = "Ajusta la potencia entregada a los motores Titan."; type = "function";
+} else if (t === "pinMode") {
+role = "Función Arduino"; desc = "Configura el pin como entrada (INPUT) o salida (OUTPUT)."; robot = "Configura los transistores del microcontrolador ATmega32U4."; type = "function";
+} else if (t === "delay") {
+role = "Función Arduino"; desc = "Pausa la ejecución durante una cantidad de milisegundos."; robot = "¡Detiene el procesador! Durante un delay el robot no puede leer sensores."; type = "function";
+} else if (t === "setMotors") {
+role = "Función JSumo"; desc = "Ajusta la velocidad y sentido de ambos motores Titan (-255 a +255)."; robot = "Envía señales PWM y de sentido a los puentes H de la placa XMotion."; type = "function";
+} else if (t === "isWhiteLine") {
+role = "Función JSumo"; desc = "Comprueba si el sensor analógico indicado está sobre el borde blanco."; robot = "Compara la lectura analógica contra LINE_THRESHOLD (400)."; type = "function";
+} else if (t.startsWith("Serial.")) {
+role = "Comunicación Serial"; desc = "Envía texto o números a través del puerto USB virtual del ATmega32U4."; robot = "Telemetría para depurar el robot en tiempo real."; type = "function";
+} else if (["int", "float", "bool", "uint8_t", "int16_t", "void", "char", "long"].includes(t)) {
+role = "Tipo de Dato C/C++"; desc = "Especifica el formato y tamaño de memoria de la variable (" + t + ")."; robot = "Reserva bytes en la memoria SRAM del microcontrolador."; type = "type";
+} else if (["if", "else", "while", "for", "return"].includes(t)) {
+role = "Palabra Clave de Control"; desc = "Estructura de control de flujo (" + t + ")."; robot = "Bifurca la ejecución del programa según las condiciones de combate."; type = "keyword";
+} else if (t.startsWith("PIN_")) {
+role = "Identificador de Pin"; desc = "Nombre simbólico de un pin de sensor o módulo."; robot = "Representa una pista física de cobre en la placa de circuito."; type = "pin";
+} else if (t.startsWith("SPEED_")) {
+role = "Parámetro de Velocidad"; desc = "Valor de velocidad predefinido para maniobras tácticas."; robot = "Determina el ciclo de trabajo PWM de los motores Titan."; type = "constant";
+} else if (["HIGH", "LOW", "INPUT", "OUTPUT", "INPUT_PULLUP"].includes(t)) {
+role = "Constante del Sistema"; desc = "Constante estándar de Arduino (" + t + ")."; robot = t === "HIGH" ? "Nivel de 5V lógico." : t === "LOW" ? "Nivel de 0V (GND)." : "Modo del pin."; type = "constant";
+} else {
+role = "Identificador / Variable"; desc = "Nombre definido por el alumno (" + t + ")."; robot = "Espacio en memoria o etiqueta de subrutina."; type = "identifier";
+}
+parts.push({ token: t, role, desc, robot, type });
+}
+return parts;
+}
+function getLineAnalysis(rawLine, lineNum) {
+const line = (rawLine || "").trim();
+// Línea vacía
+if (!line) {
+return {
+lineNum,
+code: "(línea vacía)",
+category: "Espacio en Blanco",
+purpose: "Línea vacía utilizada para separar bloques lógicos y mejorar la legibilidad del código.",
+parts: [
+{ token: "(espacio)", role: "Separador Visual", desc: "El compilador la ignora por completo.", robot: "No genera código de máquina ni consume memoria Flash.", type: "punct" }
+],
+tip: "Usa líneas en blanco para separar configuración inicial (setup), funciones auxiliares y el bucle principal (loop)."
+};
+}
+// Comentarios
+if (line.startsWith("//") || line.startsWith("/*")) {
+const text = line.replace(/^(\/\/|\/\*)\s*/, "").replace(/\*\/$/, "");
+return {
+lineNum,
+code: line,
+category: "Comentario",
+purpose: "Nota explicativa para los humanos del equipo. El compilador AVR-GCC la descarta.",
+parts: [
+{ token: line.startsWith("//") ? "//" : "/* ... */", role: "Prefijo de Comentario", desc: "Indica al compilador que omita este texto.", robot: "No genera instrucciones en el ATmega32U4.", type: "comment" },
+{ token: text || "Comentario", role: "Texto de la Nota", desc: text, robot: "Documentación para el equipo de combate.", type: "comment" }
+],
+tip: "Documenta qué táctica ejecuta cada bloque para poder afinar la estrategia rápidamente en el torneo."
+};
+}
+// #include
+if (line.startsWith("#include")) {
+const m = line.match(/^#include\s*<([^>]+)>/);
+const lib = m ? m[1] : "Arduino.h";
+return {
+lineNum,
+code: line,
+category: "Directiva Preprocesador",
+purpose: "Importa la librería de cabecera <" + lib + "> para habilitar las funciones del microcontrolador.",
+parts: [
+{ token: "#include", role: "Directiva de Inclusión", desc: "Instruye al preprocesador C a insertar el archivo de cabecera antes de compilar.", robot: "Prepara las definiciones de registros del chip ATmega32U4.", type: "keyword" },
+{ token: "<" + lib + ">", role: "Biblioteca del Núcleo", desc: "Contiene las declaraciones de funciones nativas (pinMode, digitalRead, analogRead, Serial).", robot: "Proporciona las rutinas de bajo nivel para interactuar con los pines.", type: "string" }
+],
+tip: "En el IDE de Arduino esta inclusión suele ser automática, pero en C puro profesional es obligatoria."
+};
+}
+// #define
+const defMatch = line.match(/^#define\s+([A-Za-z0-9_]+)\s+([^\/\n]+)(?:\s*\/\/\s*(.*))?$/);
+if (defMatch) {
+const name = defMatch[1];
+const val = defMatch[2].trim();
+const comment = defMatch[3] ? defMatch[3].trim() : null;
+let cat = "Constante Global";
+let purp = "Define la constante " + name + " con valor " + val + ".";
+let roleName = "Nombre de Constante";
+let descName = "Identificador simbólico en mayúsculas.";
+let robotName = "Sustituido textualmente al compilar sin gastar RAM.";
+let roleVal = "Valor";
+let descVal = "Valor asignado a " + name + ".";
+let robotVal = "Valor asignado.";
+let tip = "Usar #define no consume memoria RAM del microcontrolador (a diferencia de variables globales).";
+if (name.startsWith("PIN_")) {
+cat = "Definición de Pin Hardware";
+purp = "Asigna el nombre descriptivo '" + name + "' al pin '" + val + "' de la placa XMotion.";
+roleName = "Identificador de Pin";
+descName = "Nombre legible del pin para evitar confusiones al conectar los cables.";
+robotName = "Representa una pista de cobre conectada a un terminal del microcontrolador.";
+roleVal = "Número de Pin Placa";
+descVal = "Pin analógico (A0..A5) o digital (0..13) en la placa.";
+robotVal = "El cable de señal del sensor va atornillado a este pin físico.";
+tip = "Si cambias de pin en el circuito físico, solo actualizas este #define sin tocar el resto del código.";
+} else if (name.startsWith("SPEED_")) {
+cat = "Configuración de Velocidad PWM";
+purp = "Establece la potencia de motores para la maniobra '" + name + "' en " + val + " (escala 0 a 255).";
+roleName = "Parámetro de Velocidad";
+descName = "Constante que define el ciclo de trabajo (duty cycle) del puente H.";
+robotName = "Define la fuerza de empuje y la aceleración de los motores Titan.";
+roleVal = "Potencia PWM (0-255)";
+const pct = Math.round((parseInt(val, 10) / 255) * 100) || 0;
+descVal = val + " representa un " + pct + "% del voltaje total de 11.1V de la batería LiPo.";
+robotVal = "El puente H modula los transistores a alta frecuencia para entregar este nivel de energía.";
+tip = "Valores superiores a 200 dan máximo empuje, pero consumen más batería y pueden hacer patinar las llantas.";
+} else if (name.includes("THRESHOLD")) {
+cat = "Umbral de Calibración";
+purp = "Fija el límite numérico en " + val + " para diferenciar el suelo negro mate de la línea blanca reflectiva.";
+roleName = "Valor Umbral";
+descName = "Punto de corte de la lectura analógica (0 a 1023) de los sensores ML2.";
+robotName = "Si el sensor lee un valor menor a este número, se activa la maniobra de evasión de borde.";
+roleVal = "Límite Numérico ADC";
+descVal = "Menor a " + val + " = Borde Blanco; Mayor a " + val + " = Tatami Negro.";
+robotVal = "Determina la sensibilidad para frenar antes de caer del dohyo.";
+tip = "Calibra este número en cada competición según la iluminación del recinto y el brillo de la lona.";
+}
+const parts = [
+{ token: "#define", role: "Macro del Preprocesador", desc: "Instrucción de reemplazo textual antes de la compilación.", robot: "Sustituye directamente en el código de máquina sin costo de memoria RAM.", type: "keyword" },
+{ token: name, role: roleName, desc: descName, robot: robotName, type: name.startsWith("PIN_") ? "pin" : "constant" },
+{ token: val, role: roleVal, desc: descVal, robot: robotVal, type: /^[0-9]/.test(val) ? "number" : "constant" }
+];
+if (comment) {
+parts.push({ token: "// " + comment, role: "Comentario descriptivo", desc: comment, robot: "Nota de ingeniería para el programador.", type: "comment" });
+}
+return { lineNum, code: line, category: cat, purpose: purp, parts, tip };
+}
+// pinMode(...)
+const pmMatch = line.match(/^pinMode\s*\(\s*([A-Za-z0-9_]+)\s*,\s*([A-Za-z0-9_]+)\s*\)\s*;/);
+if (pmMatch) {
+const pin = pmMatch[1];
+const mode = pmMatch[2];
+const isInput = mode.includes("INPUT");
+return {
+lineNum,
+code: line,
+category: "Configuración de Pin (pinMode)",
+purpose: "Configura el pin " + pin + " como " + mode + " (" + (isInput ? "lectura de sensor" : "control de actuador") + ").",
+parts: [
+{ token: "pinMode", role: "Función Arduino", desc: "Configura la dirección de datos del puerto en el microcontrolador.", robot: "Ajusta los transistores del registro DDR del ATmega32U4.", type: "function" },
+{ token: "(", role: "Paréntesis Apertura", desc: "Inicia la lista de argumentos.", robot: "Paso de parámetros a la función.", type: "punct" },
+{ token: pin, role: "Pin Objetivo", desc: "Pin físico sobre el que se aplica la configuración.", robot: "Pin donde está conectado el sensor o módulo.", type: "pin" },
+{ token: ",", role: "Separador", desc: "Separa el parámetro de pin del parámetro de modo.", robot: "Sintaxis C.", type: "punct" },
+{ token: mode, role: "Modo del Pin", desc: mode === "INPUT" ? "Entrada de alta impedancia para leer voltaje externo." : mode === "INPUT_PULLUP" ? "Entrada con resistencia interna a 5V." : "Salida de baja impedancia para emitir voltaje.", robot: isInput ? "Permite al microcontrolador escuchar la señal del sensor." : "Permite controlar un actuador.", type: "constant" },
+{ token: ")", role: "Paréntesis Cierre", desc: "Cierra los argumentos.", robot: "Fin de parámetros.", type: "punct" },
+{ token: ";", role: "Fin de Sentencia", desc: "Punto y coma obligatorio.", robot: "Finaliza la instrucción.", type: "punct" }
+],
+tip: "Los sensores digitales JS200XF y MicroStart deben configurarse siempre como INPUT."
+};
+}
+// setMotors(...)
+const smMatch = line.match(/^(?:void\s+)?setMotors\s*\(\s*([^,\)]+)\s*,\s*([^,\)]+)\s*\)(?:\s*;|\s*\{)?/);
+if (smMatch) {
+const leftVal = smMatch[1].trim();
+const rightVal = smMatch[2].trim();
+const isDef = line.includes("void setMotors");
+if (isDef) {
+return {
+lineNum,
+code: line,
+category: "Definición de Función Motores",
+purpose: "Declara la función setMotors(left, right) para enviar potencia y dirección a los dos motores Titan.",
+parts: [
+{ token: "void", role: "Tipo de Retorno", desc: "No devuelve ningún valor.", robot: "Subrutina de control de actuadores.", type: "type" },
+{ token: "setMotors", role: "Nombre de Función", desc: "Controlador central de tracción del robot.", robot: "Comunica el microcontrolador con los puentes H.", type: "function" },
+{ token: "(int left, int right)", role: "Parámetros de Potencia", desc: "Potencias deseadas para motor izquierdo y derecho (-255 a +255).", robot: "Controla la velocidad y sentido (avance, retroceso, giro).", type: "identifier" }
+],
+tip: "Centralizar el control de motores en una sola función evita errores de polaridad en el combate."
+};
+}
+return {
+lineNum,
+code: line,
+category: "Comando de Tracción (Motores)",
+purpose: "Ajusta la velocidad y sentido de ambos motores Titan: Izquierdo = " + leftVal + ", Derecho = " + rightVal + ".",
+parts: [
+{ token: "setMotors", role: "Llamada a Función", desc: "Aplica los voltajes PWM calculados a los puentes H.", robot: "Modula la potencia de las llantas en tiempo real.", type: "function" },
+{ token: "(", role: "Paréntesis Apertura", desc: "Inicia los valores de velocidad.", robot: "Entrada de parámetros.", type: "punct" },
+{ token: leftVal, role: "Potencia Motor Izquierdo", desc: "Valor entre -255 (máx retroceso) y +255 (máx avance).", robot: "Afecta la rueda izquierda.", type: /^[0-9-]/.test(leftVal) ? "number" : "constant" },
+{ token: ",", role: "Separador de Motores", desc: "Separa la orden izquierda de la derecha.", robot: "Sintaxis C.", type: "punct" },
+{ token: rightVal, role: "Potencia Motor Derecho", desc: "Valor entre -255 (máx retroceso) y +255 (máx avance).", robot: "Afecta la rueda derecha.", type: /^[0-9-]/.test(rightVal) ? "number" : "constant" },
+{ token: ")", role: "Paréntesis Cierre", desc: "Cierra la instrucción de motores.", robot: "Fin de parámetros.", type: "punct" },
+{ token: ";", role: "Fin de Sentencia", desc: "Punto y coma obligatorio.", robot: "Aplica la orden de inmediato.", type: "punct" }
+],
+tip: "Si ambos valores son iguales el robot va en línea recta; si tienen signos opuestos, gira sobre su propio eje a máxima velocidad."
+};
+}
+// MicroStart check
+if (line.includes("PIN_MICROSTART") || line.includes("digitalRead(PIN_MICROSTART)")) {
+return {
+lineNum,
+code: line,
+category: "Seguridad y Control MicroStart",
+purpose: "Verifica el estado del receptor infrarrojo MicroStart oficial de torneo para saber si el árbitro autorizó el combate.",
+parts: tokenizeGenericCLine(line),
+tip: "En torneos internacionales, si el robot se mueve sin señal del MicroStart queda automáticamente descalificado."
+};
+}
+// isWhiteLine check
+if (line.includes("isWhiteLine")) {
+return {
+lineNum,
+code: line,
+category: "Detección de Borde Blanco",
+purpose: "Comprueba si uno o más sensores de piso ML2 detectan la línea blanca exterior del dohyo para evitar la caída.",
+parts: tokenizeGenericCLine(line),
+tip: "La comprobación de la línea blanca SIEMPRE debe tener prioridad sobre el ataque al oponente."
+};
+}
+// Opponent sensor check
+if (line.includes("digitalRead") && (line.includes("JS200") || line.includes("PIN_JS200") || line.includes("PIN_OPP"))) {
+return {
+lineNum,
+code: line,
+category: "Detección de Oponente (Sensores JS200XF)",
+purpose: "Lee los sensores de oponente JS200XF para localizar el ángulo y distancia del rival.",
+parts: tokenizeGenericCLine(line),
+tip: "Los sensores JS200XF entregan LOW cuando detectan al oponente en su haz óptico, y HIGH cuando la zona está vacía."
+};
+}
+// delay(...)
+const delayMatch = line.match(/^delay\s*\(\s*(\d+)\s*\)\s*;/);
+if (delayMatch) {
+const ms = delayMatch[1];
+return {
+lineNum,
+code: line,
+category: "Pausa de Tiempo",
+purpose: "Detiene el microcontrolador durante " + ms + " milisegundos (" + (parseInt(ms,10)/1000).toFixed(2) + " segundos).",
+parts: [
+{ token: "delay", role: "Función Bloqueante", desc: "Detiene la ejecución del CPU en un ciclo de espera.", robot: "Durante esta pausa el robot está 'ciego' y no lee sensores.", type: "function" },
+{ token: "(" + ms + ")", role: "Tiempo en ms", desc: ms + " milisegundos de espera.", robot: "Mantiene los motores en el estado previo durante este lapso.", type: "number" },
+{ token: ";", role: "Fin de Sentencia", desc: "Punto y coma obligatorio.", robot: "Cierra la instrucción.", type: "punct" }
+],
+tip: "El reglamento de sumo exige 5 segundos (5000 ms) de espera tras el silbato antes de moverse."
+};
+}
+// Fallback generic
+return {
+lineNum,
+code: line,
+category: "Línea de Código C",
+purpose: "Instrucción de control o lógica en lenguaje C para el microcontrolador ATmega32U4.",
+parts: tokenizeGenericCLine(line),
+tip: "Haz clic en cada parte de la línea para ver su rol en la sintaxis de C y su efecto en el circuito o motores del robot."
+};
+}
+let activeExplainingLine = 1;
+function getCurrentEditorLine() {
+const ta = document.getElementById('codeEditorTextarea');
+if (!ta) return 1;
+const textUpToCursor = ta.value.substring(0, ta.selectionStart);
+return textUpToCursor.split('\n').length;
+}
+function updateActiveLineHighlight(activeLine) {
+activeExplainingLine = activeLine;
+const badge = document.getElementById('editorActiveLineBadge');
+if (badge) {
+badge.textContent = '💡 L' + activeLine + ': Explicar';
+}
+const gutter = document.getElementById('codeLineNumbers');
+if (gutter) {
+const items = gutter.querySelectorAll('.line-num-item');
+items.forEach(el => {
+const l = parseInt(el.getAttribute('data-line'), 10);
+if (l === activeLine) {
+el.classList.add('active');
+} else {
+el.classList.remove('active');
+}
+});
+}
+}
+function renderLineExplanation(lineNum, rawLine) {
+const container = document.getElementById('codeExplainerPanel');
+if (!container) return;
+const ta = document.getElementById('codeEditorTextarea');
+const totalLines = ta ? ta.value.split('\n').length : 100;
+activeExplainingLine = lineNum;
+const analysis = getLineAnalysis(rawLine, lineNum);
+const catClass = getCatBadgeClass(analysis.category);
+const circuitPin = extractCircuitPinFromLine(rawLine);
+let html = '<div class="explainer-container">';
+// Header with nav buttons
+html += '<div class="explainer-header">';
+html += '  <div style="display:flex; justify-content:space-between; align-items:center;">';
+html += '    <span class="explainer-line-badge">📍 Línea #' + lineNum + ' de ' + totalLines + '</span>';
+html += '    <div style="display:flex; gap:4px;">';
+html += '      <button class="explainer-nav-btn" onclick="selectLineInEditor(' + (lineNum - 1) + ')" ' + (lineNum <= 1 ? 'disabled' : '') + '>⬅️ Ant</button>';
+html += '      <button class="explainer-nav-btn" onclick="selectLineInEditor(' + (lineNum + 1) + ')" ' + (lineNum >= totalLines ? 'disabled' : '') + '>Sig ➡️</button>';
+html += '    </div>';
+html += '  </div>';
+html += '  <span class="explainer-cat-badge ' + catClass + '">' + escapeExplainerHtml(analysis.category) + '</span>';
+html += '</div>';
+// Code preview
+html += '<div class="explainer-code-preview">';
+html += '  <code>' + escapeExplainerHtml(rawLine.trim() || "(Línea en blanco)") + '</code>';
+html += '</div>';
+// Purpose card
+html += '<div class="explainer-card">';
+html += '  <div class="explainer-card-title">🎯 ¿Qué hace esta línea?</div>';
+html += '  <div class="explainer-card-text">' + escapeExplainerHtml(analysis.purpose) + '</div>';
+html += '</div>';
+// Parts list
+html += '<div class="explainer-card">';
+html += '  <div class="explainer-card-title">🧩 Desglose Parte por Parte (' + analysis.parts.length + ' elementos)</div>';
+html += '  <div class="token-parts-list">';
+analysis.parts.forEach(p => {
+html += '    <div class="token-part-card type-' + (p.type || 'symbol') + '">';
+html += '      <div class="token-chip-row">';
+html += '        <span class="token-chip">' + escapeExplainerHtml(p.token) + '</span>';
+html += '        <span class="token-role-tag">' + escapeExplainerHtml(p.role) + '</span>';
+html += '      </div>';
+html += '      <div class="token-desc">' + escapeExplainerHtml(p.desc) + '</div>';
+html += '      <div class="token-robot"><span style="font-size:0.9rem;">🤖</span><span><strong>En el Robot Físico:</strong> ' + escapeExplainerHtml(p.robot) + '</span></div>';
+html += '    </div>';
+});
+html += '  </div>';
+html += '</div>';
+// Tip box
+if (analysis.tip) {
+html += '<div class="explainer-tip-box">';
+html += '  <div class="explainer-tip-title">💡 Consejo de Competición & Reglas</div>';
+html += '  <div class="explainer-tip-text">' + escapeExplainerHtml(analysis.tip) + '</div>';
+html += '</div>';
+}
+// Pin jump
+if (circuitPin) {
+html += '<button class="explainer-pin-jump-btn" onclick="highlightPinOnCircuit(\'' + circuitPin + '\')">';
+html += '  ⚡ Ver pin <strong>' + circuitPin + '</strong> en el Circuito de la Placa';
+html += '</button>';
+}
+html += '</div>';
+container.innerHTML = html;
+}
+function selectLineInEditor(targetLine) {
+const ta = document.getElementById('codeEditorTextarea');
+if (!ta) return;
+const lines = ta.value.split('\n');
+if (targetLine < 1 || targetLine > lines.length) return;
+let startIdx = 0;
+for (let i = 0; i < targetLine - 1; i++) {
+startIdx += lines[i].length + 1;
+}
+const endIdx = startIdx + lines[targetLine - 1].length;
+ta.focus();
+ta.setSelectionRange(startIdx, endIdx);
+// Sync scroll
+const lineHeight = 20;
+const targetScrollTop = (targetLine - 4) * lineHeight;
+ta.scrollTop = Math.max(0, targetScrollTop);
+const gutter = document.getElementById('codeLineNumbers');
+if (gutter) gutter.scrollTop = ta.scrollTop;
+updateActiveLineHighlight(targetLine);
+renderLineExplanation(targetLine, lines[targetLine - 1]);
+}
+function updateCurrentLineExplanation() {
+const ta = document.getElementById('codeEditorTextarea');
+if (!ta) return;
+const lines = ta.value.split('\n');
+const curLine = getCurrentEditorLine();
+updateActiveLineHighlight(curLine);
+renderLineExplanation(curLine, lines[curLine - 1] || '');
+}
+function highlightPinOnCircuit(pinName) {
+switchView('circuit');
+if (typeof COMPONENTS !== 'undefined') {
+for (const comp of COMPONENTS) {
+if (!comp.pins) continue;
+const found = comp.pins.find(p => (p.label && p.label.toUpperCase() === pinName.toUpperCase()) || (p.id && p.id.toUpperCase() === pinName.toUpperCase()));
+if (found) {
+currentPanX = window.innerWidth / 2 - (comp.x + found.x) * currentZoom;
+currentPanY = window.innerHeight / 2 - (comp.y + found.y) * currentZoom;
+applyZoom();
+return;
+}
+}
+}
+}
+function updateLineNumbers(activeLine) {
+const ta = document.getElementById('codeEditorTextarea');
+const gutter = document.getElementById('codeLineNumbers');
+if (!ta || !gutter) return;
+const lines = ta.value.split('\n').length;
+const curLine = activeLine || (typeof activeExplainingLine !== 'undefined' ? activeExplainingLine : 1);
+let html = '';
+for (let i = 1; i <= lines; i++) {
+const isAct = i === curLine;
+html += '<div class="line-num-item' + (isAct ? ' active' : '') + '" data-line="' + i + '" onclick="selectLineInEditor(' + i + ')">' + i + '</div>';
+}
+gutter.innerHTML = html;
+}
+function changeCodeTemplate(t){const e=document.getElementById("codeEditorTextarea");e&&CODE_TEMPLATES[t]&&(e.value=CODE_TEMPLATES[t],updateLineNumbers(),e.scrollTop=0)}function resetCurrentTemplate(){const t=document.getElementById("codeTemplateSelect");t&&changeCodeTemplate(t.value)}function copyEditorCode(){const t=document.getElementById("codeEditorTextarea");t&&navigator.clipboard.writeText(t.value).then(()=>{alert("📋 Código copiado al portapapeles!")}).catch(()=>{t.select(),document.execCommand("copy"),alert("📋 Código copiado!")})}function downloadInoFile(){const t=document.getElementById("codeEditorTextarea");if(!t)return;const e=new Blob([t.value],{type:"text/plain;charset=utf-8"}),n=document.createElement("a");n.href=URL.createObjectURL(e),n.download="sumobot_jsumo.ino",n.click()}function switchConsoleTab(t){const e=document.getElementById("compilerConsoleOutput"),n=document.getElementById("serialMonitorOutput"),o=document.getElementById("tabAvrConsoleBtn"),i=document.getElementById("tabSerialMonBtn");t==="compiler"?(e.style.display="block",n.style.display="none",o.classList.add("active"),i.classList.remove("active")):(e.style.display="none",n.style.display="block",i.classList.add("active"),o.classList.remove("active"))}function clearConsoleLogs(){document.getElementById("compilerConsoleOutput").textContent="",document.getElementById("serialMonitorOutput").textContent="",serialLogBuffer=[]}function queueSerialMsg(t,e){const n=Date.now(),o=String(t);if(serialLogBuffer.push(o+(e?`
+`:" ")),serialLogBuffer.length>120&&serialLogBuffer.shift(),n-lastSerialPrintTs>180){lastSerialPrintTs=n;const i=document.getElementById("serialMonitorOutput");i&&(i.textContent=serialLogBuffer.join(""),i.scrollTop=i.scrollHeight)}}function compileAndRunCode(){const t=document.getElementById("codeEditorTextarea"),e=document.getElementById("compilerConsoleOutput"),n=document.getElementById("compilerStatusBadge"),o=t?t.value:"";switchConsoleTab("compiler"),e.textContent=`> avr-g++ -c -g -Os -Wall -mmcu=atmega32u4 -DF_CPU=16000000L sumobot.ino
+`;const i=(o.match(/{/g)||[]).length,r=(o.match(/}/g)||[]).length;if(i!==r){e.textContent+=`sumobot.ino: error: Llaves desbalanceadas: { tiene ${i} y } tiene ${r}
+[COMPILACIÓN FALLIDA]`,n.textContent="❌ Error de compilación",n.style.color="#ef4444";return}const l=o.match(/void\s+loop\s*\(\s*\)\s*\{([\s\S]*)\}/);if(!l){e.textContent+=`sumobot.ino: error: No se encontró la función 'void loop()' requerida en Arduino C.
+[COMPILACIÓN FALLIDA]`,n.textContent="❌ Falta void loop()",n.style.color="#ef4444";return}let a=l[1];a=a.replace(/\b(int|float|double|char|bool|uint8_t|int16_t|uint16_t|long|unsigned long)\s+/g,"let "),a=a.replace(/F\((["'][^"']*["'])\)/g,"$1"),a=a.replace(/\bdelay\s*\(\s*[^)]+\s*\)\s*;/g,"/* delay */");try{const c=new Function("env",`
+with (env) {
+${a}
+}
+`);let s=!1;c({HIGH:1,LOW:0,INPUT:0,OUTPUT:1,PIN_MICROSTART:11,PIN_LINE_FL:"A0",PIN_LINE_FR:"A1",PIN_LINE_RL:"A2",PIN_LINE_RR:"A4",PIN_JS200_C:2,PIN_JS200_DL:4,PIN_JS200_DR:"A5",PIN_JS40_FRONT:"A3",PIN_JS40_SL:0,PIN_JS40_SR:1,SPEED_TURBO:255,SPEED_ATTACK:215,SPEED_STEER_OUT:220,SPEED_STEER_IN:125,SPEED_FLANK:195,SPEED_SEARCH:115,SPEED_REVERSE:225,LINE_THRESHOLD:400,digitalRead:()=>0,analogRead:()=>800,isWhiteLine:()=>!1,setMotors:()=>{s=!0},Serial:{print:()=>{},println:()=>{}},pinMode:()=>{}}),compiledCFunction=c,simCActive=!0,updateSimCButton();const f=Math.round(3800+o.length*1.5),u=Math.round(240+o.length*.12),_=(f/28672*100).toFixed(1),m=(u/2560*100).toFixed(1);e.textContent+=`> Enlazando objeto sumobot.hex ...
+`,e.textContent+=`[COMPILACIÓN EXITOSA]
+`,e.textContent+=`Memoria de programa (Flash): ${f} bytes (${_}% de 28,672 bytes)
+`,e.textContent+=`Memoria dinámica (SRAM): ${u} bytes (${m}% de 2,560 bytes)
+`,e.textContent+=`✓ Firmware flasheado en ATmega32U4 vía bootloader Leonardo.
+`,e.textContent+=`⚡ ¡El robot está ejecutando tu código C en vivo en el Dohyo!
+`,n.textContent="● Compilado y Corriendo en Dohyo",n.style.color="#22c55e",solveCircuit()}catch(c){e.textContent+=`sumobot.ino: error de sintaxis / ejecución en loop():
+${c.message}
+[COMPILACIÓN FALLIDA]`,n.textContent="❌ Error en código C",n.style.color="#ef4444"}}function toggleSimCMode(){if(!compiledCFunction){compileAndRunCode();return}simCActive=!simCActive,updateSimCButton(),solveCircuit()}function updateSimCButton(){const t=document.getElementById("simCModeBtn");t&&(simCActive?(t.textContent="⚡ Simulación C en Dohyo: ON",t.style.background="#22c55e",t.style.color="#020617",t.style.borderColor="#4ade80"):(t.textContent="⚡ Simulación C en Dohyo: OFF",t.style.background="#1e293b",t.style.color="#94a3b8",t.style.borderColor="#334155"))}function executeCompiledCCode(t,e){if(!compiledCFunction)return;let n=null,o=null;const i={HIGH:1,LOW:0,INPUT:0,OUTPUT:1,PIN_MICROSTART:11,PIN_LINE_FL:"A0",PIN_LINE_FR:"A1",PIN_LINE_RL:"A2",PIN_LINE_RR:"A4",PIN_JS200_C:2,PIN_JS200_DL:4,PIN_JS200_DR:"A5",PIN_JS40_FRONT:"A3",PIN_JS40_SL:0,PIN_JS40_SR:1,SPEED_TURBO:255,SPEED_ATTACK:215,SPEED_STEER_OUT:220,SPEED_STEER_IN:125,SPEED_FLANK:195,SPEED_SEARCH:115,SPEED_REVERSE:225,LINE_THRESHOLD:400,digitalRead:function(r){return r==11||r=="11"?t?1:0:r==2||r=="2"?compStates.js200_c?1:0:r==4||r=="4"?compStates.js200_dl?1:0:r=="A5"||r=="a5"||r==19?compStates.js200_dr?1:0:r=="A3"||r=="a3"||r==17?compStates.js40_f?1:0:r==0||r=="0"?compStates.js40_sl?1:0:(r==1||r=="1")&&compStates.js40_sr?1:0},analogRead:function(r){return r=="A0"||r=="a0"||r==14?compStates.ml2_fl?120:880:r=="A1"||r=="a1"||r==15?compStates.ml2_fr?120:880:r=="A2"||r=="a2"||r==16?compStates.ml2_rl?120:880:(r=="A4"||r=="a4"||r==18)&&compStates.ml2_rr?120:880},isWhiteLine:function(r){return i.analogRead(r)<400},setMotors:function(r,l){n=Math.max(-255,Math.min(255,Number(r)||0)),o=Math.max(-255,Math.min(255,Number(l)||0))},Serial:{print:function(r){queueSerialMsg(r,!1)},println:function(r){queueSerialMsg(r,!0)},begin:function(){}},pinMode:function(){}};try{compiledCFunction(i),n!==null&&o!==null&&(m1Duty=Math.round(n/255*100),m2Duty=Math.round(o/255*100),n===0&&o===0?e.textContent="C CODE: MOTORES STOP (0,0)":n>0&&o>0?e.textContent=`C CODE: AVANCE (${m1Duty}%, ${m2Duty}%)`:n<0&&o<0?e.textContent=`C CODE: RETROCESO (${m1Duty}%, ${m2Duty}%)`:e.textContent=`C CODE: GIRO (${m1Duty}%, ${m2Duty}%)`)}catch(r){queueSerialMsg("[ERR] "+r.message,!0)}}const codeEditorTextareaEl = document.getElementById("codeEditorTextarea");
+const codeLineNumbersEl = document.getElementById("codeLineNumbers");
+if (codeEditorTextareaEl) {
+codeEditorTextareaEl.addEventListener("keydown", function(t) {
+if (t.key === "Tab") {
+t.preventDefault();
+const e = this.selectionStart, n = this.selectionEnd;
+this.value = this.value.substring(0, e) + "  " + this.value.substring(n);
+this.selectionStart = this.selectionEnd = e + 2;
+updateLineNumbers();
+}
+});
+codeEditorTextareaEl.addEventListener("input", function() {
+const l = getCurrentEditorLine();
+updateLineNumbers(l);
+updateCurrentLineExplanation();
+});
+codeEditorTextareaEl.addEventListener("click", function() {
+const l = getCurrentEditorLine();
+updateActiveLineHighlight(l);
+updateCurrentLineExplanation();
+});
+codeEditorTextareaEl.addEventListener("keyup", function() {
+const l = getCurrentEditorLine();
+updateActiveLineHighlight(l);
+updateCurrentLineExplanation();
+});
+codeEditorTextareaEl.addEventListener("select", function() {
+const l = getCurrentEditorLine();
+updateActiveLineHighlight(l);
+updateCurrentLineExplanation();
+});
+codeEditorTextareaEl.addEventListener("scroll", function() {
+if (codeLineNumbersEl) codeLineNumbersEl.scrollTop = this.scrollTop;
+});
+codeEditorTextareaEl.value = CODE_TEMPLATES.full_official;
+updateLineNumbers(1);
+setTimeout(updateCurrentLineExplanation, 150);
+}
+loadFullPreset();
+connectRoom();
+setTimeout(fitZoom, 80);
+requestAnimationFrame(animateLoop);
+</script></body></html>
